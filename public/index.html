@@ -13,17 +13,18 @@
   <!-- Navigation Bar -->
   <nav class="navbar">
     <div class="brand-wrap">
-      <span class="brand-logo">🌾 AGRISENSE</span>
+      <span id="brand-logo" class="brand-logo">🌾 AGRISENSE</span>
       <span id="network-pill" class="network-pill online">● ONLINE / 3G SYNCED</span>
     </div>
     <div class="nav-actions">
+      <button id="lang-toggle-btn" class="btn btn-green magnet-btn" aria-label="Toggle Language">🌐 বাংলা</button>
       <button id="theme-toggle-btn" class="btn btn-yellow magnet-btn">🌙 DARK MODE</button>
     </div>
   </nav>
 
   <!-- Infinite Marquee Ticker -->
   <div class="ticker-wrap">
-    <div class="ticker-content">
+    <div id="ticker-content" class="ticker-content">
       ✦ TANGAIL AEZ-8: BORO SOWING WINDOW OPEN ✦ UREA DEALER RATE: TK 27.00/KG ✦ NO HEAVY RAIN IN NEXT 5 DAYS — SAFE FOR TOP DRESSING ✦ 100% TRACEABLE AGRONOMIC CITATIONS ✦ ZERO LLM ARITHMETIC INVARIANT ✦ OFFLINE READY AT VILLAGE SHOPS ✦
     </div>
   </div>
@@ -31,69 +32,69 @@
   <main class="container">
     <!-- Hero Section with Open Peeps Character -->
     <section class="hero-section brutalist-card spotlight-card">
-      <div class="tape-badge tape-yellow">★ CAPSTONE PROTOTYPE / SE-331</div>
+      <div class="tape-badge tape-yellow" data-i18n="badge_capstone">★ CAPSTONE PROTOTYPE / SE-331</div>
       <div>
-        <h1 class="hero-title decrypted-text">CROP PLANNING WITHOUT THE GUESSWORK.</h1>
-        <p class="hero-desc">
+        <h1 class="hero-title decrypted-text" data-i18n="hero_title">CROP PLANNING WITHOUT THE GUESSWORK.</h1>
+        <p class="hero-desc" data-i18n="hero_desc">
           Plan your seasonal crop, calculate exact fertilizer quantities for your plot, and compare market prices down to the kilogram — verified by official BARC guidelines and local weather feeds.
         </p>
         <div style="display: flex; gap: 14px; flex-wrap: wrap;">
-          <a href="#planner-section" class="btn btn-coral magnet-btn">Generate Season Plan ✦</a>
-          <a href="#converter-section" class="btn btn-blue magnet-btn">Convert Plot Area 📐</a>
+          <a href="#planner-section" class="btn btn-coral magnet-btn" data-i18n="btn_plan">Generate Season Plan ✦</a>
+          <a href="#converter-section" class="btn btn-blue magnet-btn" data-i18n="btn_convert">Convert Plot Area 📐</a>
         </div>
       </div>
 
       <!-- Open Peeps Character Area -->
       <div class="character-box">
-        <div id="peep-speech" class="speech-bubble">
+        <div id="peep-speech" class="speech-bubble" data-i18n="peep_welcome">
           "Welcome! Tell me your plot size in Bigha or Decimal and I'll build your costed plan."
         </div>
         <div id="open-peeps-avatar" class="open-peeps-avatar">
           👨‍🌾
         </div>
-        <span class="mono-tag" style="margin-top: 10px; font-weight: 800;">KRISHOK ASSISTANT</span>
+        <span class="mono-tag" style="margin-top: 10px; font-weight: 800;" data-i18n="character_title">KRISHOK ASSISTANT</span>
       </div>
     </section>
 
     <!-- Animated Colorful Metric Badges -->
     <section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 24px;">
       <div class="brutalist-card card-yellow" style="padding: 18px; text-align: center;">
-        <span class="mono-tag" style="font-weight: 800;">ML ACCURACY</span>
+        <span class="mono-tag" style="font-weight: 800;" data-i18n="metric_accuracy">ML ACCURACY</span>
         <div class="unit-price-hero"><span class="animated-counter" data-target="94">0</span>.2%</div>
-        <div class="unit-price-sub" style="color: #0A0A0A; font-weight: 600;">Random Forest v1.2</div>
+        <div class="unit-price-sub" style="color: #0A0A0A; font-weight: 600;" data-i18n="metric_accuracy_sub">Random Forest v1.2</div>
       </div>
       <div class="brutalist-card card-green" style="padding: 18px; text-align: center;">
-        <span class="mono-tag" style="font-weight: 800;">INITIAL PAYLOAD</span>
+        <span class="mono-tag" style="font-weight: 800;" data-i18n="metric_payload">INITIAL PAYLOAD</span>
         <div class="unit-price-hero">&lt; <span class="animated-counter" data-target="250">0</span> KB</div>
-        <div class="unit-price-sub" style="color: #0A0A0A; font-weight: 600;">Low-Data 3G Budget</div>
+        <div class="unit-price-sub" style="color: #0A0A0A; font-weight: 600;" data-i18n="metric_payload_sub">Low-Data 3G Budget</div>
       </div>
       <div class="brutalist-card card-blue" style="padding: 18px; text-align: center;">
-        <span class="mono-tag" style="font-weight: 800;">LLM ARITHMETIC</span>
+        <span class="mono-tag" style="font-weight: 800;" data-i18n="metric_arithmetic">LLM ARITHMETIC</span>
         <div class="unit-price-hero"><span class="animated-counter" data-target="0">0</span> %</div>
-        <div class="unit-price-sub" style="color: #0A0A0A; font-weight: 600;">100% Deterministic Code</div>
+        <div class="unit-price-sub" style="color: #0A0A0A; font-weight: 600;" data-i18n="metric_arithmetic_sub">100% Deterministic Code</div>
       </div>
       <div class="brutalist-card card-purple" style="padding: 18px; text-align: center;">
-        <span class="mono-tag" style="font-weight: 800;">OFFICIAL CITATIONS</span>
+        <span class="mono-tag" style="font-weight: 800;" data-i18n="metric_citations">OFFICIAL CITATIONS</span>
         <div class="unit-price-hero"><span class="animated-counter" data-target="100">0</span> %</div>
-        <div class="unit-price-sub" style="color: #0A0A0A; font-weight: 600;">BARC 2024 & BRRI Manuals</div>
+        <div class="unit-price-sub" style="color: #0A0A0A; font-weight: 600;" data-i18n="metric_citations_sub">BARC 2024 & BRRI Manuals</div>
       </div>
     </section>
 
     <!-- Section 1: Deterministic Land Area Converter -->
     <section id="converter-section" class="brutalist-card spotlight-card">
-      <div class="tape-badge tape-blue">✦ ZERO-ARITHMETIC ENGINE</div>
-      <h3>Land Area Normalizer (Regional Units to Hectares)</h3>
-      <p class="unit-price-sub" style="margin-bottom: 16px;">
+      <div class="tape-badge tape-blue" data-i18n="badge_engine">✦ ZERO-ARITHMETIC ENGINE</div>
+      <h3 data-i18n="converter_title">Land Area Normalizer (Regional Units to Hectares)</h3>
+      <p class="unit-price-sub" style="margin-bottom: 16px;" data-i18n="converter_desc">
         Official recommendation guides give quantities per hectare. Enter your land size in local units below to calculate exact dimensions.
       </p>
 
       <form id="converter-form" class="form-grid">
         <div class="input-group">
-          <label for="conv-amount">Land Area</label>
+          <label for="conv-amount" data-i18n="label_land_area">Land Area</label>
           <input type="number" id="conv-amount" class="input-control" value="1" step="0.1" min="0.1" />
         </div>
         <div class="input-group">
-          <label for="conv-unit">Entered Unit</label>
+          <label for="conv-unit" data-i18n="label_entered_unit">Entered Unit</label>
           <select id="conv-unit" class="input-control">
             <option value="bigha" selected>Bigha (Standard 33 Decimal)</option>
             <option value="katha">Katha (1/20 Bigha)</option>
@@ -103,7 +104,7 @@
           </select>
         </div>
         <div class="input-group">
-          <label for="conv-district">District Calibration</label>
+          <label for="conv-district" data-i18n="label_district_calib">District Calibration</label>
           <select id="conv-district" class="input-control">
             <option value="standard" selected>Tangail / Central (33 Dec/Bigha)</option>
             <option value="dinajpur">Dinajpur / North (50 Dec/Bigha)</option>
@@ -120,16 +121,16 @@
 
     <!-- Section 2: Agentic Crop Planning Generator -->
     <section id="planner-section" class="brutalist-card spotlight-card">
-      <div class="tape-badge tape-purple">✦ AGENTIC AI ORCHESTRATOR</div>
-      <h3>Seasonal Crop Planning & Budget Fitter</h3>
-      <p class="unit-price-sub" style="margin-bottom: 16px;">
+      <div class="tape-badge tape-purple" data-i18n="badge_planner">✦ AGENTIC AI ORCHESTRATOR</div>
+      <h3 data-i18n="planner_title">Seasonal Crop Planning & Budget Fitter</h3>
+      <p class="unit-price-sub" style="margin-bottom: 16px;" data-i18n="planner_desc">
         Gemini 2.5 Flash coordinates weather forecasts, BARC fertilizer recommendations, and your cash budget.
       </p>
 
       <form id="planner-form">
         <div class="form-grid">
           <div class="input-group">
-            <label for="plan-crop">Target Crop</label>
+            <label for="plan-crop" data-i18n="label_target_crop">Target Crop</label>
             <select id="plan-crop" class="input-control">
               <option value="Boro Rice" selected>Boro Rice (BRRI dhan28/29)</option>
               <option value="Aman Rice">Transplanted Aman Rice</option>
@@ -139,11 +140,11 @@
             </select>
           </div>
           <div class="input-group">
-            <label for="plan-area">Plot Area</label>
+            <label for="plan-area" data-i18n="label_plot_area">Plot Area</label>
             <input type="number" id="plan-area" class="input-control" value="1" min="0.1" step="0.1" required />
           </div>
           <div class="input-group">
-            <label for="plan-unit">Area Unit</label>
+            <label for="plan-unit" data-i18n="label_area_unit">Area Unit</label>
             <select id="plan-unit" class="input-control">
               <option value="bigha" selected>Bigha</option>
               <option value="decimal">Decimal</option>
@@ -151,16 +152,16 @@
             </select>
           </div>
           <div class="input-group">
-            <label for="plan-district">Plot District</label>
+            <label for="plan-district" data-i18n="label_plot_district">Plot District</label>
             <input type="text" id="plan-district" class="input-control" value="Tangail" required />
           </div>
           <div class="input-group">
-            <label for="plan-budget">Budget Ceiling (Tk)</label>
+            <label for="plan-budget" data-i18n="label_budget_ceiling">Budget Ceiling (Tk)</label>
             <input type="number" id="plan-budget" class="input-control" value="8000" min="1000" step="100" required />
           </div>
         </div>
 
-        <button type="submit" class="btn btn-coral magnet-btn" style="margin-top: 10px;">
+        <button type="submit" class="btn btn-coral magnet-btn" style="margin-top: 10px;" data-i18n="btn_build_plan">
           Build Verifiable Plan ✦
         </button>
       </form>
@@ -172,9 +173,9 @@
 
     <!-- Section 3: Fair-Price Marketplace Catalog -->
     <section class="brutalist-card spotlight-card">
-      <div class="tape-badge tape-green">✦ COMMON-UNIT VALUE RANKING</div>
-      <h3>Fair-Price Marketplace Catalog</h3>
-      <p class="unit-price-sub">
+      <div class="tape-badge tape-green" data-i18n="badge_marketplace">✦ COMMON-UNIT VALUE RANKING</div>
+      <h3 data-i18n="marketplace_title">Fair-Price Marketplace Catalog</h3>
+      <p class="unit-price-sub" data-i18n="marketplace_desc">
         Inputs are normalized into total cost per standard kilogram or liter (including delivery charges) so you can compare 250g packets vs 1kg bags directly.
       </p>
 

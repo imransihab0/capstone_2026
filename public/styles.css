@@ -4,7 +4,7 @@
    Audience: Smallholder Farmers & Input Retailers in Bangladesh
    ========================================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Space+Grotesk:wght@700;800&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Space+Grotesk:wght@700;800&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap');
 
 :root {
   /* Warm Paper Canvas & Core Surfaces */
@@ -46,6 +46,11 @@
   --font-heading: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
   --font-body: 'Plus Jakarta Sans', -apple-system, sans-serif;
   --font-mono: 'Space Mono', monospace;
+}
+
+html[lang="bn"] {
+  --font-heading: 'Hind Siliguri', 'Space Grotesk', sans-serif;
+  --font-body: 'Hind Siliguri', sans-serif;
 }
 
 [data-theme="dark"] {
