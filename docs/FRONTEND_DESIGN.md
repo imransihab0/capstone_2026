@@ -17,14 +17,14 @@ Agrisense rejects sterile, generic corporate software in favor of a bold, tactil
 ## 2. Palette & Design Tokens
 
 ### 2.1 Color Tokens & Theming
-The interface operates in a pure, binary Black & White spectrum with inverted dark mode.
+The interface employs a **Colorful Neo-Brutalist** system: combining stark ink-black outlines and hard offset shadows with a vibrant agricultural and retro pop palette over a warm paper cream canvas.
 
 ```css
 :root {
-  /* Light Mode (Default) */
-  --bg-primary: #FFFFFF;
+  /* Warm Paper Cream Canvas */
+  --bg-primary: #FFFDF0;
   --bg-card: #FFFFFF;
-  --bg-muted: #F4F4F4;
+  --bg-muted: #F5EEDB;
   --text-primary: #0A0A0A;
   --text-muted: #4A4A4A;
   --border-color: #0A0A0A;
@@ -37,27 +37,45 @@ The interface operates in a pure, binary Black & White spectrum with inverted da
   --shadow-active: 1px 1px 0px #0A0A0A;
 
   /* Halftone Canvas Background */
-  --dot-color: #0A0A0A;
-  --dot-bg: #FFFFFF;
-  --dot-size: 1px;
+  --dot-color: #D3CCA9;
+  --dot-bg: #FFFDF0;
+  --dot-size: 1.5px;
   --dot-spacing: 24px;
 
-  /* Accent Badges (Tactile B&W) */
-  --tape-color: #FFFFFF;
-  --tape-border: #0A0A0A;
+  /* Vibrant Neubrutalist Color Accents */
+  --nb-yellow: #FFE853;  /* Hero, ticker strip, alert badges */
+  --nb-green: #4ADE80;   /* Fair-price tags, online status, positive metrics */
+  --nb-blue: #38BDF8;    /* Land area normalizer, weather & moisture */
+  --nb-coral: #FF6B6B;   /* Primary CTAs, high-variance alerts */
+  --nb-purple: #C084FC;  /* AI Krishok Assistant, citations */
+  --nb-pink: #FDA4AF;    /* Secondary cards & accent labels */
+  --nb-orange: #FB923C;  /* Seasonal notices */
 }
 
 [data-theme="dark"] {
-  /* Inverted Dark Mode */
-  --bg-primary: #0A0A0A;
-  --bg-card: #141414;
-  --bg-muted: #1E1E1E;
-  --text-primary: #FFFFFF;
-  --text-muted: #A0A0A0;
-  --border-color: #FFFFFF;
+  /* Cyberpunk / Neon Neo-Brutalism */
+  --bg-primary: #0E1117;
+  --bg-card: #181C24;
+  --bg-muted: #222733;
+  --text-primary: #F3F4F6;
+  --text-muted: #A1A8B8;
+  --border-color: #F3F4F6;
   
-  --shadow-sm: 3px 3px 0px #FFFFFF;
-  --shadow-md: 5px 5px 0px #FFFFFF;
+  --shadow-sm: 3px 3px 0px #F3F4F6;
+  --shadow-md: 5px 5px 0px #F3F4F6;
+  --shadow-lg: 8px 8px 0px #F3F4F6;
+  --shadow-active: 1px 1px 0px #F3F4F6;
+
+  --dot-color: #2D3342;
+  --dot-bg: #0E1117;
+
+  --nb-yellow: #FACC15;
+  --nb-green: #22C55E;
+  --nb-blue: #0EA5E9;
+  --nb-coral: #F87171;
+  --nb-purple: #A855F7;
+  --nb-pink: #FB7185;
+}
   --shadow-lg: 8px 8px 0px #FFFFFF;
   --shadow-active: 1px 1px 0px #FFFFFF;
 

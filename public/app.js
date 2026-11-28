@@ -1,7 +1,7 @@
 /**
- * Agrisense: High-Contrast Neo-Brutalist Client Engine
+ * Agrisense: Colorful Neo-Brutalist Client Engine
  * Zero Third-Party Build Lock-in (Vanilla JS + Motion Primitives)
- * Authors: Sharmarke Abdi Abdullahi (@zharmo) & Imranul Islam Sihab (@imransihab0)
+ * Authors: Sharmarke Abdi Abdullahi (@zharmo), Imranul Islam Sihab (@imransihab0), Imtiaz Ibna Kamal (@imtiazdeepto)
  */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -104,7 +104,7 @@ function initMicroInteractions() {
     });
   });
 
-  // E. ClickSpark: Burst of hand-drawn sparks on click
+  // E. ClickSpark: Burst of vibrant colorful retro sparks on click
   document.addEventListener('click', (e) => {
     createClickSparks(e.clientX, e.clientY);
   });
@@ -123,8 +123,10 @@ function initMicroInteractions() {
 }
 
 function createClickSparks(x, y) {
-  const symbols = ['✦', '★', '·'];
-  for (let i = 0; i < 4; i++) {
+  const symbols = ['✦', '★', '●', '▲'];
+  const colors = ['#FFE853', '#4ADE80', '#38BDF8', '#FF6B6B', '#C084FC'];
+
+  for (let i = 0; i < 5; i++) {
     const spark = document.createElement('span');
     spark.className = 'click-spark';
     spark.textContent = symbols[Math.floor(Math.random() * symbols.length)];
@@ -132,16 +134,17 @@ function createClickSparks(x, y) {
     spark.style.left = `${x}px`;
     spark.style.top = `${y}px`;
     spark.style.fontFamily = "'Space Mono', monospace";
-    spark.style.fontSize = '14px';
-    spark.style.fontWeight = '700';
+    spark.style.fontSize = `${12 + Math.floor(Math.random() * 8)}px`;
+    spark.style.fontWeight = '800';
     spark.style.pointerEvents = 'none';
     spark.style.zIndex = '9999';
+    spark.style.color = colors[Math.floor(Math.random() * colors.length)];
+    spark.style.textShadow = '1px 1px 0px #0A0A0A';
     spark.style.transition = 'all 0.45s cubic-bezier(0.1, 0.9, 0.2, 1)';
-    spark.style.color = document.documentElement.getAttribute('data-theme') === 'dark' ? '#FFF' : '#000';
     document.body.appendChild(spark);
 
     const angle = Math.random() * Math.PI * 2;
-    const distance = 25 + Math.random() * 30;
+    const distance = 25 + Math.random() * 35;
     requestAnimationFrame(() => {
       spark.style.transform = `translate(${Math.cos(angle) * distance}px, ${Math.sin(angle) * distance}px) scale(0)`;
       spark.style.opacity = '0';
@@ -176,7 +179,7 @@ function initLandConverter() {
   const resultDiv = document.getElementById('converter-result');
   if (!form) return;
 
-  form.addEventListener('input', () => {
+  function recalculate() {
     const amount = parseFloat(document.getElementById('conv-amount')?.value || '0');
     const unit = document.getElementById('conv-unit')?.value || 'bigha';
     const district = document.getElementById('conv-district')?.value || 'standard';
@@ -196,13 +199,20 @@ function initLandConverter() {
     else ha = amount;
 
     resultDiv.innerHTML = `
-      <div style="margin-top: 10px;">
-        <span class="mono-tag">[DETERMINISTIC CONVERSION]</span>
-        <div class="unit-price-hero">${ha.toFixed(4)} <span style="font-size: 1rem;">HECTARES (ha)</span></div>
-        <div class="unit-price-sub">${amount} ${unit} (${(ha * 247.105).toFixed(1)} Decimals)</div>
+      <div style="margin-top: 16px; background: var(--nb-blue); color: #0A0A0A; border: var(--border-width) solid var(--border-color); box-shadow: var(--shadow-sm); padding: 18px;">
+        <span class="mono-tag" style="background: #0A0A0A; color: #FFF; padding: 2px 8px; font-weight: 800;">[DETERMINISTIC CONVERSION]</span>
+        <div class="unit-price-hero" style="color: #0A0A0A; font-size: 2.2rem; margin-top: 8px;">
+          ${ha.toFixed(4)} <span style="font-size: 1.1rem; font-weight: 700;">HECTARES (ha)</span>
+        </div>
+        <div class="unit-price-sub" style="color: #0A0A0A; font-weight: 700;">
+          ${amount} ${unit.toUpperCase()} = ${(ha * 247.105).toFixed(1)} Decimals (Shotok) | ${(ha * 10000).toFixed(0)} m²
+        </div>
       </div>
     `;
-  });
+  }
+
+  form.addEventListener('input', recalculate);
+  recalculate();
 }
 
 /* ==========================================================================
@@ -224,23 +234,30 @@ function initMarketplace() {
     const baseKg = item.packUnit === 'g' ? item.packSize / 1000 : item.packSize;
     const totalCost = item.price + item.delivery;
     const pricePerKg = (totalCost / baseKg).toFixed(2);
-    const isSmall = item.packSize === 250;
+    const isBulkLeader = item.id === '2';
+
+    // Badge styling based on product type
+    const badgeClass = item.type === 'pesticide' ? 'badge-coral' : 'badge-green';
+    const cardBgClass = isBulkLeader ? 'style="border-color: var(--border-color); box-shadow: var(--shadow-lg);"' : '';
 
     return `
-      <div class="listing-card tilted-card">
+      <div class="listing-card tilted-card" ${cardBgClass}>
+        ${isBulkLeader ? '<div class="tape-badge tape-yellow" style="top: -12px; right: 12px; left: auto;">★ BEST VALUE / KG</div>' : ''}
         <div class="listing-header">
           <div>
-            <span class="mono-tag">${item.brand}</span>
+            <span class="mono-tag" style="font-weight: 800;">${item.brand}</span>
             <h4 style="margin-top: 4px;">${item.name}</h4>
           </div>
-          <span class="badge ${isSmall ? '' : 'btn-invert'}">${item.packSize} ${item.packUnit}</span>
+          <span class="badge ${badgeClass}">${item.packSize} ${item.packUnit}</span>
         </div>
         <div>
-          <div class="unit-price-sub">Effective Common Price (inc. Tk ${item.delivery} delivery):</div>
-          <div class="unit-price-hero">Tk ${pricePerKg} <span style="font-size: 0.9rem;">/ kg</span></div>
+          <div class="unit-price-sub" style="font-weight: 600;">Effective Common Price (inc. Tk ${item.delivery} delivery):</div>
+          <div class="unit-price-hero" style="color: ${isBulkLeader ? 'var(--nb-green)' : 'inherit'};">
+            Tk ${pricePerKg} <span style="font-size: 0.9rem;">/ kg</span>
+          </div>
           <div class="unit-price-sub">Shelf Price: Tk ${item.price}</div>
         </div>
-        <button class="btn btn-invert magnet-btn" style="margin-top: 14px;" onclick="selectProduct('${item.id}', '${item.name}', ${pricePerKg})">
+        <button class="btn ${isBulkLeader ? 'btn-green' : 'btn-yellow'} magnet-btn" style="margin-top: 14px;" onclick="selectProduct('${item.id}', '${item.name}', ${pricePerKg})">
           Select For Plan ✦
         </button>
       </div>
@@ -273,7 +290,10 @@ function initPlannerForm() {
     const budget = parseFloat(document.getElementById('plan-budget').value);
 
     // Update avatar mood
-    if (speechBubble) speechBubble.textContent = "Analyzing soil requirements, weather window, and local market prices...";
+    if (speechBubble) {
+      speechBubble.textContent = "Analyzing soil requirements, weather window, and local market prices...";
+      speechBubble.style.background = "var(--nb-yellow)";
+    }
     if (avatar) avatar.textContent = "🧐";
 
     setTimeout(() => {
@@ -285,35 +305,40 @@ function initPlannerForm() {
       const estCost = Math.round(ureaKg * 27 + tspKg * 32 + mopKg * 22 + 1200);
 
       if (avatar) avatar.textContent = "🤠";
-      if (speechBubble) speechBubble.textContent = `Generated verifiable plan for ${crop} on ${area} ${unit} in ${district}!`;
+      if (speechBubble) {
+        speechBubble.textContent = `Generated verifiable plan for ${crop} on ${area} ${unit} in ${district}!`;
+        speechBubble.style.background = "var(--nb-green)";
+      }
 
       resultsCard.style.display = 'block';
       resultsCard.innerHTML = `
-        <div class="tape-badge">✦ VERIFIED SEASONAL PLAN</div>
-        <h3>${crop} Production Schedule</h3>
+        <div class="tape-badge tape-green">✦ VERIFIED SEASONAL PLAN</div>
+        <h3 style="margin-top: 6px;">${crop} Production Schedule</h3>
         <p class="unit-price-sub" style="margin-bottom: 16px;">Plot Area: ${area} ${unit} (~${ha} ha) | Budget Cap: Tk ${budget.toLocaleString()}</p>
         
-        <div style="background: var(--bg-muted); border: var(--border-width) solid var(--border-color); padding: 16px; margin-bottom: 16px;">
-          <span class="mono-tag">[INPUT QUANTITIES FROM BARC GUIDE 2024]</span>
-          <div style="display: flex; gap: 24px; flex-wrap: wrap; margin-top: 10px;">
+        <div style="background: var(--nb-yellow); color: #0A0A0A; border: var(--border-width) solid var(--border-color); box-shadow: var(--shadow-sm); padding: 18px; margin-bottom: 16px;">
+          <span class="mono-tag" style="background: #0A0A0A; color: #FFF; padding: 2px 8px; font-weight: 800;">[INPUT QUANTITIES FROM BARC GUIDE 2024]</span>
+          <div style="display: flex; gap: 24px; flex-wrap: wrap; margin-top: 12px; font-size: 1.05rem;">
             <div><strong>Urea:</strong> ${ureaKg} kg</div>
             <div><strong>TSP:</strong> ${tspKg} kg</div>
             <div><strong>MoP:</strong> ${mopKg} kg</div>
-            <div><strong>Est. Cost:</strong> Tk ${estCost.toLocaleString()}</div>
+            <div style="background: var(--nb-green); padding: 2px 8px; border: var(--border-width) solid #000;"><strong>Est. Cost:</strong> Tk ${estCost.toLocaleString()}</div>
           </div>
-          <div class="source-citation">Source: BARC Fertilizer Recommendation Guide 2024, Section 4.1.2</div>
+          <div class="source-citation" style="color: #0A0A0A; font-weight: 700;">Source: BARC Fertilizer Recommendation Guide 2024, Section 4.1.2</div>
         </div>
 
-        <h4>Agronomic Calendar Stages:</h4>
-        <ul style="margin: 12px 0 16px 20px;">
-          <li><strong>Day 1-10:</strong> Final plowing; apply ${tspKg} kg TSP and 1/3 of MoP as basal dose.</li>
-          <li><strong>Day 25-30:</strong> Transplant 30-day seedlings (spacing 20x15cm).</li>
-          <li><strong>Day 45:</strong> Top dress 1/3 Urea (${(ureaKg / 3).toFixed(1)} kg) during early tillering.</li>
-        </ul>
+        <div style="background: var(--bg-muted); border: var(--border-width) solid var(--border-color); padding: 16px; margin-bottom: 16px;">
+          <h4 style="margin-bottom: 8px;">Agronomic Calendar Stages:</h4>
+          <ul style="margin: 8px 0 8px 24px; line-height: 1.7;">
+            <li><strong>Day 1-10:</strong> Final plowing; apply ${tspKg} kg TSP and 1/3 of MoP as basal dose.</li>
+            <li><strong>Day 25-30:</strong> Transplant 30-day seedlings (spacing 20x15cm).</li>
+            <li><strong>Day 45:</strong> Top dress 1/3 Urea (${(ureaKg / 3).toFixed(1)} kg) during early tillering.</li>
+          </ul>
+        </div>
 
-        <div style="display: flex; gap: 12px; align-items: center; margin-top: 20px;">
-          <button class="btn btn-invert magnet-btn" onclick="confirmSavePlan()">Confirm & Save to Phone ✦</button>
-          <span class="unit-price-sub">Last Updated: ${new Date().toLocaleTimeString()}</span>
+        <div style="display: flex; gap: 14px; align-items: center; margin-top: 20px; flex-wrap: wrap;">
+          <button class="btn btn-green magnet-btn" onclick="confirmSavePlan()">Confirm & Save to Phone ✦</button>
+          <span class="unit-price-sub" style="font-weight: 700;">Last Updated: ${new Date().toLocaleTimeString()}</span>
         </div>
       `;
 
@@ -337,9 +362,15 @@ function initOfflineState() {
   const pill = document.getElementById('network-pill');
   function updateStatus() {
     if (navigator.onLine) {
-      if (pill) pill.innerHTML = '● ONLINE / 3G SYNCED';
+      if (pill) {
+        pill.innerHTML = '● ONLINE / 3G SYNCED';
+        pill.className = 'network-pill online';
+      }
     } else {
-      if (pill) pill.innerHTML = '○ OFFLINE (CACHED DATA)';
+      if (pill) {
+        pill.innerHTML = '○ OFFLINE (CACHED DATA)';
+        pill.className = 'network-pill offline';
+      }
     }
   }
 
