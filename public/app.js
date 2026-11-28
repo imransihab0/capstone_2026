@@ -137,6 +137,13 @@ document.addEventListener('DOMContentLoaded', () => {
    0. Bilingual Language Toggle Engine
    ========================================================================== */
 function initLanguage() {
+  const docLang = document.documentElement.getAttribute('lang');
+  if (docLang === 'bn') {
+    currentLang = 'bn';
+    setLanguage('bn', false);
+    return;
+  }
+
   const savedLang = localStorage.getItem('agrisense_lang') || 'en';
   setLanguage(savedLang, false);
 
