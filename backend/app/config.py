@@ -16,6 +16,7 @@ from dotenv import load_dotenv
 
 BASE_DIR = Path(__file__).resolve().parent.parent        # backend/
 REPO_ROOT = BASE_DIR.parent                              # repository root
+IS_VERCEL = bool(os.getenv("VERCEL", "").strip())
 
 # .env.local is the developer's private file and wins; .env is the shared default.
 load_dotenv(REPO_ROOT / ".env", override=False)
@@ -73,7 +74,10 @@ DATA_DIR = BASE_DIR / "data"
 KB_DIR = DATA_DIR / "kb"
 CHROMA_DIR = str(BASE_DIR / ".chroma")
 #: Offline mirror of the Convex tables, and the store used when Convex is off.
-DB_PATH = _clean("AGRISENSE_DB_PATH") or str(BASE_DIR / "agrisense.sqlite3")
+#: Serverless hosts (Vercel) mount the repo read-only, so SQLite uses /tmp there.
+DB_PATH = _clean("AGRISENSE_DB_PATH") or (
+    "/tmp/agrisense.sqlite3" if IS_VERCEL else str(BASE_DIR / "agrisense.sqlite3")
+)
 #: Static client served by FastAPI at "/".
 FRONTEND_DIR = REPO_ROOT / "public"
 

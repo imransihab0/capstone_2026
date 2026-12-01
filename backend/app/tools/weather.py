@@ -10,27 +10,38 @@ fails mid-demo, the last real response is served, explicitly labeled
 import json
 import time
 
+from pathlib import Path
+
 import httpx
 
-from ..config import DATA_DIR
+from ..config import DATA_DIR, IS_VERCEL
 
-_CACHE_FILE = DATA_DIR / "weather_cache.json"
+_SEED_CACHE_FILE = DATA_DIR / "weather_cache.json"
+_CACHE_FILE = Path("/tmp/weather_cache.json") if IS_VERCEL else _SEED_CACHE_FILE
 
 
 def _cache_get(key: str):
-    try:
-        return json.loads(_CACHE_FILE.read_text()).get(key)
-    except Exception:
-        return None
+    for path in (_CACHE_FILE, _SEED_CACHE_FILE):
+        try:
+            val = json.loads(path.read_text()).get(key)
+            if val is not None:
+                return val
+        except Exception:
+            continue
+    return None
 
 
 def _cache_put(key: str, value: dict):
     try:
-        cache = json.loads(_CACHE_FILE.read_text())
-    except Exception:
-        cache = {}
-    cache[key] = value
-    _CACHE_FILE.write_text(json.dumps(cache, ensure_ascii=False))
+        try:
+            cache = json.loads(_CACHE_FILE.read_text())
+        except Exception:
+            cache = {}
+        cache[key] = value
+        _CACHE_FILE.write_text(json.dumps(cache, ensure_ascii=False))
+    except OSError:
+        # Read-only filesystem should never fail a live Open-Meteo response.
+        pass
 
 GEOCODE_URL = "https://geocoding-api.open-meteo.com/v1/search"
 FORECAST_URL = "https://api.open-meteo.com/v1/forecast"

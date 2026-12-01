@@ -248,9 +248,10 @@ def send_sms(subscriber_number: str, message: str) -> dict:
 # subsequent CaaS/SMS calls must use. We persist the mapping in-process.
 
 import json as _json
-from ..config import DATA_DIR as _DATA_DIR
+from pathlib import Path as _Path
+from ..config import DATA_DIR as _DATA_DIR, IS_VERCEL as _IS_VERCEL
 
-_MASKED_IDS_FILE = _DATA_DIR / "masked_ids.json"
+_MASKED_IDS_FILE = _Path("/tmp/masked_ids.json") if _IS_VERCEL else (_DATA_DIR / "masked_ids.json")
 try:
     _MASKED_IDS: dict[str, str] = _json.loads(_MASKED_IDS_FILE.read_text())
 except Exception:
@@ -258,7 +259,10 @@ except Exception:
 
 
 def _save_masked_ids():
-    _MASKED_IDS_FILE.write_text(_json.dumps(_MASKED_IDS, indent=1))
+    try:
+        _MASKED_IDS_FILE.write_text(_json.dumps(_MASKED_IDS, indent=1))
+    except OSError:
+        pass
 
 
 def otp_request(subscriber_number: str) -> dict:

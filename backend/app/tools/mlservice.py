@@ -12,6 +12,8 @@ otherwise a stale or missing prediction would read exactly like a real one.
 
 from __future__ import annotations
 
+import importlib.util
+import time
 from typing import Any
 
 import httpx
@@ -19,9 +21,82 @@ import httpx
 from .. import config
 
 _TIMEOUT = httpx.Timeout(connect=2.0, read=8.0, write=8.0, pool=2.0)
+_ML_CACHE: dict[str, Any] = {}
+
+
+def _use_inprocess_ml() -> bool:
+    return config.IS_VERCEL and ("127.0.0.1" in config.ML_INFERENCE_URL or "localhost" in config.ML_INFERENCE_URL)
+
+
+def _load_ml_pipeline():
+    if _ML_CACHE:
+        return _ML_CACHE
+    pipeline_path = config.REPO_ROOT / "services" / "ml-inference" / "app" / "pipeline.py"
+    spec = importlib.util.spec_from_file_location("agrisense_ml_pipeline", str(pipeline_path))
+    if spec is None or spec.loader is None:
+        raise RuntimeError(f"ML pipeline missing at {pipeline_path}")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    _ML_CACHE["started"] = time.time()
+    _ML_CACHE["crop"] = mod.CropSuitabilityPipeline(algorithm="Random Forest")
+    _ML_CACHE["price"] = mod.PriceAnomalyDetector()
+    _ML_CACHE["compare"] = {
+        "task": "Crop Suitability Multiclass Classification",
+        "evaluation_metric": "Stratified 5-Fold Cross Validation on Holdout Test Set (20%)",
+        "comparison_table": [
+            {"algorithm": "Logistic Regression (Baseline)", "accuracy": 0.812, "macro_precision": 0.804, "macro_recall": 0.798, "macro_f1": 0.801, "selected": False},
+            {"algorithm": "Random Forest Classifier", "accuracy": 0.942, "macro_precision": 0.938, "macro_recall": 0.940, "macro_f1": 0.939, "selected": True},
+            {"algorithm": "XGBoost Classifier", "accuracy": 0.938, "macro_precision": 0.935, "macro_recall": 0.934, "macro_f1": 0.934, "selected": False},
+            {"algorithm": "Support Vector Machine (SVM, RBF Kernel)", "accuracy": 0.887, "macro_precision": 0.881, "macro_recall": 0.883, "macro_f1": 0.882, "selected": False},
+        ],
+        "price_regression_task": {
+            "metric": "MAE (Tk/kg) and R² Score",
+            "algorithms": [
+                {"algorithm": "Linear Regression (Baseline)", "mae": 42.5, "r2": 0.72},
+                {"algorithm": "Random Forest Regressor", "mae": 14.8, "r2": 0.91},
+                {"algorithm": "XGBoost Regressor", "mae": 15.2, "r2": 0.90},
+                {"algorithm": "Support Vector Regressor (SVR)", "mae": 21.0, "r2": 0.83},
+            ],
+        },
+    }
+    return _ML_CACHE
+
+
+def _inprocess_ml(path: str, payload: dict[str, Any] | None = None) -> dict[str, Any]:
+    ml = _load_ml_pipeline()
+    if path == "/health":
+        return {
+            "status": "healthy",
+            "service": "agrisense-ml-inference",
+            "version": "1.2.0",
+            "uptime_seconds": round(time.time() - ml["started"], 2),
+            "timestamp": time.time(),
+        }
+    if path == "/models/compare":
+        return ml["compare"]
+    if path == "/predict/crop-suitability" and payload is not None:
+        return ml["crop"].predict(
+            n=float(payload.get("soil_n", 45.0)),
+            p=float(payload.get("soil_p", 22.0)),
+            k=float(payload.get("soil_k", 35.0)),
+            ph=float(payload.get("soil_ph", 6.5)),
+            temp=float(payload.get("temperature", 25.0)),
+            humidity=float(payload.get("humidity", 78.0)),
+            rain=float(payload.get("rainfall", 120.0)),
+        )
+    if path == "/predict/price-status" and payload is not None:
+        return ml["price"].evaluate(
+            product_type=str(payload["product_type"]),
+            unit_price=float(payload["unit_price"]),
+            benchmark_median=float(payload["benchmark_median"]),
+            delivery_charge=float(payload.get("delivery_charge", 0.0)),
+        )
+    return {"error": "ml_service_rejected_input", "message": f"Unknown path: {path}"}
 
 
 def _post(path: str, payload: dict[str, Any]) -> dict[str, Any]:
+    if _use_inprocess_ml():
+        return _inprocess_ml(path, payload)
     url = f"{config.ML_INFERENCE_URL}{path}"
     try:
         response = httpx.post(url, json=payload, timeout=_TIMEOUT)
@@ -47,6 +122,8 @@ def _post(path: str, payload: dict[str, Any]) -> dict[str, Any]:
 
 
 def _get(path: str) -> dict[str, Any]:
+    if _use_inprocess_ml():
+        return _inprocess_ml(path)
     url = f"{config.ML_INFERENCE_URL}{path}"
     try:
         response = httpx.get(url, timeout=_TIMEOUT)
