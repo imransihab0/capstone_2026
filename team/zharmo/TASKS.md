@@ -1,26 +1,26 @@
-# Task Roadmap: Sharmarke Abdi Abdullahi (`@zharmo`)
+# Tasks — Sharmarke Abdi Abdullahi (`@zharmo`)
 
-- [x] **M1: Agricultural Document Corpus Preparation**
-  - [x] Gather official text excerpts from BARC Fertilizer Recommendation Guide & BRRI manuals.
-  - [x] Format document passages into structured JSON (`data/corpus/farming_guides.json`) with sections and citation IDs.
-  - [x] Provide sample verification questions and ground-truth answers for agent evaluation.
+## Done
 
-- [x] **M2: Neo-Brutalist Core UI & Design System**
-  - [x] Implement base HTML5/CSS3 template conforming to `docs/FRONTEND_DESIGN.md`.
-  - [x] Implement halftone dotted canvas background and 2.5px solid border tokens.
-  - [x] Implement instant Dark/Light theme inversion with `localStorage` persistence.
-  - [x] Build navigation header with offline/online indicator and infinite marquee ticker.
+- [x] Mission-control design system — tokens, type scale, committed dark theme
+- [x] Shell: status bar, icon rail, five views, responsive to phone width
+- [x] Console: conversation, composer, photo attachment, suggestion cards
+- [x] Live agent-trace panel — calls grouped by pipeline node, failures auto-expanded
+- [x] Season-plan view: KPI tiles, dated timeline, itemised cost, provenance
+- [x] Fair-price market view, with both price-anomaly tails explained
+- [x] Audit-trail view read back from the database
+- [x] "How it works" view generated from the live tool whitelist
+- [x] XSS-safe markdown renderer with numeric-column detection in tables
+- [x] Agent control tokens → real buttons, tap-to-dial, and the payment confirm dialog
+- [x] Citation strip built from actual tool results, unverified sources flagged
+- [x] Bengali and English throughout, with a persisted preference
+- [x] Service worker: shell cached, `/api/` never cached
+- [x] Honest status pills, including the last real LLM outcome
 
-- [x] **M3: Micro-Interactions & React Bits (Vanilla Implementations)**
-  - [x] Implement `SpotlightCard` cursor glow tracking.
-  - [x] Implement `MagnetButton` spring pull effect.
-  - [x] Implement `TiltedCard` 3D perspective pitch and yaw.
-  - [x] Implement `DecryptedText` monospace scramble reveal.
-  - [x] Implement `ClickSpark` canvas burst and `AnimatedCounter` number tickers.
+## Next
 
-- [x] **M4: Application Screens & Offline Caching**
-  - [x] Farmer dashboard: Plot registration & land area converter (Bigha/Decimal to Hectares).
-  - [x] Planning screen: Conversational Open Peeps avatar with reactive speech bubbles.
-  - [x] Marketplace screen: Common-unit price comparison table and Fair-Price badges.
-  - [x] Shopping basket: Budget progress bar and alternative product recommendations.
-  - [x] Service Worker (`sw.js`) and IndexedDB sync for offline viewing with timestamps.
+- [ ] Verify the layout on a real phone — the breakpoints are written but device-untested
+- [ ] Render the season calendar as a Gantt-style strip, not only a list
+- [ ] Keyboard navigation for the trace panel
+- [ ] A skeleton state for the plan and market views while they load
+- [ ] Screen-reader pass with VoiceOver on the trace panel's live region

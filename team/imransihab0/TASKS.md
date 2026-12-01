@@ -1,34 +1,26 @@
-# Task Roadmap: Imranul Islam Sihab (`@imransihab0`)
+# Tasks — Imranul Islam Sihab (`@imransihab0`)
 
-- [x] **M1: Architecture & Specifications**
-  - [x] Analyze Capstone proposal requirements and formulate technical specifications.
-  - [x] Author `docs/TECH_STACK.md`, `docs/ARCHITECTURE.md`, and `docs/VERSION_CONTROL_WORKFLOW.md`.
-  - [x] Author `docs/FRONTEND_DESIGN.md` establishing the Neo-brutalist theme and tokens.
-  - [x] Establish Git repository workflows, branches, and collaborator contexts.
+## Done
 
-- [x] **M2: Convex Database Schema & Core Arithmetic Engine**
-  - [x] Implement `convex/schema.ts` with type-safe tables and vector search index.
-  - [x] Write unit conversion engine (Bigha, Katha, Decimal, Acre to Hectares) with Vitest/Bun tests.
-  - [x] Write price-per-unit calculation engine with delivery fee inclusion and tests.
-  - [x] Create Convex mutations and queries for plot, marketplace listing, order, and plan CRUD.
+- [x] Deterministic land-area engine, with the 33/50-decimal district bigha
+- [x] Deterministic fair-price engine: per-common-unit pricing, median benchmarking, basket swaps
+- [x] Deterministic fertilizer engine reading published BARC rates from the corpus
+- [x] Convex schema, server-side functions, and a typed HTTP client
+- [x] Convex-primary persistence with a SQLite mirror and *loud* degradation
+- [x] Gemini adapter: schema translation, bounded tool-calling, honest error mapping
+- [x] The deterministic Agent Graph — 11 nodes, synthesis with no tool surface
+- [x] ReAct loop with failover to the graph when the model is unreachable
+- [x] Deterministic intake for English, Bengali script and romanised Bengali
+- [x] 28-tool whitelist with argument filtering and the confirmation gate
+- [x] Audit trail: one row per tool call, surfaced live and read back from the database
+- [x] FastAPI surface with per-dependency health reporting
+- [x] `verify_stack` and the 7-scenario evaluation suite
+- [x] 208 tests
 
-- [x] **M3: API Endpoints & Auth Guards**
-  - [x] Set up Bun HTTP API runtime (`src/index.ts`) with low-bandwidth JSON routes.
-  - [x] Implement deterministic land area conversion endpoint (`/api/v1/convert-area`).
-  - [x] Implement common-unit pricing endpoint (`/api/v1/calculate-pricing`).
-  - [x] Implement basket budget evaluation endpoint (`/api/v1/evaluate-basket`).
-  - [x] Integrate Open-Meteo weather API connector.
+## Next
 
-- [x] **M4: Agentic Orchestration & Tool Execution Loop**
-  - [x] Implement Gemini agent orchestrator (`src/agent/orchestrator.ts`).
-  - [x] Implement approved server-side tools (`src/agent/tools.ts`) with strict whitelist rejection.
-  - [x] Implement parameter interrogation for missing farmer goals (AI-03).
-  - [x] Build agent execution telemetry logger capturing tool steps and latency.
-  - [x] Implement the mandatory user confirmation step prior to saving plans.
-
-- [x] **M5: Integration, CI/CD & Delivery**
-  - [x] Integrate ML microservice models and client components.
-  - [x] Configure automated GitHub Actions CI/CD workflow (`.github/workflows/ci.yml`).
-  - [x] Author Convex database seeding script (`convex/seed.ts`).
-  - [x] Author and pass all 5 Capstone evaluation benchmark scenarios (`scripts/evaluate_scenarios.ts`).
-  - [x] Finalize verification reports for Capstone defense.
+- [ ] Expand published fertilizer doses beyond the current eight crops
+- [ ] Upazila-level resolution for soil and AWD lookups, not district
+- [ ] Persist `weatherAlerts` from the alert watcher rather than recomputing each poll
+- [ ] A scenario covering the livestock path end to end
+- [ ] Rate-limit `web_search` and cache its results per session

@@ -1,70 +1,48 @@
 import { v } from "convex/values";
-import { mutation, query } from "./_generated/server";
+import { internalMutation, internalQuery } from "./_generated/server";
 
 /**
- * Mutation to save a seasonal crop plan.
- * INVARIANT: Requires explicit user confirmation gate before persisting.
+ * The persisted season plan.
+ *
+ * One plan per session, replaced on regeneration. It is stored rather than
+ * recomputed because the background alert watcher scores the *saved* dates
+ * against each new forecast — a plan the farmer never saw cannot be watched.
  */
-export const saveSeasonalPlan = mutation({
-  args: {
-    farmerId: v.id("users"),
-    plotId: v.id("plots"),
-    cropId: v.id("crops"),
-    targetSeason: v.string(),
-    budget: v.number(),
-    totalEstimatedCost: v.number(),
-    userConfirmed: v.boolean(),
-    calendar: v.array(
-      v.object({
-        stage: v.string(),
-        date: v.string(),
-        action: v.string(),
-        adviceSource: v.string(),
-      })
-    ),
-    requiredInputs: v.array(
-      v.object({
-        productType: v.string(),
-        requiredQuantity: v.number(),
-        unit: v.string(),
-        estimatedCost: v.number(),
-      })
-    ),
-  },
-  handler: async (ctx, args) => {
-    if (!args.userConfirmed) {
-      throw new Error("Safety Invariant: Seasonal plan cannot be saved without explicit farmer confirmation.");
-    }
 
-    const planId = await ctx.db.insert("seasonalPlans", {
-      farmerId: args.farmerId,
-      plotId: args.plotId,
-      cropId: args.cropId,
-      targetSeason: args.targetSeason,
-      budget: args.budget,
-      totalEstimatedCost: args.totalEstimatedCost,
-      status: "confirmed",
-      calendar: args.calendar,
-      requiredInputs: args.requiredInputs,
-      createdAt: Date.now(),
+export const save = internalMutation({
+  args: { sessionId: v.string(), plan: v.any() },
+  handler: async (ctx, args) => {
+    const crop =
+      typeof args.plan?.crop === "string"
+        ? args.plan.crop
+        : typeof args.plan?.crop_key === "string"
+          ? args.plan.crop_key
+          : undefined;
+    const existing = await ctx.db
+      .query("seasonPlans")
+      .withIndex("by_session", (q) => q.eq("sessionId", args.sessionId))
+      .first();
+    if (existing) {
+      await ctx.db.patch(existing._id, { plan: args.plan, crop, updatedAt: Date.now() });
+      return { ok: true, replaced: true };
+    }
+    await ctx.db.insert("seasonPlans", {
+      sessionId: args.sessionId,
+      plan: args.plan,
+      crop,
       updatedAt: Date.now(),
     });
-
-    return { planId, status: "confirmed" };
+    return { ok: true, replaced: false };
   },
 });
 
-/**
- * Query to fetch all seasonal plans for a farmer.
- */
-export const getFarmerPlans = query({
-  args: {
-    farmerId: v.id("users"),
-  },
+export const get = internalQuery({
+  args: { sessionId: v.string() },
   handler: async (ctx, args) => {
-    return await ctx.db
-      .query("seasonalPlans")
-      .withIndex("by_farmer", (q) => q.eq("farmerId", args.farmerId))
-      .collect();
+    const row = await ctx.db
+      .query("seasonPlans")
+      .withIndex("by_session", (q) => q.eq("sessionId", args.sessionId))
+      .first();
+    return row ? row.plan : null;
   },
 });

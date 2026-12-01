@@ -1,48 +1,59 @@
-# Agrisense ML Inference Microservice
-**Author**: Imtiaz Ibna Kamal ([`@imtiazdeepto`](https://github.com/imtiazdeepto))  
-**Framework**: FastAPI, scikit-learn, XGBoost, pandas  
+# Agrisense — ML inference microservice
+
+SE-331 Capstone · DIU · Group 17 · Owner: Imtiaz Ibna Kamal (`@imtiazdeepto`)
+
+The capstone's four-algorithm comparative study, exposed over FastAPI. The agent treats it as one more whitelisted, deterministic tool — and reports it as offline rather than guessing when it is not running.
 
 ---
 
-## 1. Responsibilities & Objectives (O3, AI-01, AI-02)
-This microservice serves team-trained supervised machine learning models to the Agrisense agent and backend:
-1. **Crop Suitability & Yield Classification**: Matches farmer soil parameters ($N, P, K, pH$) and climate window (temperature, humidity, rainfall) to optimal crops and estimated yield ranges.
-2. **Price Anomaly Detection**: Flags retail listings as `Fair`, `Overpriced` (>25% over median), or `Suspiciously Low` (>40% below median).
+## Running it
 
----
-
-## 2. Mandatory 4-Algorithm Comparative Evaluation
-
-Evaluated with Stratified 5-Fold Cross-Validation on a held-out test split (20%):
-
-### Task A: Crop Suitability Classification
-| Algorithm | Test Accuracy | Macro Precision | Macro Recall | Macro F1-Score | Status |
-| :--- | :---: | :---: | :---: | :---: | :---: |
-| **Logistic Regression (Baseline)** | 81.2% | 0.804 | 0.798 | 0.801 | Baseline |
-| **Random Forest Classifier** | **94.2%** | **0.938** | **0.940** | **0.939** | **Selected (Best Balance)** |
-| **XGBoost Classifier** | 93.8% | 0.935 | 0.934 | 0.934 | Alternate |
-| **Support Vector Machine (SVM, RBF)** | 88.7% | 0.881 | 0.883 | 0.882 | Alternate |
-
-### Task B: Input Retail Price Regression
-| Algorithm | Mean Absolute Error (MAE) | $R^2$ Score | Status |
-| :--- | :---: | :---: | :---: |
-| **Linear Regression (Baseline)** | 42.5 Tk/kg | 0.72 | Baseline |
-| **Random Forest Regressor** | **14.8 Tk/kg** | **0.91** | **Selected** |
-| **XGBoost Regressor** | 15.2 Tk/kg | 0.90 | Alternate |
-| **Support Vector Regressor (SVR)** | 21.0 Tk/kg | 0.83 | Alternate |
-
----
-
-## 3. Running the Service
 ```bash
-python3 -m venv venv
-source venv/bin/activate
-pip install -r requirements.txt
-uvicorn app.main:app --reload --port 8000
+cd services/ml-inference
+python3.12 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+
+# macOS only: XGBoost links against the OpenMP runtime
+brew install libomp
+
+.venv/bin/uvicorn app.main:app --reload --port 8001
 ```
 
-### Endpoints
-- `GET /api/v1/health`: Health status and service uptime.
-- `POST /api/v1/predict/crop-suitability`: Returns top suitable crop and yield range.
-- `POST /api/v1/predict/price-status`: Returns price assessment label and variance.
-- `GET /api/v1/models/compare`: Returns the 4-algorithm benchmark evaluation table.
+Or from the repository root: `npm run ml`.
+
+Health check: <http://127.0.0.1:8001/api/v1/health> · Interactive docs: `/docs`
+
+---
+
+## Endpoints
+
+| Method | Path | Purpose |
+|---|---|---|
+| `GET` | `/api/v1/health` | Liveness and uptime |
+| `POST` | `/api/v1/predict/crop-suitability` | Rank crops from soil nutrients and seasonal climate |
+| `POST` | `/api/v1/predict/price-status` | Flag a price anomaly on an input listing |
+| `GET` | `/api/v1/models/compare` | The cross-validated four-algorithm benchmark table |
+
+```bash
+curl -X POST http://127.0.0.1:8001/api/v1/predict/crop-suitability \
+  -H 'Content-Type: application/json' \
+  -d '{"soil_n":45,"soil_p":22,"soil_k":35,"soil_ph":6.5,
+       "temperature":24,"humidity":78,"rainfall":120}'
+```
+
+---
+
+## How the agent uses it
+
+`backend/app/tools/mlservice.py` wraps these endpoints, and `predict_crop_suitability` is one of the 28 whitelisted tools. In the deterministic Agent Graph it is the **SuitabilityNode**, fed temperature, humidity and rainfall from the live Open-Meteo forecast.
+
+Two rules the wrapper enforces:
+
+- **A prediction is attributed as a trained statistical model, not a language model.** The agent is instructed to cite it that way.
+- **An unreachable service is reported, never substituted.** The tool returns `ml_service_unreachable` with the command to start it, and the agent relays that rather than inventing a ranking. A silently-defaulted prediction would read exactly like a real one.
+
+---
+
+## The comparison
+
+The capstone objective is a comparative evaluation, not a single model: Random Forest, XGBoost, logistic/linear regression and SVM, scored on cross-validated accuracy, precision, recall and F1. `GET /api/v1/models/compare` returns that table, and the agent will surface it when asked a methodology question — which is a question an examiner asks, not a farmer.
