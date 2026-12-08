@@ -21,11 +21,25 @@ import httpx
 from .. import config
 
 _TIMEOUT = httpx.Timeout(connect=2.0, read=8.0, write=8.0, pool=2.0)
+_REMOTE_TIMEOUT = httpx.Timeout(connect=5.0, read=25.0, write=10.0, pool=5.0)
 _ML_CACHE: dict[str, Any] = {}
 
 
+def _is_local_ml_url() -> bool:
+    return "127.0.0.1" in config.ML_INFERENCE_URL or "localhost" in config.ML_INFERENCE_URL
+
+
+def _ml_base_url() -> str:
+    base = config.ML_INFERENCE_URL.rstrip("/")
+    return base if base.endswith("/api/v1") else f"{base}/api/v1"
+
+
+def _request_timeout() -> httpx.Timeout:
+    return _TIMEOUT if _is_local_ml_url() else _REMOTE_TIMEOUT
+
+
 def _use_inprocess_ml() -> bool:
-    return config.IS_VERCEL and ("127.0.0.1" in config.ML_INFERENCE_URL or "localhost" in config.ML_INFERENCE_URL)
+    return config.IS_VERCEL and _is_local_ml_url()
 
 
 def _load_ml_pipeline():
@@ -98,16 +112,16 @@ def _inprocess_ml(path: str, payload: dict[str, Any] | None = None) -> dict[str,
 def _post(path: str, payload: dict[str, Any]) -> dict[str, Any]:
     if _use_inprocess_ml():
         return _inprocess_ml(path, payload)
-    url = f"{config.ML_INFERENCE_URL}{path}"
+    url = f"{_ml_base_url()}{path}"
     try:
-        response = httpx.post(url, json=payload, timeout=_TIMEOUT)
+        response = httpx.post(url, json=payload, timeout=_request_timeout())
         response.raise_for_status()
         return response.json()
     except httpx.ConnectError:
         return {
             "error": "ml_service_unreachable",
             "message": (
-                f"The ML inference microservice is not running at {config.ML_INFERENCE_URL}. "
+                f"The ML inference microservice is not running at {_ml_base_url()}. "
                 "Start it with: cd services/ml-inference && uvicorn app.main:app --port 8001. "
                 "Do not substitute a guessed prediction."
             ),
@@ -125,15 +139,15 @@ def _post(path: str, payload: dict[str, Any]) -> dict[str, Any]:
 def _get(path: str) -> dict[str, Any]:
     if _use_inprocess_ml():
         return _inprocess_ml(path)
-    url = f"{config.ML_INFERENCE_URL}{path}"
+    url = f"{_ml_base_url()}{path}"
     try:
-        response = httpx.get(url, timeout=_TIMEOUT)
+        response = httpx.get(url, timeout=_request_timeout())
         response.raise_for_status()
         return response.json()
     except httpx.ConnectError:
         return {
             "error": "ml_service_unreachable",
-            "message": f"The ML inference microservice is not running at {config.ML_INFERENCE_URL}.",
+            "message": f"The ML inference microservice is not running at {_ml_base_url()}.",
         }
     except (httpx.HTTPError, ValueError) as exc:
         return {"error": "ml_service_failed", "message": f"{type(exc).__name__}: {exc}"}
@@ -181,6 +195,6 @@ def health() -> dict[str, Any]:
     result = _get("/health")
     return {
         "reachable": "error" not in result,
-        "url": config.ML_INFERENCE_URL,
+        "url": _ml_base_url(),
         **({"detail": result} if "error" not in result else {"reason": result.get("message")}),
     }

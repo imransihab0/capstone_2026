@@ -57,3 +57,17 @@ Two rules the wrapper enforces:
 ## The comparison
 
 The capstone objective is a comparative evaluation, not a single model: Random Forest, XGBoost, logistic/linear regression and SVM, scored on cross-validated accuracy, precision, recall and F1. `GET /api/v1/models/compare` returns that table, and the agent will surface it when asked a methodology question — which is a question an examiner asks, not a farmer.
+
+---
+
+## Deploying to Render + Connecting to Vercel
+
+1. On **Render**, create a **New Web Service** (or Blueprint via `/render.yaml`) connected to this repository:
+   - **Root Directory**: `services/ml-inference`
+   - **Environment / Runtime**: `Docker` (uses `services/ml-inference/Dockerfile`)
+   - **Health Check Path**: `/api/v1/health`
+2. Once deployed (e.g. `https://agrisense-ml-inference.onrender.com`), open your **Vercel** project → **Settings → Environment Variables** and add:
+   ```env
+   ML_INFERENCE_URL=https://agrisense-ml-inference.onrender.com/api/v1
+   ```
+3. Redeploy Vercel so the backend routes all live predictions to the Render `.joblib` microservice.
