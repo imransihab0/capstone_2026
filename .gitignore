@@ -28,9 +28,10 @@ backend/.chroma/
 backend/*.sqlite3
 backend/*.sqlite3-wal
 backend/*.sqlite3-shm
-# Trained model artifacts.
+# Trained model artifacts (keep production .joblib models tracked for deployment).
 *.pkl
 *.joblib
+!services/ml-inference/models/*.joblib
 
 # --- Build / cache ---------------------------------------------------------
 dist/

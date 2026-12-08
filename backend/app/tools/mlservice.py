@@ -83,6 +83,7 @@ def _inprocess_ml(path: str, payload: dict[str, Any] | None = None) -> dict[str,
             temp=float(payload.get("temperature", 25.0)),
             humidity=float(payload.get("humidity", 78.0)),
             rain=float(payload.get("rainfall", 120.0)),
+            aez_code=str(payload.get("aez_code") or "AEZ-8"),
         )
     if path == "/predict/price-status" and payload is not None:
         return ml["price"].evaluate(

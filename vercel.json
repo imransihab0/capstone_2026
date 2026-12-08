@@ -2,7 +2,7 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "functions": {
     "api/index.py": {
-      "includeFiles": "{backend/app/**,backend/data/**,services/ml-inference/app/**}"
+      "includeFiles": "{backend/app/**,backend/data/**,services/ml-inference/app/**,services/ml-inference/models/**}"
     }
   }
 }
