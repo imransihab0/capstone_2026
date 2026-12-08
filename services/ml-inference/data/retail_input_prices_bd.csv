@@ -1,0 +1,1201 @@
+listing_id,district,division,product_type,product_name,pack_size,pack_unit,listed_price_bdt,delivery_charge_bdt,effective_unit_price_bdt,benchmark_median_bdt,variance_percentage,price_status
+BD-PRICE-0001,Jashore,Khulna,urea,Urea (Loose Retail),5.0,kg,109.1,40,29.82,29.0,2.83,fair
+BD-PRICE-0002,Khulna,Khulna,boron,Solubor Boron,0.5,kg,168.97,30,397.94,415.51,-4.23,fair
+BD-PRICE-0003,Jashore,Khulna,seed,BARI Gom-33 Wheat Seed,10.0,kg,787.1,60,84.71,52.97,59.92,overpriced
+BD-PRICE-0004,Rangpur,Rangpur,boron,Solubor Boron,0.5,kg,144.67,30,349.34,398.34,-12.3,fair
+BD-PRICE-0005,Khulna,Khulna,seed,BARI Hybrid Maize-9 Seed,1.0,kg,346.19,40,386.19,458.48,-15.77,fair
+BD-PRICE-0006,Dinajpur,Rangpur,tsp,TSP (Triple Super Phosphate),50.0,kg,854.0,180,20.68,26.27,-21.28,fair
+BD-PRICE-0007,Cumilla,Chattogram,seed,BARI Hybrid Maize-9 Seed,1.0,kg,146.48,60,206.48,469.66,-56.04,suspiciously_low
+BD-PRICE-0008,Rangpur,Rangpur,dap,DAP (Di-Ammonium Phosphate),50.0,kg,1585.0,120,34.1,21.76,56.71,overpriced
+BD-PRICE-0009,Mymensingh,Mymensingh,pesticide,Mancozeb 80WP Fungicide,1.0,kg,739.19,40,779.19,668.04,16.64,fair
+BD-PRICE-0010,Tangail,Dhaka,gypsum,Gypsum (Sulphur),50.0,kg,187.5,150,6.75,11.62,-41.91,suspiciously_low
+BD-PRICE-0011,Jashore,Khulna,mop,MoP (Muriate of Potash),50.0,kg,914.0,120,20.68,20.96,-1.34,fair
+BD-PRICE-0012,Jashore,Khulna,pesticide,Carbofuran 3G (Furadan),0.25,kg,36.95,30,267.8,751.5,-64.36,suspiciously_low
+BD-PRICE-0013,Bogura,Rajshahi,pesticide,Carbofuran 3G (Furadan),0.25,kg,168.31,15,733.24,771.24,-4.93,fair
+BD-PRICE-0014,Mymensingh,Mymensingh,pesticide,Carbofuran 3G (Furadan),0.25,kg,253.9,15,1075.6,738.98,45.55,overpriced
+BD-PRICE-0015,Dinajpur,Rangpur,gypsum,Gypsum (Sulphur),50.0,kg,540.5,150,13.81,12.16,13.57,fair
+BD-PRICE-0016,Cumilla,Chattogram,pesticide,Carbofuran 3G (Bulk Pack),1.0,kg,622.86,30,652.86,692.61,-5.74,fair
+BD-PRICE-0017,Sylhet,Sylhet,pesticide,Cartap 50SP (Stem Borer),1.0,kg,1138.6,20,1158.6,903.78,28.19,overpriced
+BD-PRICE-0018,Cumilla,Chattogram,seed,BARI Hybrid Maize-9 Seed,1.0,kg,485.44,30,515.44,470.55,9.54,fair
+BD-PRICE-0019,Bogura,Rajshahi,seed,BARI Gom-33 Wheat Seed,10.0,kg,183.0,40,22.3,54.15,-58.82,suspiciously_low
+BD-PRICE-0020,Tangail,Dhaka,pesticide,Carbofuran 3G (Furadan),0.25,kg,179.46,30,837.84,729.65,14.83,fair
+BD-PRICE-0021,Khulna,Khulna,seed,BRRI dhan28/29 Boro Seed,10.0,kg,729.4,40,76.94,89.56,-14.09,fair
+BD-PRICE-0022,Rangpur,Rangpur,urea,Urea (Loose Retail),5.0,kg,105.25,30,27.05,28.83,-6.17,fair
+BD-PRICE-0023,Rajshahi,Rajshahi,seed,BARI Gom-33 Wheat Seed,10.0,kg,431.1,40,47.11,56.6,-16.77,fair
+BD-PRICE-0024,Mymensingh,Mymensingh,seed,BARI Hybrid Maize-9 Seed,1.0,kg,465.36,30,495.36,432.67,14.49,fair
+BD-PRICE-0025,Barishal,Barishal,seed,BRRI dhan28/29 Boro Seed,10.0,kg,943.1,20,96.31,87.61,9.93,fair
+BD-PRICE-0026,Khulna,Khulna,urea,Urea (BCIC Granular),50.0,kg,1404.0,120,30.48,26.13,16.65,fair
+BD-PRICE-0027,Sylhet,Sylhet,boron,Solubor Boron,0.5,kg,193.19,30,446.38,392.14,13.83,fair
+BD-PRICE-0028,Dinajpur,Rangpur,tsp,TSP (Triple Super Phosphate),50.0,kg,1984.0,150,42.68,28.01,52.37,overpriced
+BD-PRICE-0029,Dinajpur,Rangpur,zinc_sulphate,Zinc Sulphate (Heptahydrate),1.0,kg,286.75,60,346.75,255.63,35.65,overpriced
+BD-PRICE-0030,Khulna,Khulna,pesticide,Cartap 50SP (Stem Borer),1.0,kg,1058.02,20,1078.02,925.73,16.45,fair
+BD-PRICE-0031,Gazipur,Dhaka,mop,MoP (Muriate of Potash),50.0,kg,957.5,100,21.15,20.87,1.34,fair
+BD-PRICE-0032,Rajshahi,Rajshahi,tsp,TSP (Triple Super Phosphate),50.0,kg,571.0,180,15.02,27.12,-44.62,suspiciously_low
+BD-PRICE-0033,Jashore,Khulna,tsp,TSP (Triple Super Phosphate),50.0,kg,865.5,180,20.91,26.18,-20.13,fair
+BD-PRICE-0034,Bogura,Rajshahi,pesticide,Carbofuran 3G (Furadan),0.25,kg,169.19,20,756.76,788.53,-4.03,fair
+BD-PRICE-0035,Rajshahi,Rajshahi,pesticide,Carbofuran 3G (Bulk Pack),1.0,kg,646.26,40,686.26,694.37,-1.17,fair
+BD-PRICE-0036,Bogura,Rajshahi,seed,BARI Hybrid Maize-9 Seed,1.0,kg,601.7,30,631.7,448.89,40.72,overpriced
+BD-PRICE-0037,Sylhet,Sylhet,gypsum,Gypsum (Sulphur),50.0,kg,531.5,120,13.03,12.34,5.59,fair
+BD-PRICE-0038,Dinajpur,Rangpur,seed,BRRI dhan28/29 Boro Seed,10.0,kg,812.2,40,85.22,92.46,-7.83,fair
+BD-PRICE-0039,Gazipur,Dhaka,tsp,TSP (Kafco 25kg Bag),25.0,kg,319.25,100,16.77,33.31,-49.65,suspiciously_low
+BD-PRICE-0040,Rangpur,Rangpur,urea,Urea (BCIC Granular),50.0,kg,1108.0,100,24.16,26.03,-7.18,fair
+BD-PRICE-0041,Jashore,Khulna,dap,DAP (Di-Ammonium Phosphate),50.0,kg,1184.5,150,26.69,21.98,21.43,fair
+BD-PRICE-0042,Cumilla,Chattogram,pesticide,Carbofuran 3G (Furadan),0.25,kg,67.07,30,388.28,759.36,-48.87,suspiciously_low
+BD-PRICE-0043,Jashore,Khulna,mop,MoP (Muriate of Potash),50.0,kg,749.5,180,18.59,20.18,-7.88,fair
+BD-PRICE-0044,Gazipur,Dhaka,pesticide,Mancozeb 80WP Fungicide,1.0,kg,663.16,40,703.16,666.29,5.53,fair
+BD-PRICE-0045,Gazipur,Dhaka,gypsum,Gypsum (Sulphur),50.0,kg,837.5,150,19.75,12.26,61.09,overpriced
+BD-PRICE-0046,Khulna,Khulna,seed,BARI Hybrid Maize-9 Seed,1.0,kg,458.06,30,488.06,439.68,11.0,fair
+BD-PRICE-0047,Bogura,Rajshahi,pesticide,Carbofuran 3G (Furadan),0.25,kg,255.23,20,1100.92,736.12,49.56,overpriced
+BD-PRICE-0048,Dinajpur,Rangpur,tsp,TSP (Triple Super Phosphate),50.0,kg,1008.0,80,21.76,27.84,-21.84,fair
+BD-PRICE-0049,Mymensingh,Mymensingh,urea,Urea (BCIC Granular),50.0,kg,363.5,180,10.87,26.12,-58.38,suspiciously_low
+BD-PRICE-0050,Dinajpur,Rangpur,pesticide,Carbofuran 3G (Furadan),0.25,kg,154.46,15,677.84,753.71,-10.07,fair
+BD-PRICE-0051,Gazipur,Dhaka,gypsum,Gypsum (Sulphur),50.0,kg,522.5,80,12.05,12.16,-0.9,fair
+BD-PRICE-0052,Rajshahi,Rajshahi,seed,BARI Hybrid Maize-9 Seed,1.0,kg,337.84,60,397.84,441.2,-9.83,fair
+BD-PRICE-0053,Khulna,Khulna,dap,DAP (Di-Ammonium Phosphate),50.0,kg,751.5,80,16.63,20.98,-20.73,fair
+BD-PRICE-0054,Sylhet,Sylhet,urea,Urea (Loose Retail),5.0,kg,147.8,40,37.56,27.4,37.08,overpriced
+BD-PRICE-0055,Rangpur,Rangpur,pesticide,Cartap 50SP (Stem Borer),1.0,kg,805.29,60,865.29,923.85,-6.34,fair
+BD-PRICE-0056,Sylhet,Sylhet,tsp,TSP (Triple Super Phosphate),50.0,kg,1413.0,150,31.26,27.21,14.88,fair
+BD-PRICE-0057,Tangail,Dhaka,pesticide,Carbofuran 3G (Furadan),0.25,kg,91.94,15,427.76,794.45,-46.16,suspiciously_low
+BD-PRICE-0058,Rangpur,Rangpur,tsp,TSP (Kafco 25kg Bag),25.0,kg,747.25,100,33.89,32.37,4.7,fair
+BD-PRICE-0059,Mymensingh,Mymensingh,pesticide,Mancozeb 80WP Fungicide,1.0,kg,529.56,40,569.56,681.19,-16.39,fair
+BD-PRICE-0060,Rajshahi,Rajshahi,urea,Urea (Loose Retail),5.0,kg,78.15,40,23.63,27.42,-13.82,fair
+BD-PRICE-0061,Jashore,Khulna,boron,Solubor Boron,0.5,kg,42.39,20,124.78,385.47,-67.63,suspiciously_low
+BD-PRICE-0062,Barishal,Barishal,gypsum,Gypsum (Sulphur),50.0,kg,515.5,180,13.91,11.65,19.4,fair
+BD-PRICE-0063,Mymensingh,Mymensingh,gypsum,Gypsum (Sulphur),50.0,kg,448.5,150,11.97,12.12,-1.24,fair
+BD-PRICE-0064,Tangail,Dhaka,boron,Solubor Boron,0.5,kg,170.13,20,380.26,400.53,-5.06,fair
+BD-PRICE-0065,Tangail,Dhaka,pesticide,Carbofuran 3G (Furadan),0.25,kg,46.99,30,307.96,729.86,-57.81,suspiciously_low
+BD-PRICE-0066,Bogura,Rajshahi,mop,MoP (Muriate of Potash),50.0,kg,779.5,100,17.59,20.74,-15.19,fair
+BD-PRICE-0067,Gazipur,Dhaka,mop,MoP (Muriate of Potash),50.0,kg,379.0,180,11.18,20.25,-44.79,suspiciously_low
+BD-PRICE-0068,Jashore,Khulna,pesticide,Carbofuran 3G (Bulk Pack),1.0,kg,533.36,60,593.36,662.9,-10.49,fair
+BD-PRICE-0069,Mymensingh,Mymensingh,mop,MoP (Muriate of Potash),50.0,kg,1427.5,100,30.55,19.67,55.31,overpriced
+BD-PRICE-0070,Dinajpur,Rangpur,urea,Urea (BCIC Granular),50.0,kg,1286.0,150,28.72,27.67,3.79,fair
+BD-PRICE-0071,Barishal,Barishal,dap,DAP (Di-Ammonium Phosphate),50.0,kg,312.5,150,9.25,21.6,-57.18,suspiciously_low
+BD-PRICE-0072,Dinajpur,Rangpur,urea,Urea (Loose Retail),5.0,kg,18.8,30,9.76,28.25,-65.45,suspiciously_low
+BD-PRICE-0073,Barishal,Barishal,boron,Solubor Boron,0.5,kg,163.78,30,387.56,416.91,-7.04,fair
+BD-PRICE-0074,Khulna,Khulna,boron,Solubor Boron,0.5,kg,142.38,30,344.76,415.62,-17.05,fair
+BD-PRICE-0075,Mymensingh,Mymensingh,seed,BRRI dhan28/29 Boro Seed,10.0,kg,778.8,20,79.88,89.25,-10.5,fair
+BD-PRICE-0076,Mymensingh,Mymensingh,urea,Urea (BCIC Granular),50.0,kg,1348.0,150,29.96,27.74,8.0,fair
+BD-PRICE-0077,Dinajpur,Rangpur,urea,Urea (BCIC Granular),50.0,kg,1719.5,150,37.39,27.28,37.06,overpriced
+BD-PRICE-0078,Barishal,Barishal,boron,Solubor Boron,0.5,kg,196.51,30,453.02,418.19,8.33,fair
+BD-PRICE-0079,Khulna,Khulna,seed,BARI Gom-33 Wheat Seed,10.0,kg,621.6,40,66.16,54.53,21.33,fair
+BD-PRICE-0080,Bogura,Rajshahi,boron,Solubor Boron,0.5,kg,184.6,15,399.2,386.64,3.25,fair
+BD-PRICE-0081,Rajshahi,Rajshahi,tsp,TSP (Kafco 25kg Bag),25.0,kg,821.25,150,38.85,32.92,18.01,fair
+BD-PRICE-0082,Khulna,Khulna,seed,BARI Gom-33 Wheat Seed,10.0,kg,483.2,60,54.32,55.26,-1.7,fair
+BD-PRICE-0083,Cumilla,Chattogram,pesticide,Cartap 50SP (Stem Borer),1.0,kg,947.02,60,1007.02,893.65,12.69,fair
+BD-PRICE-0084,Rajshahi,Rajshahi,tsp,TSP (Triple Super Phosphate),50.0,kg,1208.5,180,27.77,27.95,-0.64,fair
+BD-PRICE-0085,Khulna,Khulna,tsp,TSP (Triple Super Phosphate),50.0,kg,2259.0,80,46.78,26.76,74.81,overpriced
+BD-PRICE-0086,Bogura,Rajshahi,seed,BRRI dhan28/29 Boro Seed,10.0,kg,722.8,30,75.28,89.9,-16.26,fair
+BD-PRICE-0087,Barishal,Barishal,urea,Urea (BCIC Granular),50.0,kg,1755.5,80,36.71,27.89,31.62,overpriced
+BD-PRICE-0088,Gazipur,Dhaka,urea,Urea (Loose Retail),5.0,kg,71.9,40,22.38,27.07,-17.33,fair
+BD-PRICE-0089,Dinajpur,Rangpur,urea,Urea (BCIC Granular),50.0,kg,1825.5,120,38.91,26.61,46.22,overpriced
+BD-PRICE-0090,Khulna,Khulna,pesticide,Cartap 50SP (Stem Borer),1.0,kg,1046.76,20,1066.76,876.66,21.68,fair
+BD-PRICE-0091,Tangail,Dhaka,tsp,TSP (Triple Super Phosphate),50.0,kg,1185.5,150,26.71,28.02,-4.68,fair
+BD-PRICE-0092,Cumilla,Chattogram,boron,Solubor Boron,0.5,kg,205.22,30,470.44,409.35,14.92,fair
+BD-PRICE-0093,Rangpur,Rangpur,tsp,TSP (Triple Super Phosphate),50.0,kg,1354.0,80,28.68,28.3,1.34,fair
+BD-PRICE-0094,Cumilla,Chattogram,pesticide,Carbofuran 3G (Furadan),0.25,kg,174.64,15,758.56,771.54,-1.68,fair
+BD-PRICE-0095,Cumilla,Chattogram,pesticide,Carbofuran 3G (Furadan),0.25,kg,184.84,15,799.36,742.02,7.73,fair
+BD-PRICE-0096,Bogura,Rajshahi,urea,Urea (Loose Retail),5.0,kg,109.7,30,27.94,28.8,-2.99,fair
+BD-PRICE-0097,Tangail,Dhaka,dap,DAP (Di-Ammonium Phosphate),50.0,kg,1453.5,150,32.07,20.85,53.81,overpriced
+BD-PRICE-0098,Dinajpur,Rangpur,dap,DAP (Di-Ammonium Phosphate),50.0,kg,1510.0,120,32.6,21.88,48.99,overpriced
+BD-PRICE-0099,Barishal,Barishal,seed,BARI Hybrid Maize-9 Seed,1.0,kg,443.09,60,503.09,449.98,11.8,fair
+BD-PRICE-0100,Tangail,Dhaka,pesticide,Mancozeb 80WP Fungicide,1.0,kg,870.27,20,890.27,630.93,41.1,overpriced
+BD-PRICE-0101,Barishal,Barishal,pesticide,Mancozeb 80WP Fungicide,1.0,kg,821.57,60,881.57,653.2,34.96,overpriced
+BD-PRICE-0102,Khulna,Khulna,urea,Urea (BCIC Granular),50.0,kg,1172.5,180,27.05,26.95,0.37,fair
+BD-PRICE-0103,Gazipur,Dhaka,pesticide,Carbofuran 3G (Bulk Pack),1.0,kg,875.31,60,935.31,654.94,42.81,overpriced
+BD-PRICE-0104,Rangpur,Rangpur,gypsum,Gypsum (Sulphur),50.0,kg,91.0,180,5.42,12.06,-55.06,suspiciously_low
+BD-PRICE-0105,Rajshahi,Rajshahi,seed,BRRI dhan28/29 Boro Seed,10.0,kg,493.3,60,55.33,94.09,-41.19,suspiciously_low
+BD-PRICE-0106,Dinajpur,Rangpur,boron,Solubor Boron,0.5,kg,182.18,15,394.36,415.81,-5.16,fair
+BD-PRICE-0107,Mymensingh,Mymensingh,pesticide,Cartap 50SP (Stem Borer),1.0,kg,1538.51,40,1578.51,932.01,69.37,overpriced
+BD-PRICE-0108,Dinajpur,Rangpur,pesticide,Carbofuran 3G (Furadan),0.25,kg,188.34,20,833.36,779.9,6.85,fair
+BD-PRICE-0109,Khulna,Khulna,pesticide,Carbofuran 3G (Furadan),0.25,kg,147.52,20,670.08,747.33,-10.34,fair
+BD-PRICE-0110,Rangpur,Rangpur,tsp,TSP (Triple Super Phosphate),50.0,kg,2051.5,120,43.43,26.78,62.17,overpriced
+BD-PRICE-0111,Dinajpur,Rangpur,pesticide,Mancozeb 80WP Fungicide,1.0,kg,1056.84,30,1086.84,674.52,61.13,overpriced
+BD-PRICE-0112,Tangail,Dhaka,boron,Solubor Boron,0.5,kg,175.5,30,411.0,411.89,-0.22,fair
+BD-PRICE-0113,Jashore,Khulna,urea,Urea (BCIC Granular),50.0,kg,2071.0,180,45.02,27.68,62.64,overpriced
+BD-PRICE-0114,Rangpur,Rangpur,pesticide,Carbofuran 3G (Furadan),0.25,kg,258.78,15,1095.12,789.69,38.68,overpriced
+BD-PRICE-0115,Cumilla,Chattogram,zinc_sulphate,Zinc Sulphate (Heptahydrate),1.0,kg,244.24,20,264.24,258.11,2.37,fair
+BD-PRICE-0116,Jashore,Khulna,pesticide,Cartap 50SP (Stem Borer),1.0,kg,716.52,40,756.52,864.59,-12.5,fair
+BD-PRICE-0117,Khulna,Khulna,pesticide,Carbofuran 3G (Furadan),0.25,kg,224.88,20,979.52,742.49,31.92,overpriced
+BD-PRICE-0118,Dinajpur,Rangpur,pesticide,Carbofuran 3G (Furadan),0.25,kg,196.31,20,865.24,796.36,8.65,fair
+BD-PRICE-0119,Cumilla,Chattogram,urea,Urea (BCIC Granular),50.0,kg,1475.0,120,31.9,26.46,20.56,fair
+BD-PRICE-0120,Rangpur,Rangpur,tsp,TSP (Triple Super Phosphate),50.0,kg,371.0,120,9.82,25.92,-62.11,suspiciously_low
+BD-PRICE-0121,Rangpur,Rangpur,urea,Urea (BCIC Granular),50.0,kg,2062.5,150,44.25,26.17,69.09,overpriced
+BD-PRICE-0122,Jashore,Khulna,seed,BARI Hybrid Maize-9 Seed,1.0,kg,406.89,60,466.89,441.33,5.79,fair
+BD-PRICE-0123,Rajshahi,Rajshahi,gypsum,Gypsum (Sulphur),50.0,kg,128.5,150,5.57,12.48,-55.37,suspiciously_low
+BD-PRICE-0124,Sylhet,Sylhet,boron,Solubor Boron,0.5,kg,336.78,20,713.56,419.4,70.14,overpriced
+BD-PRICE-0125,Rajshahi,Rajshahi,urea,Urea (Loose Retail),5.0,kg,122.0,60,36.4,27.43,32.7,overpriced
+BD-PRICE-0126,Khulna,Khulna,gypsum,Gypsum (Sulphur),50.0,kg,465.5,100,11.31,12.19,-7.22,fair
+BD-PRICE-0127,Sylhet,Sylhet,urea,Urea (Loose Retail),5.0,kg,146.95,20,33.39,29.29,14.0,fair
+BD-PRICE-0128,Gazipur,Dhaka,urea,Urea (Loose Retail),5.0,kg,138.45,60,39.69,26.93,47.38,overpriced
+BD-PRICE-0129,Barishal,Barishal,tsp,TSP (Kafco 25kg Bag),25.0,kg,611.5,180,31.66,33.24,-4.75,fair
+BD-PRICE-0130,Khulna,Khulna,boron,Solubor Boron,0.5,kg,205.1,15,440.2,415.72,5.89,fair
+BD-PRICE-0131,Rajshahi,Rajshahi,gypsum,Gypsum (Sulphur),50.0,kg,389.5,120,10.19,12.45,-18.15,fair
+BD-PRICE-0132,Rangpur,Rangpur,gypsum,Gypsum (Sulphur),50.0,kg,685.5,150,16.71,12.0,39.25,overpriced
+BD-PRICE-0133,Rangpur,Rangpur,gypsum,Gypsum (Sulphur),50.0,kg,724.5,100,16.49,11.54,42.89,overpriced
+BD-PRICE-0134,Tangail,Dhaka,pesticide,Carbofuran 3G (Bulk Pack),1.0,kg,670.27,60,730.27,664.17,9.95,fair
+BD-PRICE-0135,Mymensingh,Mymensingh,seed,BARI Gom-33 Wheat Seed,10.0,kg,442.2,20,46.22,56.54,-18.25,fair
+BD-PRICE-0136,Khulna,Khulna,dap,DAP (Di-Ammonium Phosphate),50.0,kg,358.5,80,8.77,20.5,-57.22,suspiciously_low
+BD-PRICE-0137,Khulna,Khulna,gypsum,Gypsum (Sulphur),50.0,kg,452.0,120,11.44,11.64,-1.72,fair
+BD-PRICE-0138,Barishal,Barishal,seed,BRRI dhan28/29 Boro Seed,10.0,kg,1157.6,30,118.76,87.23,36.15,overpriced
+BD-PRICE-0139,Mymensingh,Mymensingh,pesticide,Cartap 50SP (Stem Borer),1.0,kg,851.3,20,871.3,939.75,-7.28,fair
+BD-PRICE-0140,Khulna,Khulna,pesticide,Cartap 50SP (Stem Borer),1.0,kg,925.13,60,985.13,869.36,13.32,fair
+BD-PRICE-0141,Gazipur,Dhaka,seed,BARI Hybrid Maize-9 Seed,1.0,kg,590.84,60,650.84,467.9,39.1,overpriced
+BD-PRICE-0142,Cumilla,Chattogram,urea,Urea (Loose Retail),5.0,kg,184.75,40,44.95,28.21,59.34,overpriced
+BD-PRICE-0143,Jashore,Khulna,pesticide,Mancozeb 80WP Fungicide,1.0,kg,557.65,20,577.65,666.75,-13.36,fair
+BD-PRICE-0144,Dinajpur,Rangpur,zinc_sulphate,Zinc Sulphate (Heptahydrate),1.0,kg,314.09,60,374.09,251.64,48.66,overpriced
+BD-PRICE-0145,Barishal,Barishal,seed,BARI Gom-33 Wheat Seed,10.0,kg,873.6,40,91.36,54.21,68.53,overpriced
+BD-PRICE-0146,Cumilla,Chattogram,mop,MoP (Muriate of Potash),50.0,kg,686.0,80,15.32,19.53,-21.56,fair
+BD-PRICE-0147,Jashore,Khulna,pesticide,Mancozeb 80WP Fungicide,1.0,kg,701.5,60,761.5,674.84,12.84,fair
+BD-PRICE-0148,Rajshahi,Rajshahi,boron,Solubor Boron,0.5,kg,174.63,30,409.26,410.62,-0.33,fair
+BD-PRICE-0149,Sylhet,Sylhet,seed,BARI Gom-33 Wheat Seed,10.0,kg,923.9,40,96.39,55.89,72.46,overpriced
+BD-PRICE-0150,Jashore,Khulna,urea,Urea (Loose Retail),5.0,kg,100.0,30,26.0,28.3,-8.13,fair
+BD-PRICE-0151,Rajshahi,Rajshahi,urea,Urea (BCIC Granular),50.0,kg,346.5,120,9.33,28.34,-67.08,suspiciously_low
+BD-PRICE-0152,Tangail,Dhaka,pesticide,Carbofuran 3G (Bulk Pack),1.0,kg,921.01,20,941.01,704.5,33.57,overpriced
+BD-PRICE-0153,Sylhet,Sylhet,tsp,TSP (Kafco 25kg Bag),25.0,kg,858.0,80,37.52,31.76,18.14,fair
+BD-PRICE-0154,Khulna,Khulna,mop,MoP (Muriate of Potash),50.0,kg,1423.5,100,30.47,20.91,45.72,overpriced
+BD-PRICE-0155,Tangail,Dhaka,zinc_sulphate,Zinc Sulphate (Heptahydrate),1.0,kg,320.77,30,350.77,261.59,34.09,overpriced
+BD-PRICE-0156,Mymensingh,Mymensingh,seed,BARI Hybrid Maize-9 Seed,1.0,kg,240.71,20,260.71,446.28,-41.58,suspiciously_low
+BD-PRICE-0157,Khulna,Khulna,pesticide,Mancozeb 80WP Fungicide,1.0,kg,598.87,20,618.87,661.6,-6.46,fair
+BD-PRICE-0158,Barishal,Barishal,dap,DAP (Di-Ammonium Phosphate),50.0,kg,244.0,100,6.88,21.03,-67.28,suspiciously_low
+BD-PRICE-0159,Rajshahi,Rajshahi,seed,BARI Hybrid Maize-9 Seed,1.0,kg,157.85,20,177.85,435.78,-59.19,suspiciously_low
+BD-PRICE-0160,Bogura,Rajshahi,seed,BRRI dhan28/29 Boro Seed,10.0,kg,1318.4,20,133.84,88.02,52.06,overpriced
+BD-PRICE-0161,Jashore,Khulna,pesticide,Carbofuran 3G (Furadan),0.25,kg,59.06,15,296.24,738.24,-59.87,suspiciously_low
+BD-PRICE-0162,Khulna,Khulna,urea,Urea (Loose Retail),5.0,kg,37.7,40,15.54,27.48,-43.45,suspiciously_low
+BD-PRICE-0163,Jashore,Khulna,seed,BRRI dhan28/29 Boro Seed,10.0,kg,1009.4,40,104.94,88.73,18.27,fair
+BD-PRICE-0164,Cumilla,Chattogram,pesticide,Mancozeb 80WP Fungicide,1.0,kg,285.36,30,315.36,659.1,-52.15,suspiciously_low
+BD-PRICE-0165,Sylhet,Sylhet,boron,Solubor Boron,0.5,kg,257.35,15,544.7,395.86,37.6,overpriced
+BD-PRICE-0166,Gazipur,Dhaka,seed,BARI Hybrid Maize-9 Seed,1.0,kg,495.48,30,525.48,453.7,15.82,fair
+BD-PRICE-0167,Mymensingh,Mymensingh,mop,MoP (Muriate of Potash),50.0,kg,1535.5,80,32.31,20.88,54.74,overpriced
+BD-PRICE-0168,Bogura,Rajshahi,seed,BARI Gom-33 Wheat Seed,10.0,kg,502.8,60,56.28,57.11,-1.45,fair
+BD-PRICE-0169,Rangpur,Rangpur,tsp,TSP (Triple Super Phosphate),50.0,kg,1067.5,180,24.95,28.12,-11.27,fair
+BD-PRICE-0170,Khulna,Khulna,tsp,TSP (Kafco 25kg Bag),25.0,kg,1211.0,120,53.24,31.94,66.69,overpriced
+BD-PRICE-0171,Dinajpur,Rangpur,seed,BRRI dhan28/29 Boro Seed,10.0,kg,722.8,40,76.28,92.41,-17.45,fair
+BD-PRICE-0172,Sylhet,Sylhet,urea,Urea (BCIC Granular),50.0,kg,1175.0,80,25.1,27.77,-9.61,fair
+BD-PRICE-0173,Sylhet,Sylhet,seed,BARI Gom-33 Wheat Seed,10.0,kg,525.5,40,56.55,52.95,6.8,fair
+BD-PRICE-0174,Sylhet,Sylhet,pesticide,Carbofuran 3G (Bulk Pack),1.0,kg,561.14,60,621.14,670.58,-7.37,fair
+BD-PRICE-0175,Khulna,Khulna,pesticide,Carbofuran 3G (Bulk Pack),1.0,kg,633.61,30,663.61,709.73,-6.5,fair
+BD-PRICE-0176,Rangpur,Rangpur,seed,BARI Hybrid Maize-9 Seed,1.0,kg,335.37,30,365.37,452.59,-19.27,fair
+BD-PRICE-0177,Cumilla,Chattogram,mop,MoP (Muriate of Potash),50.0,kg,826.0,150,19.52,19.99,-2.35,fair
+BD-PRICE-0178,Cumilla,Chattogram,pesticide,Cartap 50SP (Stem Borer),1.0,kg,721.21,40,761.21,885.99,-14.08,fair
+BD-PRICE-0179,Bogura,Rajshahi,tsp,TSP (Kafco 25kg Bag),25.0,kg,724.75,180,36.19,31.34,15.48,fair
+BD-PRICE-0180,Cumilla,Chattogram,zinc_sulphate,Zinc Sulphate (Heptahydrate),1.0,kg,179.56,20,199.56,253.41,-21.25,fair
+BD-PRICE-0181,Rangpur,Rangpur,seed,BRRI dhan28/29 Boro Seed,10.0,kg,807.4,40,84.74,93.63,-9.49,fair
+BD-PRICE-0182,Cumilla,Chattogram,pesticide,Carbofuran 3G (Bulk Pack),1.0,kg,367.99,20,387.99,707.66,-45.17,suspiciously_low
+BD-PRICE-0183,Mymensingh,Mymensingh,pesticide,Carbofuran 3G (Bulk Pack),1.0,kg,883.15,60,943.15,660.91,42.7,overpriced
+BD-PRICE-0184,Gazipur,Dhaka,pesticide,Cartap 50SP (Stem Borer),1.0,kg,748.88,20,768.88,876.48,-12.28,fair
+BD-PRICE-0185,Cumilla,Chattogram,dap,DAP (Di-Ammonium Phosphate),50.0,kg,1076.5,80,23.13,20.97,10.3,fair
+BD-PRICE-0186,Dinajpur,Rangpur,pesticide,Carbofuran 3G (Furadan),0.25,kg,191.91,15,827.64,738.08,12.13,fair
+BD-PRICE-0187,Bogura,Rajshahi,pesticide,Cartap 50SP (Stem Borer),1.0,kg,776.65,20,796.65,919.04,-13.32,fair
+BD-PRICE-0188,Rangpur,Rangpur,seed,BRRI dhan28/29 Boro Seed,10.0,kg,1258.5,20,127.85,94.08,35.89,overpriced
+BD-PRICE-0189,Barishal,Barishal,pesticide,Cartap 50SP (Stem Borer),1.0,kg,801.49,40,841.49,930.35,-9.55,fair
+BD-PRICE-0190,Jashore,Khulna,seed,BARI Gom-33 Wheat Seed,10.0,kg,465.6,40,50.56,53.99,-6.35,fair
+BD-PRICE-0191,Mymensingh,Mymensingh,seed,BARI Hybrid Maize-9 Seed,1.0,kg,171.79,30,201.79,464.46,-56.55,suspiciously_low
+BD-PRICE-0192,Rangpur,Rangpur,gypsum,Gypsum (Sulphur),50.0,kg,129.0,150,5.58,12.38,-54.93,suspiciously_low
+BD-PRICE-0193,Jashore,Khulna,pesticide,Carbofuran 3G (Bulk Pack),1.0,kg,1003.68,20,1023.68,656.1,56.02,overpriced
+BD-PRICE-0194,Sylhet,Sylhet,seed,BRRI dhan28/29 Boro Seed,10.0,kg,857.9,20,87.79,91.1,-3.63,fair
+BD-PRICE-0195,Rajshahi,Rajshahi,seed,BRRI dhan28/29 Boro Seed,10.0,kg,967.7,60,102.77,87.04,18.07,fair
+BD-PRICE-0196,Bogura,Rajshahi,seed,BARI Gom-33 Wheat Seed,10.0,kg,760.3,30,79.03,53.26,48.39,overpriced
+BD-PRICE-0197,Mymensingh,Mymensingh,zinc_sulphate,Zinc Sulphate (Heptahydrate),1.0,kg,103.88,30,133.88,252.51,-46.98,suspiciously_low
+BD-PRICE-0198,Barishal,Barishal,tsp,TSP (Triple Super Phosphate),50.0,kg,1244.5,180,28.49,27.57,3.34,fair
+BD-PRICE-0199,Barishal,Barishal,seed,BARI Hybrid Maize-9 Seed,1.0,kg,111.19,40,151.19,459.51,-67.1,suspiciously_low
+BD-PRICE-0200,Khulna,Khulna,gypsum,Gypsum (Sulphur),50.0,kg,567.0,100,13.34,11.6,15.0,fair
+BD-PRICE-0201,Bogura,Rajshahi,urea,Urea (Loose Retail),5.0,kg,116.3,30,29.26,27.9,4.87,fair
+BD-PRICE-0202,Sylhet,Sylhet,zinc_sulphate,Zinc Sulphate (Heptahydrate),1.0,kg,197.2,20,217.2,244.89,-11.31,fair
+BD-PRICE-0203,Tangail,Dhaka,dap,DAP (Di-Ammonium Phosphate),50.0,kg,350.0,150,10.0,21.42,-53.31,suspiciously_low
+BD-PRICE-0204,Barishal,Barishal,dap,DAP (Di-Ammonium Phosphate),50.0,kg,1017.5,100,22.35,22.04,1.41,fair
+BD-PRICE-0205,Dinajpur,Rangpur,seed,BRRI dhan28/29 Boro Seed,10.0,kg,715.3,60,77.53,94.12,-17.63,fair
+BD-PRICE-0206,Mymensingh,Mymensingh,pesticide,Mancozeb 80WP Fungicide,1.0,kg,872.65,30,902.65,647.64,39.38,overpriced
+BD-PRICE-0207,Jashore,Khulna,urea,Urea (BCIC Granular),50.0,kg,967.0,120,21.74,26.49,-17.93,fair
+BD-PRICE-0208,Sylhet,Sylhet,dap,DAP (Di-Ammonium Phosphate),50.0,kg,971.5,100,21.43,21.61,-0.83,fair
+BD-PRICE-0209,Dinajpur,Rangpur,pesticide,Carbofuran 3G (Bulk Pack),1.0,kg,628.75,30,658.75,669.62,-1.62,fair
+BD-PRICE-0210,Cumilla,Chattogram,dap,DAP (Di-Ammonium Phosphate),50.0,kg,762.5,180,18.85,21.29,-11.46,fair
+BD-PRICE-0211,Jashore,Khulna,seed,BARI Gom-33 Wheat Seed,10.0,kg,754.9,40,79.49,53.26,49.25,overpriced
+BD-PRICE-0212,Khulna,Khulna,boron,Solubor Boron,0.5,kg,174.55,30,409.1,404.39,1.16,fair
+BD-PRICE-0213,Dinajpur,Rangpur,tsp,TSP (Triple Super Phosphate),50.0,kg,1505.0,100,32.1,28.19,13.87,fair
+BD-PRICE-0214,Rajshahi,Rajshahi,seed,BARI Gom-33 Wheat Seed,10.0,kg,544.7,60,60.47,53.25,13.56,fair
+BD-PRICE-0215,Barishal,Barishal,seed,BRRI dhan28/29 Boro Seed,10.0,kg,657.0,30,68.7,87.57,-21.55,fair
+BD-PRICE-0216,Khulna,Khulna,pesticide,Carbofuran 3G (Furadan),0.25,kg,316.05,20,1344.2,781.52,72.0,overpriced
+BD-PRICE-0217,Khulna,Khulna,boron,Solubor Boron,0.5,kg,212.43,30,484.86,397.99,21.83,fair
+BD-PRICE-0218,Gazipur,Dhaka,tsp,TSP (Triple Super Phosphate),50.0,kg,1402.5,180,31.65,27.53,14.97,fair
+BD-PRICE-0219,Rajshahi,Rajshahi,mop,MoP (Muriate of Potash),50.0,kg,1672.5,100,35.45,20.4,73.77,overpriced
+BD-PRICE-0220,Mymensingh,Mymensingh,boron,Solubor Boron,0.5,kg,222.94,15,475.88,404.17,17.74,fair
+BD-PRICE-0221,Rajshahi,Rajshahi,pesticide,Mancozeb 80WP Fungicide,1.0,kg,1024.85,20,1044.85,637.48,63.9,overpriced
+BD-PRICE-0222,Barishal,Barishal,pesticide,Carbofuran 3G (Furadan),0.25,kg,167.19,20,748.76,778.32,-3.8,fair
+BD-PRICE-0223,Cumilla,Chattogram,seed,BARI Gom-33 Wheat Seed,10.0,kg,455.8,40,49.58,55.28,-10.31,fair
+BD-PRICE-0224,Khulna,Khulna,seed,BARI Gom-33 Wheat Seed,10.0,kg,867.8,60,92.78,54.71,69.59,overpriced
+BD-PRICE-0225,Barishal,Barishal,pesticide,Carbofuran 3G (Furadan),0.25,kg,94.87,20,459.48,785.65,-41.52,suspiciously_low
+BD-PRICE-0226,Jashore,Khulna,pesticide,Carbofuran 3G (Furadan),0.25,kg,166.39,15,725.56,775.91,-6.49,fair
+BD-PRICE-0227,Mymensingh,Mymensingh,mop,MoP (Muriate of Potash),50.0,kg,863.5,120,19.67,20.35,-3.34,fair
+BD-PRICE-0228,Rajshahi,Rajshahi,boron,Solubor Boron,0.5,kg,61.38,15,152.76,418.85,-63.53,suspiciously_low
+BD-PRICE-0229,Mymensingh,Mymensingh,seed,BARI Hybrid Maize-9 Seed,1.0,kg,141.47,40,181.47,436.35,-58.41,suspiciously_low
+BD-PRICE-0230,Bogura,Rajshahi,boron,Solubor Boron,0.5,kg,127.8,30,315.6,385.52,-18.14,fair
+BD-PRICE-0231,Cumilla,Chattogram,pesticide,Carbofuran 3G (Bulk Pack),1.0,kg,1095.13,30,1125.13,668.1,68.41,overpriced
+BD-PRICE-0232,Rajshahi,Rajshahi,urea,Urea (Loose Retail),5.0,kg,140.8,40,36.16,27.7,30.54,overpriced
+BD-PRICE-0233,Rangpur,Rangpur,urea,Urea (BCIC Granular),50.0,kg,1730.5,120,37.01,26.91,37.53,overpriced
+BD-PRICE-0234,Tangail,Dhaka,seed,BARI Gom-33 Wheat Seed,10.0,kg,938.1,30,96.81,55.49,74.46,overpriced
+BD-PRICE-0235,Sylhet,Sylhet,dap,DAP (Di-Ammonium Phosphate),50.0,kg,326.0,150,9.52,21.22,-55.14,suspiciously_low
+BD-PRICE-0236,Sylhet,Sylhet,pesticide,Carbofuran 3G (Bulk Pack),1.0,kg,690.55,20,710.55,713.7,-0.44,fair
+BD-PRICE-0237,Bogura,Rajshahi,boron,Solubor Boron,0.5,kg,137.81,15,305.62,391.46,-21.93,fair
+BD-PRICE-0238,Sylhet,Sylhet,tsp,TSP (Triple Super Phosphate),50.0,kg,1212.0,100,26.24,27.92,-6.02,fair
+BD-PRICE-0239,Jashore,Khulna,tsp,TSP (Triple Super Phosphate),50.0,kg,1406.5,120,30.53,26.57,14.9,fair
+BD-PRICE-0240,Rangpur,Rangpur,pesticide,Carbofuran 3G (Bulk Pack),1.0,kg,736.15,60,796.15,690.63,15.28,fair
+BD-PRICE-0241,Sylhet,Sylhet,urea,Urea (BCIC Granular),50.0,kg,1197.0,80,25.54,26.36,-3.11,fair
+BD-PRICE-0242,Rajshahi,Rajshahi,seed,BRRI dhan28/29 Boro Seed,10.0,kg,462.0,20,48.2,88.96,-45.82,suspiciously_low
+BD-PRICE-0243,Tangail,Dhaka,seed,BRRI dhan28/29 Boro Seed,10.0,kg,1034.5,40,107.45,91.48,17.46,fair
+BD-PRICE-0244,Rajshahi,Rajshahi,tsp,TSP (Kafco 25kg Bag),25.0,kg,703.25,100,32.13,30.84,4.18,fair
+BD-PRICE-0245,Gazipur,Dhaka,mop,MoP (Muriate of Potash),50.0,kg,803.0,100,18.06,19.92,-9.34,fair
+BD-PRICE-0246,Gazipur,Dhaka,pesticide,Mancozeb 80WP Fungicide,1.0,kg,741.98,30,771.98,640.53,20.52,fair
+BD-PRICE-0247,Dinajpur,Rangpur,urea,Urea (Loose Retail),5.0,kg,104.1,30,26.82,27.5,-2.47,fair
+BD-PRICE-0248,Bogura,Rajshahi,tsp,TSP (Triple Super Phosphate),50.0,kg,1206.0,80,25.72,26.93,-4.49,fair
+BD-PRICE-0249,Rajshahi,Rajshahi,dap,DAP (Di-Ammonium Phosphate),50.0,kg,868.0,120,19.76,20.54,-3.8,fair
+BD-PRICE-0250,Jashore,Khulna,seed,BARI Gom-33 Wheat Seed,10.0,kg,691.6,40,73.16,52.91,38.27,overpriced
+BD-PRICE-0251,Rangpur,Rangpur,seed,BARI Gom-33 Wheat Seed,10.0,kg,430.3,20,45.03,53.54,-15.89,fair
+BD-PRICE-0252,Mymensingh,Mymensingh,zinc_sulphate,Zinc Sulphate (Heptahydrate),1.0,kg,144.66,60,204.66,254.15,-19.47,fair
+BD-PRICE-0253,Gazipur,Dhaka,seed,BARI Gom-33 Wheat Seed,10.0,kg,159.9,60,21.99,52.84,-58.38,suspiciously_low
+BD-PRICE-0254,Tangail,Dhaka,pesticide,Cartap 50SP (Stem Borer),1.0,kg,863.65,20,883.65,898.53,-1.66,fair
+BD-PRICE-0255,Bogura,Rajshahi,tsp,TSP (Triple Super Phosphate),50.0,kg,1357.0,150,30.14,26.12,15.39,fair
+BD-PRICE-0256,Bogura,Rajshahi,gypsum,Gypsum (Sulphur),50.0,kg,530.5,180,14.21,12.57,13.05,fair
+BD-PRICE-0257,Sylhet,Sylhet,zinc_sulphate,Zinc Sulphate (Heptahydrate),1.0,kg,262.55,40,302.55,260.68,16.06,fair
+BD-PRICE-0258,Sylhet,Sylhet,seed,BRRI dhan28/29 Boro Seed,10.0,kg,683.6,60,74.36,91.12,-18.39,fair
+BD-PRICE-0259,Cumilla,Chattogram,seed,BARI Gom-33 Wheat Seed,10.0,kg,241.2,30,27.12,56.85,-52.3,suspiciously_low
+BD-PRICE-0260,Gazipur,Dhaka,mop,MoP (Muriate of Potash),50.0,kg,765.0,100,17.3,20.47,-15.49,fair
+BD-PRICE-0261,Barishal,Barishal,pesticide,Carbofuran 3G (Furadan),0.25,kg,277.36,30,1229.44,747.73,64.42,overpriced
+BD-PRICE-0262,Sylhet,Sylhet,seed,BARI Gom-33 Wheat Seed,10.0,kg,545.3,40,58.53,53.35,9.71,fair
+BD-PRICE-0263,Barishal,Barishal,tsp,TSP (Triple Super Phosphate),50.0,kg,1105.0,180,25.7,28.12,-8.61,fair
+BD-PRICE-0264,Rangpur,Rangpur,urea,Urea (Loose Retail),5.0,kg,57.15,60,23.43,27.13,-13.64,fair
+BD-PRICE-0265,Sylhet,Sylhet,seed,BARI Hybrid Maize-9 Seed,1.0,kg,135.69,30,165.69,442.04,-62.52,suspiciously_low
+BD-PRICE-0266,Rangpur,Rangpur,urea,Urea (BCIC Granular),50.0,kg,2071.0,100,43.42,27.09,60.28,overpriced
+BD-PRICE-0267,Sylhet,Sylhet,pesticide,Mancozeb 80WP Fungicide,1.0,kg,729.84,40,769.84,674.92,14.06,fair
+BD-PRICE-0268,Mymensingh,Mymensingh,tsp,TSP (Kafco 25kg Bag),25.0,kg,655.75,150,32.23,32.94,-2.16,fair
+BD-PRICE-0269,Barishal,Barishal,urea,Urea (Loose Retail),5.0,kg,100.2,40,28.04,28.51,-1.65,fair
+BD-PRICE-0270,Tangail,Dhaka,pesticide,Mancozeb 80WP Fungicide,1.0,kg,657.04,30,687.04,630.51,8.97,fair
+BD-PRICE-0271,Rajshahi,Rajshahi,zinc_sulphate,Zinc Sulphate (Heptahydrate),1.0,kg,340.72,60,400.72,260.71,53.7,overpriced
+BD-PRICE-0272,Cumilla,Chattogram,tsp,TSP (Triple Super Phosphate),50.0,kg,1803.0,180,39.66,27.48,44.32,overpriced
+BD-PRICE-0273,Cumilla,Chattogram,tsp,TSP (Kafco 25kg Bag),25.0,kg,453.25,180,25.33,31.81,-20.37,fair
+BD-PRICE-0274,Cumilla,Chattogram,tsp,TSP (Kafco 25kg Bag),25.0,kg,726.25,180,36.25,33.46,8.34,fair
+BD-PRICE-0275,Tangail,Dhaka,zinc_sulphate,Zinc Sulphate (Heptahydrate),1.0,kg,167.07,40,207.07,257.18,-19.48,fair
+BD-PRICE-0276,Khulna,Khulna,seed,BARI Hybrid Maize-9 Seed,1.0,kg,456.95,30,486.95,435.4,11.84,fair
+BD-PRICE-0277,Sylhet,Sylhet,zinc_sulphate,Zinc Sulphate (Heptahydrate),1.0,kg,162.36,60,222.36,254.64,-12.68,fair
+BD-PRICE-0278,Barishal,Barishal,seed,BRRI dhan28/29 Boro Seed,10.0,kg,949.4,40,98.94,90.45,9.39,fair
+BD-PRICE-0279,Tangail,Dhaka,seed,BRRI dhan28/29 Boro Seed,10.0,kg,1439.5,40,147.95,89.52,65.27,overpriced
+BD-PRICE-0280,Bogura,Rajshahi,seed,BARI Hybrid Maize-9 Seed,1.0,kg,369.94,40,409.94,471.65,-13.08,fair
+BD-PRICE-0281,Tangail,Dhaka,pesticide,Mancozeb 80WP Fungicide,1.0,kg,1116.87,40,1156.87,662.84,74.53,overpriced
+BD-PRICE-0282,Khulna,Khulna,urea,Urea (BCIC Granular),50.0,kg,862.5,180,20.85,26.55,-21.47,fair
+BD-PRICE-0283,Mymensingh,Mymensingh,seed,BARI Gom-33 Wheat Seed,10.0,kg,177.6,20,19.76,53.53,-63.09,suspiciously_low
+BD-PRICE-0284,Mymensingh,Mymensingh,dap,DAP (Di-Ammonium Phosphate),50.0,kg,1052.5,150,24.05,20.21,19.0,fair
+BD-PRICE-0285,Gazipur,Dhaka,tsp,TSP (Triple Super Phosphate),50.0,kg,1503.0,80,31.66,27.28,16.06,fair
+BD-PRICE-0286,Khulna,Khulna,urea,Urea (BCIC Granular),50.0,kg,1988.5,80,41.37,28.07,47.38,overpriced
+BD-PRICE-0287,Khulna,Khulna,tsp,TSP (Triple Super Phosphate),50.0,kg,1434.0,80,30.28,26.6,13.83,fair
+BD-PRICE-0288,Tangail,Dhaka,pesticide,Mancozeb 80WP Fungicide,1.0,kg,466.45,60,526.45,626.87,-16.02,fair
+BD-PRICE-0289,Jashore,Khulna,dap,DAP (Di-Ammonium Phosphate),50.0,kg,362.0,180,10.84,20.21,-46.36,suspiciously_low
+BD-PRICE-0290,Cumilla,Chattogram,pesticide,Mancozeb 80WP Fungicide,1.0,kg,1085.43,20,1105.43,672.16,64.46,overpriced
+BD-PRICE-0291,Barishal,Barishal,boron,Solubor Boron,0.5,kg,177.41,15,384.82,405.19,-5.03,fair
+BD-PRICE-0292,Gazipur,Dhaka,tsp,TSP (Kafco 25kg Bag),25.0,kg,684.0,180,34.56,32.34,6.86,fair
+BD-PRICE-0293,Dinajpur,Rangpur,pesticide,Carbofuran 3G (Furadan),0.25,kg,53.78,30,335.12,759.29,-55.86,suspiciously_low
+BD-PRICE-0294,Khulna,Khulna,seed,BARI Gom-33 Wheat Seed,10.0,kg,818.4,20,83.84,54.59,53.58,overpriced
+BD-PRICE-0295,Bogura,Rajshahi,dap,DAP (Di-Ammonium Phosphate),50.0,kg,490.0,80,11.4,20.23,-43.65,suspiciously_low
+BD-PRICE-0296,Rangpur,Rangpur,gypsum,Gypsum (Sulphur),50.0,kg,786.5,180,19.33,11.95,61.76,overpriced
+BD-PRICE-0297,Dinajpur,Rangpur,pesticide,Mancozeb 80WP Fungicide,1.0,kg,999.32,40,1039.32,666.74,55.88,overpriced
+BD-PRICE-0298,Tangail,Dhaka,urea,Urea (Loose Retail),5.0,kg,98.6,40,27.72,28.13,-1.46,fair
+BD-PRICE-0299,Barishal,Barishal,pesticide,Carbofuran 3G (Bulk Pack),1.0,kg,537.95,30,567.95,681.74,-16.69,fair
+BD-PRICE-0300,Cumilla,Chattogram,tsp,TSP (Kafco 25kg Bag),25.0,kg,682.0,120,32.08,32.81,-2.22,fair
+BD-PRICE-0301,Cumilla,Chattogram,pesticide,Cartap 50SP (Stem Borer),1.0,kg,1068.01,40,1108.01,913.18,21.34,fair
+BD-PRICE-0302,Rajshahi,Rajshahi,seed,BRRI dhan28/29 Boro Seed,10.0,kg,889.2,60,94.92,90.75,4.6,fair
+BD-PRICE-0303,Bogura,Rajshahi,tsp,TSP (Kafco 25kg Bag),25.0,kg,1147.0,180,53.08,31.73,67.29,overpriced
+BD-PRICE-0304,Tangail,Dhaka,gypsum,Gypsum (Sulphur),50.0,kg,87.0,180,5.34,12.27,-56.48,suspiciously_low
+BD-PRICE-0305,Bogura,Rajshahi,tsp,TSP (Kafco 25kg Bag),25.0,kg,642.5,180,32.9,31.82,3.39,fair
+BD-PRICE-0306,Khulna,Khulna,pesticide,Carbofuran 3G (Bulk Pack),1.0,kg,588.98,20,608.98,688.0,-11.49,fair
+BD-PRICE-0307,Barishal,Barishal,gypsum,Gypsum (Sulphur),50.0,kg,767.0,100,17.34,11.6,49.48,overpriced
+BD-PRICE-0308,Rangpur,Rangpur,urea,Urea (Loose Retail),5.0,kg,83.5,60,28.7,28.5,0.7,fair
+BD-PRICE-0309,Rajshahi,Rajshahi,seed,BARI Hybrid Maize-9 Seed,1.0,kg,564.82,30,594.82,441.53,34.72,overpriced
+BD-PRICE-0310,Bogura,Rajshahi,urea,Urea (Loose Retail),5.0,kg,85.0,60,29.0,28.39,2.15,fair
+BD-PRICE-0311,Cumilla,Chattogram,boron,Solubor Boron,0.5,kg,186.25,20,412.5,402.15,2.57,fair
+BD-PRICE-0312,Dinajpur,Rangpur,gypsum,Gypsum (Sulphur),50.0,kg,443.5,100,10.87,12.33,-11.84,fair
+BD-PRICE-0313,Bogura,Rajshahi,mop,MoP (Muriate of Potash),50.0,kg,896.5,180,21.53,20.24,6.37,fair
+BD-PRICE-0314,Rangpur,Rangpur,pesticide,Carbofuran 3G (Bulk Pack),1.0,kg,588.55,40,628.55,708.23,-11.25,fair
+BD-PRICE-0315,Rangpur,Rangpur,pesticide,Mancozeb 80WP Fungicide,1.0,kg,826.2,40,866.2,672.94,28.72,overpriced
+BD-PRICE-0316,Sylhet,Sylhet,pesticide,Cartap 50SP (Stem Borer),1.0,kg,1487.11,20,1507.11,917.47,64.27,overpriced
+BD-PRICE-0317,Dinajpur,Rangpur,pesticide,Mancozeb 80WP Fungicide,1.0,kg,288.42,30,318.42,635.92,-49.93,suspiciously_low
+BD-PRICE-0318,Barishal,Barishal,seed,BRRI dhan28/29 Boro Seed,10.0,kg,871.0,20,89.1,88.99,0.12,fair
+BD-PRICE-0319,Sylhet,Sylhet,tsp,TSP (Triple Super Phosphate),50.0,kg,1446.0,100,30.92,26.72,15.72,fair
+BD-PRICE-0320,Bogura,Rajshahi,pesticide,Mancozeb 80WP Fungicide,1.0,kg,468.56,30,498.56,626.93,-20.48,fair
+BD-PRICE-0321,Khulna,Khulna,pesticide,Carbofuran 3G (Furadan),0.25,kg,186.69,20,826.76,777.61,6.32,fair
+BD-PRICE-0322,Khulna,Khulna,dap,DAP (Di-Ammonium Phosphate),50.0,kg,670.5,180,17.01,20.64,-17.59,fair
+BD-PRICE-0323,Cumilla,Chattogram,pesticide,Carbofuran 3G (Furadan),0.25,kg,283.26,20,1213.04,796.39,52.32,overpriced
+BD-PRICE-0324,Mymensingh,Mymensingh,urea,Urea (BCIC Granular),50.0,kg,1350.0,180,30.6,27.31,12.05,fair
+BD-PRICE-0325,Dinajpur,Rangpur,boron,Solubor Boron,0.5,kg,211.13,15,452.26,412.87,9.54,fair
+BD-PRICE-0326,Bogura,Rajshahi,seed,BRRI dhan28/29 Boro Seed,10.0,kg,1407.5,40,144.75,93.35,55.06,overpriced
+BD-PRICE-0327,Rangpur,Rangpur,gypsum,Gypsum (Sulphur),50.0,kg,411.0,80,9.82,11.82,-16.92,fair
+BD-PRICE-0328,Jashore,Khulna,tsp,TSP (Kafco 25kg Bag),25.0,kg,782.5,180,38.5,33.02,16.6,fair
+BD-PRICE-0329,Khulna,Khulna,pesticide,Carbofuran 3G (Bulk Pack),1.0,kg,900.83,30,930.83,707.49,31.57,overpriced
+BD-PRICE-0330,Rangpur,Rangpur,zinc_sulphate,Zinc Sulphate (Heptahydrate),1.0,kg,54.22,40,94.22,250.09,-62.33,suspiciously_low
+BD-PRICE-0331,Gazipur,Dhaka,tsp,TSP (Triple Super Phosphate),50.0,kg,1571.0,100,33.42,26.14,27.85,overpriced
+BD-PRICE-0332,Cumilla,Chattogram,seed,BRRI dhan28/29 Boro Seed,10.0,kg,673.6,60,73.36,89.39,-17.93,fair
+BD-PRICE-0333,Barishal,Barishal,seed,BRRI dhan28/29 Boro Seed,10.0,kg,965.3,40,100.53,87.71,14.62,fair
+BD-PRICE-0334,Dinajpur,Rangpur,seed,BARI Gom-33 Wheat Seed,10.0,kg,628.1,20,64.81,54.86,18.14,fair
+BD-PRICE-0335,Rangpur,Rangpur,zinc_sulphate,Zinc Sulphate (Heptahydrate),1.0,kg,370.63,30,400.63,255.95,56.53,overpriced
+BD-PRICE-0336,Barishal,Barishal,mop,MoP (Muriate of Potash),50.0,kg,898.5,80,19.57,19.65,-0.41,fair
+BD-PRICE-0337,Rajshahi,Rajshahi,pesticide,Mancozeb 80WP Fungicide,1.0,kg,609.41,20,629.41,662.98,-5.06,fair
+BD-PRICE-0338,Dinajpur,Rangpur,seed,BARI Gom-33 Wheat Seed,10.0,kg,530.7,60,59.07,55.14,7.13,fair
+BD-PRICE-0339,Rajshahi,Rajshahi,urea,Urea (Loose Retail),5.0,kg,157.25,20,35.45,29.21,21.36,fair
+BD-PRICE-0340,Khulna,Khulna,pesticide,Mancozeb 80WP Fungicide,1.0,kg,609.56,40,649.56,682.22,-4.79,fair
+BD-PRICE-0341,Gazipur,Dhaka,mop,MoP (Muriate of Potash),50.0,kg,1180.5,100,25.61,19.67,30.2,overpriced
+BD-PRICE-0342,Bogura,Rajshahi,urea,Urea (BCIC Granular),50.0,kg,1822.5,150,39.45,26.32,49.89,overpriced
+BD-PRICE-0343,Mymensingh,Mymensingh,tsp,TSP (Triple Super Phosphate),50.0,kg,438.5,120,11.17,27.17,-58.89,suspiciously_low
+BD-PRICE-0344,Jashore,Khulna,tsp,TSP (Triple Super Phosphate),50.0,kg,444.0,100,10.88,27.7,-60.72,suspiciously_low
+BD-PRICE-0345,Barishal,Barishal,gypsum,Gypsum (Sulphur),50.0,kg,566.0,80,12.92,11.73,10.14,fair
+BD-PRICE-0346,Jashore,Khulna,mop,MoP (Muriate of Potash),50.0,kg,451.0,80,10.62,19.81,-46.39,suspiciously_low
+BD-PRICE-0347,Mymensingh,Mymensingh,seed,BARI Gom-33 Wheat Seed,10.0,kg,203.8,60,26.38,56.25,-53.1,suspiciously_low
+BD-PRICE-0348,Barishal,Barishal,tsp,TSP (Kafco 25kg Bag),25.0,kg,599.5,80,27.18,31.79,-14.5,fair
+BD-PRICE-0349,Bogura,Rajshahi,seed,BARI Gom-33 Wheat Seed,10.0,kg,464.6,20,48.46,56.45,-14.15,fair
+BD-PRICE-0350,Barishal,Barishal,tsp,TSP (Kafco 25kg Bag),25.0,kg,913.75,180,43.75,32.69,33.83,overpriced
+BD-PRICE-0351,Jashore,Khulna,boron,Solubor Boron,0.5,kg,136.93,15,303.86,388.06,-21.7,fair
+BD-PRICE-0352,Jashore,Khulna,gypsum,Gypsum (Sulphur),50.0,kg,733.5,180,18.27,12.56,45.46,overpriced
+BD-PRICE-0353,Khulna,Khulna,gypsum,Gypsum (Sulphur),50.0,kg,751.5,100,17.03,11.65,46.18,overpriced
+BD-PRICE-0354,Gazipur,Dhaka,urea,Urea (BCIC Granular),50.0,kg,1630.5,150,35.61,27.93,27.5,overpriced
+BD-PRICE-0355,Tangail,Dhaka,seed,BRRI dhan28/29 Boro Seed,10.0,kg,838.6,40,87.86,87.63,0.26,fair
+BD-PRICE-0356,Mymensingh,Mymensingh,seed,BRRI dhan28/29 Boro Seed,10.0,kg,1039.3,60,109.93,91.41,20.26,fair
+BD-PRICE-0357,Rangpur,Rangpur,pesticide,Carbofuran 3G (Furadan),0.25,kg,194.3,15,837.2,772.3,8.4,fair
+BD-PRICE-0358,Bogura,Rajshahi,pesticide,Mancozeb 80WP Fungicide,1.0,kg,543.47,60,603.47,678.96,-11.12,fair
+BD-PRICE-0359,Barishal,Barishal,pesticide,Mancozeb 80WP Fungicide,1.0,kg,470.44,60,530.44,643.13,-17.52,fair
+BD-PRICE-0360,Dinajpur,Rangpur,seed,BRRI dhan28/29 Boro Seed,10.0,kg,1081.1,40,112.11,92.02,21.83,fair
+BD-PRICE-0361,Bogura,Rajshahi,gypsum,Gypsum (Sulphur),50.0,kg,406.5,80,9.73,12.3,-20.89,fair
+BD-PRICE-0362,Rajshahi,Rajshahi,tsp,TSP (Kafco 25kg Bag),25.0,kg,569.25,80,25.97,30.9,-15.95,fair
+BD-PRICE-0363,Mymensingh,Mymensingh,seed,BARI Hybrid Maize-9 Seed,1.0,kg,368.14,30,398.14,465.57,-14.48,fair
+BD-PRICE-0364,Bogura,Rajshahi,seed,BRRI dhan28/29 Boro Seed,10.0,kg,499.1,30,52.91,90.8,-41.73,suspiciously_low
+BD-PRICE-0365,Sylhet,Sylhet,mop,MoP (Muriate of Potash),50.0,kg,293.0,150,8.86,20.78,-57.36,suspiciously_low
+BD-PRICE-0366,Gazipur,Dhaka,pesticide,Cartap 50SP (Stem Borer),1.0,kg,301.86,30,331.86,915.01,-63.73,suspiciously_low
+BD-PRICE-0367,Rajshahi,Rajshahi,seed,BARI Gom-33 Wheat Seed,10.0,kg,290.5,30,32.05,57.44,-44.2,suspiciously_low
+BD-PRICE-0368,Jashore,Khulna,zinc_sulphate,Zinc Sulphate (Heptahydrate),1.0,kg,353.9,60,413.9,249.54,65.87,overpriced
+BD-PRICE-0369,Tangail,Dhaka,pesticide,Carbofuran 3G (Furadan),0.25,kg,207.3,15,889.2,750.87,18.42,fair
+BD-PRICE-0370,Barishal,Barishal,pesticide,Cartap 50SP (Stem Borer),1.0,kg,410.96,60,470.96,921.19,-48.87,suspiciously_low
+BD-PRICE-0371,Tangail,Dhaka,seed,BRRI dhan28/29 Boro Seed,10.0,kg,1541.5,60,160.15,94.27,69.88,overpriced
+BD-PRICE-0372,Bogura,Rajshahi,pesticide,Cartap 50SP (Stem Borer),1.0,kg,768.08,40,808.08,870.08,-7.13,fair
+BD-PRICE-0373,Tangail,Dhaka,urea,Urea (Loose Retail),5.0,kg,69.4,40,21.88,27.49,-20.41,fair
+BD-PRICE-0374,Tangail,Dhaka,tsp,TSP (Triple Super Phosphate),50.0,kg,2098.0,150,44.96,27.59,62.96,overpriced
+BD-PRICE-0375,Dinajpur,Rangpur,mop,MoP (Muriate of Potash),50.0,kg,1250.0,120,27.4,20.64,32.75,overpriced
+BD-PRICE-0376,Mymensingh,Mymensingh,dap,DAP (Di-Ammonium Phosphate),50.0,kg,275.5,180,9.11,20.81,-56.22,suspiciously_low
+BD-PRICE-0377,Khulna,Khulna,gypsum,Gypsum (Sulphur),50.0,kg,156.0,100,5.12,11.71,-56.28,suspiciously_low
+BD-PRICE-0378,Sylhet,Sylhet,seed,BARI Gom-33 Wheat Seed,10.0,kg,413.5,30,44.35,53.72,-17.44,fair
+BD-PRICE-0379,Mymensingh,Mymensingh,gypsum,Gypsum (Sulphur),50.0,kg,149.0,150,5.98,12.22,-51.06,suspiciously_low
+BD-PRICE-0380,Jashore,Khulna,pesticide,Carbofuran 3G (Bulk Pack),1.0,kg,319.58,20,339.58,654.11,-48.09,suspiciously_low
+BD-PRICE-0381,Bogura,Rajshahi,boron,Solubor Boron,0.5,kg,219.91,20,479.82,407.43,17.77,fair
+BD-PRICE-0382,Gazipur,Dhaka,zinc_sulphate,Zinc Sulphate (Heptahydrate),1.0,kg,240.45,20,260.45,251.72,3.47,fair
+BD-PRICE-0383,Sylhet,Sylhet,tsp,TSP (Triple Super Phosphate),50.0,kg,1082.5,80,23.25,26.96,-13.76,fair
+BD-PRICE-0384,Rangpur,Rangpur,gypsum,Gypsum (Sulphur),50.0,kg,830.5,120,19.01,11.79,61.24,overpriced
+BD-PRICE-0385,Cumilla,Chattogram,urea,Urea (BCIC Granular),50.0,kg,304.0,150,9.08,28.31,-67.93,suspiciously_low
+BD-PRICE-0386,Tangail,Dhaka,seed,BARI Hybrid Maize-9 Seed,1.0,kg,476.97,40,516.97,461.29,12.07,fair
+BD-PRICE-0387,Barishal,Barishal,seed,BRRI dhan28/29 Boro Seed,10.0,kg,1046.3,30,107.63,91.08,18.17,fair
+BD-PRICE-0388,Cumilla,Chattogram,seed,BARI Hybrid Maize-9 Seed,1.0,kg,507.48,30,537.48,447.3,20.16,fair
+BD-PRICE-0389,Rajshahi,Rajshahi,tsp,TSP (Triple Super Phosphate),50.0,kg,1078.0,180,25.16,27.25,-7.67,fair
+BD-PRICE-0390,Gazipur,Dhaka,seed,BARI Hybrid Maize-9 Seed,1.0,kg,659.13,40,699.13,456.74,53.07,overpriced
+BD-PRICE-0391,Sylhet,Sylhet,boron,Solubor Boron,0.5,kg,73.12,20,186.24,390.17,-52.27,suspiciously_low
+BD-PRICE-0392,Rajshahi,Rajshahi,tsp,TSP (Kafco 25kg Bag),25.0,kg,1208.5,120,53.14,33.07,60.69,overpriced
+BD-PRICE-0393,Rangpur,Rangpur,tsp,TSP (Triple Super Phosphate),50.0,kg,1040.5,120,23.21,26.63,-12.84,fair
+BD-PRICE-0394,Sylhet,Sylhet,tsp,TSP (Kafco 25kg Bag),25.0,kg,117.75,150,10.71,32.75,-67.3,suspiciously_low
+BD-PRICE-0395,Dinajpur,Rangpur,pesticide,Cartap 50SP (Stem Borer),1.0,kg,1490.66,60,1550.66,891.75,73.89,overpriced
+BD-PRICE-0396,Mymensingh,Mymensingh,zinc_sulphate,Zinc Sulphate (Heptahydrate),1.0,kg,285.08,40,325.08,257.02,26.48,overpriced
+BD-PRICE-0397,Dinajpur,Rangpur,urea,Urea (BCIC Granular),50.0,kg,1423.5,100,30.47,26.08,16.83,fair
+BD-PRICE-0398,Rajshahi,Rajshahi,mop,MoP (Muriate of Potash),50.0,kg,891.0,180,21.42,19.67,8.9,fair
+BD-PRICE-0399,Tangail,Dhaka,pesticide,Mancozeb 80WP Fungicide,1.0,kg,788.9,30,818.9,682.09,20.06,fair
+BD-PRICE-0400,Barishal,Barishal,gypsum,Gypsum (Sulphur),50.0,kg,475.0,150,12.5,12.41,0.73,fair
+BD-PRICE-0401,Jashore,Khulna,tsp,TSP (Triple Super Phosphate),50.0,kg,2047.5,100,42.95,27.9,53.94,overpriced
+BD-PRICE-0402,Dinajpur,Rangpur,seed,BARI Hybrid Maize-9 Seed,1.0,kg,730.43,40,770.43,459.33,67.73,overpriced
+BD-PRICE-0403,Gazipur,Dhaka,mop,MoP (Muriate of Potash),50.0,kg,892.5,180,21.45,19.33,10.97,fair
+BD-PRICE-0404,Rajshahi,Rajshahi,pesticide,Carbofuran 3G (Bulk Pack),1.0,kg,776.59,20,796.59,699.15,13.94,fair
+BD-PRICE-0405,Dinajpur,Rangpur,tsp,TSP (Triple Super Phosphate),50.0,kg,446.5,80,10.53,27.39,-61.56,suspiciously_low
+BD-PRICE-0406,Jashore,Khulna,urea,Urea (BCIC Granular),50.0,kg,1052.0,150,24.04,27.14,-11.42,fair
+BD-PRICE-0407,Khulna,Khulna,seed,BARI Gom-33 Wheat Seed,10.0,kg,698.1,30,72.81,57.2,27.29,overpriced
+BD-PRICE-0408,Jashore,Khulna,tsp,TSP (Kafco 25kg Bag),25.0,kg,615.75,180,31.83,33.03,-3.63,fair
+BD-PRICE-0409,Sylhet,Sylhet,seed,BARI Hybrid Maize-9 Seed,1.0,kg,328.42,20,348.42,435.75,-20.04,fair
+BD-PRICE-0410,Dinajpur,Rangpur,mop,MoP (Muriate of Potash),50.0,kg,835.5,150,19.71,19.34,1.91,fair
+BD-PRICE-0411,Bogura,Rajshahi,urea,Urea (Loose Retail),5.0,kg,10.0,60,14.0,28.18,-50.32,suspiciously_low
+BD-PRICE-0412,Barishal,Barishal,pesticide,Mancozeb 80WP Fungicide,1.0,kg,706.9,40,746.9,670.36,11.42,fair
+BD-PRICE-0413,Tangail,Dhaka,pesticide,Cartap 50SP (Stem Borer),1.0,kg,665.15,30,695.15,880.98,-21.09,fair
+BD-PRICE-0414,Barishal,Barishal,seed,BRRI dhan28/29 Boro Seed,10.0,kg,746.7,40,78.67,90.41,-12.99,fair
+BD-PRICE-0415,Gazipur,Dhaka,mop,MoP (Muriate of Potash),50.0,kg,1041.5,80,22.43,19.28,16.34,fair
+BD-PRICE-0416,Mymensingh,Mymensingh,seed,BRRI dhan28/29 Boro Seed,10.0,kg,755.2,30,78.52,86.42,-9.14,fair
+BD-PRICE-0417,Rajshahi,Rajshahi,tsp,TSP (Kafco 25kg Bag),25.0,kg,697.75,180,35.11,31.69,10.79,fair
+BD-PRICE-0418,Bogura,Rajshahi,seed,BRRI dhan28/29 Boro Seed,10.0,kg,1019.5,30,104.95,86.78,20.94,fair
+BD-PRICE-0419,Barishal,Barishal,mop,MoP (Muriate of Potash),50.0,kg,276.0,150,8.52,19.62,-56.57,suspiciously_low
+BD-PRICE-0420,Barishal,Barishal,mop,MoP (Muriate of Potash),50.0,kg,907.0,180,21.74,19.35,12.35,fair
+BD-PRICE-0421,Sylhet,Sylhet,pesticide,Cartap 50SP (Stem Borer),1.0,kg,1287.31,60,1347.31,908.85,48.24,overpriced
+BD-PRICE-0422,Sylhet,Sylhet,pesticide,Cartap 50SP (Stem Borer),1.0,kg,666.74,60,726.74,899.47,-19.2,fair
+BD-PRICE-0423,Barishal,Barishal,pesticide,Mancozeb 80WP Fungicide,1.0,kg,958.64,20,978.64,628.47,55.72,overpriced
+BD-PRICE-0424,Khulna,Khulna,zinc_sulphate,Zinc Sulphate (Heptahydrate),1.0,kg,295.05,40,335.05,250.27,33.88,overpriced
+BD-PRICE-0425,Rajshahi,Rajshahi,pesticide,Cartap 50SP (Stem Borer),1.0,kg,860.32,40,900.32,867.15,3.83,fair
+BD-PRICE-0426,Sylhet,Sylhet,seed,BARI Gom-33 Wheat Seed,10.0,kg,277.6,20,29.76,55.28,-46.16,suspiciously_low
+BD-PRICE-0427,Sylhet,Sylhet,pesticide,Mancozeb 80WP Fungicide,1.0,kg,632.63,20,652.63,637.07,2.44,fair
+BD-PRICE-0428,Khulna,Khulna,pesticide,Cartap 50SP (Stem Borer),1.0,kg,1462.88,20,1482.88,917.24,61.67,overpriced
+BD-PRICE-0429,Barishal,Barishal,zinc_sulphate,Zinc Sulphate (Heptahydrate),1.0,kg,256.37,40,296.37,254.26,16.56,fair
+BD-PRICE-0430,Khulna,Khulna,seed,BARI Gom-33 Wheat Seed,10.0,kg,560.7,40,60.07,53.75,11.76,fair
+BD-PRICE-0431,Barishal,Barishal,zinc_sulphate,Zinc Sulphate (Heptahydrate),1.0,kg,193.66,40,233.66,248.8,-6.09,fair
+BD-PRICE-0432,Khulna,Khulna,seed,BRRI dhan28/29 Boro Seed,10.0,kg,736.7,20,75.67,87.95,-13.96,fair
+BD-PRICE-0433,Dinajpur,Rangpur,seed,BARI Gom-33 Wheat Seed,10.0,kg,473.4,60,53.34,52.95,0.74,fair
+BD-PRICE-0434,Tangail,Dhaka,pesticide,Mancozeb 80WP Fungicide,1.0,kg,603.38,20,623.38,632.21,-1.4,fair
+BD-PRICE-0435,Rajshahi,Rajshahi,seed,BARI Hybrid Maize-9 Seed,1.0,kg,568.76,40,608.76,450.57,35.11,overpriced
+BD-PRICE-0436,Barishal,Barishal,seed,BARI Hybrid Maize-9 Seed,1.0,kg,707.14,40,747.14,458.28,63.03,overpriced
+BD-PRICE-0437,Dinajpur,Rangpur,boron,Solubor Boron,0.5,kg,279.25,30,618.5,417.73,48.06,overpriced
+BD-PRICE-0438,Cumilla,Chattogram,pesticide,Carbofuran 3G (Bulk Pack),1.0,kg,348.96,30,378.96,681.44,-44.39,suspiciously_low
+BD-PRICE-0439,Gazipur,Dhaka,mop,MoP (Muriate of Potash),50.0,kg,719.5,100,16.39,20.57,-20.32,fair
+BD-PRICE-0440,Dinajpur,Rangpur,urea,Urea (BCIC Granular),50.0,kg,1753.5,80,36.67,25.97,41.2,overpriced
+BD-PRICE-0441,Bogura,Rajshahi,tsp,TSP (Kafco 25kg Bag),25.0,kg,619.75,150,30.79,31.57,-2.47,fair
+BD-PRICE-0442,Dinajpur,Rangpur,urea,Urea (BCIC Granular),50.0,kg,634.5,120,15.09,26.15,-42.29,suspiciously_low
+BD-PRICE-0443,Mymensingh,Mymensingh,pesticide,Carbofuran 3G (Bulk Pack),1.0,kg,569.46,40,609.46,682.39,-10.69,fair
+BD-PRICE-0444,Mymensingh,Mymensingh,mop,MoP (Muriate of Potash),50.0,kg,960.0,150,22.2,19.43,14.26,fair
+BD-PRICE-0445,Sylhet,Sylhet,urea,Urea (Loose Retail),5.0,kg,115.85,20,27.17,27.53,-1.31,fair
+BD-PRICE-0446,Gazipur,Dhaka,urea,Urea (BCIC Granular),50.0,kg,966.5,100,21.33,27.14,-21.41,fair
+BD-PRICE-0447,Rangpur,Rangpur,dap,DAP (Di-Ammonium Phosphate),50.0,kg,832.5,120,19.05,21.04,-9.46,fair
+BD-PRICE-0448,Tangail,Dhaka,zinc_sulphate,Zinc Sulphate (Heptahydrate),1.0,kg,227.91,60,287.91,250.43,14.97,fair
+BD-PRICE-0449,Barishal,Barishal,pesticide,Cartap 50SP (Stem Borer),1.0,kg,1044.33,20,1064.33,936.26,13.68,fair
+BD-PRICE-0450,Barishal,Barishal,gypsum,Gypsum (Sulphur),50.0,kg,563.0,180,14.86,12.36,20.23,fair
+BD-PRICE-0451,Cumilla,Chattogram,tsp,TSP (Kafco 25kg Bag),25.0,kg,704.5,180,35.38,31.99,10.6,fair
+BD-PRICE-0452,Dinajpur,Rangpur,mop,MoP (Muriate of Potash),50.0,kg,821.5,80,18.03,19.93,-9.53,fair
+BD-PRICE-0453,Jashore,Khulna,seed,BRRI dhan28/29 Boro Seed,10.0,kg,420.1,20,44.01,87.38,-49.63,suspiciously_low
+BD-PRICE-0454,Jashore,Khulna,tsp,TSP (Triple Super Phosphate),50.0,kg,420.5,100,10.41,26.96,-61.39,suspiciously_low
+BD-PRICE-0455,Dinajpur,Rangpur,tsp,TSP (Triple Super Phosphate),50.0,kg,2257.0,80,46.74,28.16,65.98,overpriced
+BD-PRICE-0456,Bogura,Rajshahi,tsp,TSP (Kafco 25kg Bag),25.0,kg,791.75,150,37.67,32.06,17.5,fair
+BD-PRICE-0457,Tangail,Dhaka,urea,Urea (Loose Retail),5.0,kg,113.15,40,30.63,27.5,11.38,fair
+BD-PRICE-0458,Sylhet,Sylhet,gypsum,Gypsum (Sulphur),50.0,kg,439.0,150,11.78,12.43,-5.23,fair
+BD-PRICE-0459,Tangail,Dhaka,seed,BRRI dhan28/29 Boro Seed,10.0,kg,1509.2,40,154.92,94.28,64.32,overpriced
+BD-PRICE-0460,Mymensingh,Mymensingh,gypsum,Gypsum (Sulphur),50.0,kg,522.0,100,12.44,11.67,6.6,fair
+BD-PRICE-0461,Gazipur,Dhaka,gypsum,Gypsum (Sulphur),50.0,kg,400.5,80,9.61,11.6,-17.16,fair
+BD-PRICE-0462,Khulna,Khulna,tsp,TSP (Kafco 25kg Bag),25.0,kg,328.25,80,16.33,33.13,-50.71,suspiciously_low
+BD-PRICE-0463,Tangail,Dhaka,pesticide,Carbofuran 3G (Furadan),0.25,kg,152.53,30,730.12,763.03,-4.31,fair
+BD-PRICE-0464,Tangail,Dhaka,gypsum,Gypsum (Sulphur),50.0,kg,437.5,80,10.35,12.37,-16.33,fair
+BD-PRICE-0465,Dinajpur,Rangpur,seed,BRRI dhan28/29 Boro Seed,10.0,kg,406.5,60,46.65,87.73,-46.83,suspiciously_low
+BD-PRICE-0466,Sylhet,Sylhet,zinc_sulphate,Zinc Sulphate (Heptahydrate),1.0,kg,364.36,30,394.36,256.97,53.47,overpriced
+BD-PRICE-0467,Mymensingh,Mymensingh,seed,BARI Gom-33 Wheat Seed,10.0,kg,661.1,40,70.11,53.39,31.32,overpriced
+BD-PRICE-0468,Dinajpur,Rangpur,seed,BRRI dhan28/29 Boro Seed,10.0,kg,965.5,40,100.55,92.35,8.88,fair
+BD-PRICE-0469,Rangpur,Rangpur,seed,BARI Gom-33 Wheat Seed,10.0,kg,901.3,40,94.13,53.84,74.83,overpriced
+BD-PRICE-0470,Mymensingh,Mymensingh,mop,MoP (Muriate of Potash),50.0,kg,1498.0,80,31.56,20.15,56.63,overpriced
+BD-PRICE-0471,Dinajpur,Rangpur,tsp,TSP (Kafco 25kg Bag),25.0,kg,837.75,120,38.31,33.17,15.5,fair
+BD-PRICE-0472,Bogura,Rajshahi,urea,Urea (Loose Retail),5.0,kg,94.75,40,26.95,28.89,-6.72,fair
+BD-PRICE-0473,Rangpur,Rangpur,zinc_sulphate,Zinc Sulphate (Heptahydrate),1.0,kg,393.84,40,433.84,251.5,72.5,overpriced
+BD-PRICE-0474,Jashore,Khulna,dap,DAP (Di-Ammonium Phosphate),50.0,kg,1105.0,150,25.1,21.14,18.73,fair
+BD-PRICE-0475,Tangail,Dhaka,seed,BARI Gom-33 Wheat Seed,10.0,kg,802.0,60,86.2,57.12,50.91,overpriced
+BD-PRICE-0476,Rangpur,Rangpur,gypsum,Gypsum (Sulphur),50.0,kg,728.5,100,16.57,11.8,40.42,overpriced
+BD-PRICE-0477,Bogura,Rajshahi,seed,BARI Hybrid Maize-9 Seed,1.0,kg,605.59,60,665.59,443.36,50.12,overpriced
+BD-PRICE-0478,Dinajpur,Rangpur,boron,Solubor Boron,0.5,kg,166.09,30,392.18,412.03,-4.82,fair
+BD-PRICE-0479,Tangail,Dhaka,zinc_sulphate,Zinc Sulphate (Heptahydrate),1.0,kg,138.32,60,198.32,246.89,-19.67,fair
+BD-PRICE-0480,Mymensingh,Mymensingh,urea,Urea (BCIC Granular),50.0,kg,627.5,150,15.55,27.3,-43.04,suspiciously_low
+BD-PRICE-0481,Jashore,Khulna,seed,BRRI dhan28/29 Boro Seed,10.0,kg,410.8,40,45.08,89.92,-49.87,suspiciously_low
+BD-PRICE-0482,Rajshahi,Rajshahi,seed,BARI Hybrid Maize-9 Seed,1.0,kg,468.85,40,508.85,452.12,12.55,fair
+BD-PRICE-0483,Barishal,Barishal,seed,BRRI dhan28/29 Boro Seed,10.0,kg,745.9,20,76.59,92.92,-17.57,fair
+BD-PRICE-0484,Dinajpur,Rangpur,urea,Urea (BCIC Granular),50.0,kg,1099.0,120,24.38,25.98,-6.16,fair
+BD-PRICE-0485,Khulna,Khulna,gypsum,Gypsum (Sulphur),50.0,kg,402.0,180,11.64,11.99,-2.92,fair
+BD-PRICE-0486,Bogura,Rajshahi,zinc_sulphate,Zinc Sulphate (Heptahydrate),1.0,kg,325.75,60,385.75,258.95,48.97,overpriced
+BD-PRICE-0487,Mymensingh,Mymensingh,mop,MoP (Muriate of Potash),50.0,kg,1167.0,80,24.94,20.91,19.27,fair
+BD-PRICE-0488,Dinajpur,Rangpur,pesticide,Cartap 50SP (Stem Borer),1.0,kg,1412.98,30,1442.98,880.3,63.92,overpriced
+BD-PRICE-0489,Rangpur,Rangpur,mop,MoP (Muriate of Potash),50.0,kg,1391.0,180,31.42,19.31,62.71,overpriced
+BD-PRICE-0490,Rajshahi,Rajshahi,seed,BRRI dhan28/29 Boro Seed,10.0,kg,1054.2,40,109.42,91.86,19.12,fair
+BD-PRICE-0491,Bogura,Rajshahi,boron,Solubor Boron,0.5,kg,154.91,15,339.82,400.56,-15.16,fair
+BD-PRICE-0492,Gazipur,Dhaka,pesticide,Carbofuran 3G (Bulk Pack),1.0,kg,767.48,60,827.48,700.93,18.05,fair
+BD-PRICE-0493,Rangpur,Rangpur,boron,Solubor Boron,0.5,kg,206.91,20,453.82,417.35,8.74,fair
+BD-PRICE-0494,Cumilla,Chattogram,seed,BARI Hybrid Maize-9 Seed,1.0,kg,139.34,30,169.34,461.69,-63.32,suspiciously_low
+BD-PRICE-0495,Cumilla,Chattogram,tsp,TSP (Kafco 25kg Bag),25.0,kg,801.0,100,36.04,32.76,10.01,fair
+BD-PRICE-0496,Sylhet,Sylhet,pesticide,Mancozeb 80WP Fungicide,1.0,kg,687.29,40,727.29,630.23,15.4,fair
+BD-PRICE-0497,Bogura,Rajshahi,urea,Urea (BCIC Granular),50.0,kg,463.5,100,11.27,26.44,-57.38,suspiciously_low
+BD-PRICE-0498,Mymensingh,Mymensingh,pesticide,Cartap 50SP (Stem Borer),1.0,kg,973.46,20,993.46,872.29,13.89,fair
+BD-PRICE-0499,Tangail,Dhaka,boron,Solubor Boron,0.5,kg,60.94,20,161.88,394.01,-58.91,suspiciously_low
+BD-PRICE-0500,Gazipur,Dhaka,tsp,TSP (Kafco 25kg Bag),25.0,kg,701.25,80,31.25,31.19,0.19,fair
+BD-PRICE-0501,Rangpur,Rangpur,urea,Urea (BCIC Granular),50.0,kg,1408.0,100,30.16,25.94,16.27,fair
+BD-PRICE-0502,Tangail,Dhaka,dap,DAP (Di-Ammonium Phosphate),50.0,kg,1557.0,120,33.54,21.06,59.26,overpriced
+BD-PRICE-0503,Bogura,Rajshahi,seed,BARI Hybrid Maize-9 Seed,1.0,kg,240.99,30,270.99,464.12,-41.61,suspiciously_low
+BD-PRICE-0504,Mymensingh,Mymensingh,pesticide,Mancozeb 80WP Fungicide,1.0,kg,850.78,30,880.78,652.69,34.95,overpriced
+BD-PRICE-0505,Sylhet,Sylhet,seed,BARI Gom-33 Wheat Seed,10.0,kg,146.6,60,20.66,54.11,-61.82,suspiciously_low
+BD-PRICE-0506,Sylhet,Sylhet,gypsum,Gypsum (Sulphur),50.0,kg,837.0,100,18.74,12.37,51.5,overpriced
+BD-PRICE-0507,Sylhet,Sylhet,pesticide,Carbofuran 3G (Bulk Pack),1.0,kg,807.04,20,827.04,688.2,20.17,fair
+BD-PRICE-0508,Tangail,Dhaka,urea,Urea (Loose Retail),5.0,kg,102.6,30,26.52,27.23,-2.61,fair
+BD-PRICE-0509,Dinajpur,Rangpur,tsp,TSP (Triple Super Phosphate),50.0,kg,1645.0,180,36.5,26.39,38.31,overpriced
+BD-PRICE-0510,Khulna,Khulna,pesticide,Carbofuran 3G (Furadan),0.25,kg,198.53,20,874.12,775.19,12.76,fair
+BD-PRICE-0511,Cumilla,Chattogram,gypsum,Gypsum (Sulphur),50.0,kg,180.0,80,5.2,11.59,-55.13,suspiciously_low
+BD-PRICE-0512,Rangpur,Rangpur,urea,Urea (BCIC Granular),50.0,kg,1272.5,80,27.05,26.36,2.62,fair
+BD-PRICE-0513,Rajshahi,Rajshahi,pesticide,Mancozeb 80WP Fungicide,1.0,kg,1071.46,20,1091.46,625.77,74.42,overpriced
+BD-PRICE-0514,Khulna,Khulna,pesticide,Cartap 50SP (Stem Borer),1.0,kg,831.32,30,861.32,880.98,-2.23,fair
+BD-PRICE-0515,Bogura,Rajshahi,tsp,TSP (Kafco 25kg Bag),25.0,kg,334.75,120,18.19,32.48,-44.0,suspiciously_low
+BD-PRICE-0516,Sylhet,Sylhet,tsp,TSP (Triple Super Phosphate),50.0,kg,1465.0,100,31.3,26.68,17.32,fair
+BD-PRICE-0517,Barishal,Barishal,pesticide,Mancozeb 80WP Fungicide,1.0,kg,698.78,20,718.78,677.38,6.11,fair
+BD-PRICE-0518,Mymensingh,Mymensingh,mop,MoP (Muriate of Potash),50.0,kg,906.5,150,21.13,20.18,4.71,fair
+BD-PRICE-0519,Bogura,Rajshahi,mop,MoP (Muriate of Potash),50.0,kg,1338.0,100,28.76,19.25,49.4,overpriced
+BD-PRICE-0520,Jashore,Khulna,tsp,TSP (Kafco 25kg Bag),25.0,kg,1031.5,100,45.26,32.4,39.69,overpriced
+BD-PRICE-0521,Khulna,Khulna,zinc_sulphate,Zinc Sulphate (Heptahydrate),1.0,kg,383.96,20,403.96,262.41,53.94,overpriced
+BD-PRICE-0522,Rajshahi,Rajshahi,mop,MoP (Muriate of Potash),50.0,kg,1442.5,180,32.45,19.58,65.73,overpriced
+BD-PRICE-0523,Rangpur,Rangpur,pesticide,Mancozeb 80WP Fungicide,1.0,kg,691.09,20,711.09,630.73,12.74,fair
+BD-PRICE-0524,Bogura,Rajshahi,gypsum,Gypsum (Sulphur),50.0,kg,717.5,180,17.95,11.73,53.03,overpriced
+BD-PRICE-0525,Mymensingh,Mymensingh,urea,Urea (Loose Retail),5.0,kg,37.6,20,11.52,29.06,-60.36,suspiciously_low
+BD-PRICE-0526,Rangpur,Rangpur,pesticide,Mancozeb 80WP Fungicide,1.0,kg,303.74,20,323.74,624.69,-48.18,suspiciously_low
+BD-PRICE-0527,Tangail,Dhaka,zinc_sulphate,Zinc Sulphate (Heptahydrate),1.0,kg,185.97,60,245.97,241.06,2.04,fair
+BD-PRICE-0528,Jashore,Khulna,seed,BARI Hybrid Maize-9 Seed,1.0,kg,388.11,40,428.11,460.38,-7.01,fair
+BD-PRICE-0529,Khulna,Khulna,urea,Urea (BCIC Granular),50.0,kg,1803.5,80,37.67,26.74,40.88,overpriced
+BD-PRICE-0530,Khulna,Khulna,seed,BRRI dhan28/29 Boro Seed,10.0,kg,1035.5,60,109.55,93.11,17.66,fair
+BD-PRICE-0531,Khulna,Khulna,pesticide,Carbofuran 3G (Bulk Pack),1.0,kg,594.49,60,654.49,670.63,-2.41,fair
+BD-PRICE-0532,Gazipur,Dhaka,seed,BARI Gom-33 Wheat Seed,10.0,kg,589.9,30,61.99,55.47,11.75,fair
+BD-PRICE-0533,Dinajpur,Rangpur,urea,Urea (Loose Retail),5.0,kg,31.6,40,14.32,28.88,-50.42,suspiciously_low
+BD-PRICE-0534,Tangail,Dhaka,seed,BARI Gom-33 Wheat Seed,10.0,kg,927.5,30,95.75,56.18,70.43,overpriced
+BD-PRICE-0535,Cumilla,Chattogram,tsp,TSP (Kafco 25kg Bag),25.0,kg,599.0,120,28.76,33.25,-13.5,fair
+BD-PRICE-0536,Khulna,Khulna,gypsum,Gypsum (Sulphur),50.0,kg,553.0,150,14.06,12.5,12.48,fair
+BD-PRICE-0537,Dinajpur,Rangpur,pesticide,Mancozeb 80WP Fungicide,1.0,kg,738.79,60,798.79,680.67,17.35,fair
+BD-PRICE-0538,Jashore,Khulna,seed,BARI Hybrid Maize-9 Seed,1.0,kg,341.65,20,361.65,444.74,-18.68,fair
+BD-PRICE-0539,Mymensingh,Mymensingh,urea,Urea (Loose Retail),5.0,kg,33.25,30,12.65,28.51,-55.63,suspiciously_low
+BD-PRICE-0540,Dinajpur,Rangpur,pesticide,Carbofuran 3G (Bulk Pack),1.0,kg,689.96,60,749.96,710.92,5.49,fair
+BD-PRICE-0541,Rajshahi,Rajshahi,seed,BARI Gom-33 Wheat Seed,10.0,kg,623.6,40,66.36,55.05,20.54,fair
+BD-PRICE-0542,Gazipur,Dhaka,gypsum,Gypsum (Sulphur),50.0,kg,466.0,180,12.92,11.99,7.76,fair
+BD-PRICE-0543,Dinajpur,Rangpur,mop,MoP (Muriate of Potash),50.0,kg,379.5,80,9.19,20.97,-56.18,suspiciously_low
+BD-PRICE-0544,Cumilla,Chattogram,boron,Solubor Boron,0.5,kg,187.89,15,405.78,384.1,5.64,fair
+BD-PRICE-0545,Rangpur,Rangpur,pesticide,Carbofuran 3G (Furadan),0.25,kg,159.29,20,717.16,734.27,-2.33,fair
+BD-PRICE-0546,Mymensingh,Mymensingh,dap,DAP (Di-Ammonium Phosphate),50.0,kg,311.0,80,7.82,21.86,-64.23,suspiciously_low
+BD-PRICE-0547,Barishal,Barishal,zinc_sulphate,Zinc Sulphate (Heptahydrate),1.0,kg,360.11,30,390.11,261.8,49.01,overpriced
+BD-PRICE-0548,Cumilla,Chattogram,seed,BARI Gom-33 Wheat Seed,10.0,kg,595.6,30,62.56,53.38,17.2,fair
+BD-PRICE-0549,Bogura,Rajshahi,tsp,TSP (Triple Super Phosphate),50.0,kg,1312.0,120,28.64,27.99,2.32,fair
+BD-PRICE-0550,Barishal,Barishal,pesticide,Mancozeb 80WP Fungicide,1.0,kg,716.33,20,736.33,653.6,12.66,fair
+BD-PRICE-0551,Rajshahi,Rajshahi,seed,BARI Hybrid Maize-9 Seed,1.0,kg,347.01,60,407.01,437.75,-7.02,fair
+BD-PRICE-0552,Tangail,Dhaka,pesticide,Carbofuran 3G (Furadan),0.25,kg,185.5,15,802.0,730.07,9.85,fair
+BD-PRICE-0553,Cumilla,Chattogram,seed,BARI Gom-33 Wheat Seed,10.0,kg,586.5,20,60.65,56.82,6.74,fair
+BD-PRICE-0554,Tangail,Dhaka,gypsum,Gypsum (Sulphur),50.0,kg,99.5,100,3.99,11.74,-66.01,suspiciously_low
+BD-PRICE-0555,Rangpur,Rangpur,pesticide,Carbofuran 3G (Furadan),0.25,kg,174.91,20,779.64,774.35,0.68,fair
+BD-PRICE-0556,Khulna,Khulna,boron,Solubor Boron,0.5,kg,210.89,30,481.78,416.04,15.8,fair
+BD-PRICE-0557,Tangail,Dhaka,pesticide,Mancozeb 80WP Fungicide,1.0,kg,959.83,20,979.83,667.08,46.88,overpriced
+BD-PRICE-0558,Dinajpur,Rangpur,pesticide,Cartap 50SP (Stem Borer),1.0,kg,818.21,30,848.21,940.03,-9.77,fair
+BD-PRICE-0559,Cumilla,Chattogram,zinc_sulphate,Zinc Sulphate (Heptahydrate),1.0,kg,197.17,20,217.17,240.71,-9.78,fair
+BD-PRICE-0560,Dinajpur,Rangpur,pesticide,Cartap 50SP (Stem Borer),1.0,kg,829.89,60,889.89,936.23,-4.95,fair
+BD-PRICE-0561,Barishal,Barishal,tsp,TSP (Triple Super Phosphate),50.0,kg,2257.0,100,47.14,27.69,70.24,overpriced
+BD-PRICE-0562,Mymensingh,Mymensingh,pesticide,Mancozeb 80WP Fungicide,1.0,kg,535.18,60,595.18,634.91,-6.26,fair
+BD-PRICE-0563,Dinajpur,Rangpur,pesticide,Cartap 50SP (Stem Borer),1.0,kg,1249.97,40,1289.97,931.43,38.49,overpriced
+BD-PRICE-0564,Mymensingh,Mymensingh,pesticide,Carbofuran 3G (Bulk Pack),1.0,kg,675.88,60,735.88,660.26,11.45,fair
+BD-PRICE-0565,Gazipur,Dhaka,seed,BRRI dhan28/29 Boro Seed,10.0,kg,802.2,30,83.22,88.62,-6.09,fair
+BD-PRICE-0566,Dinajpur,Rangpur,tsp,TSP (Triple Super Phosphate),50.0,kg,1822.0,150,39.44,26.18,50.65,overpriced
+BD-PRICE-0567,Mymensingh,Mymensingh,dap,DAP (Di-Ammonium Phosphate),50.0,kg,980.0,80,21.2,20.55,3.16,fair
+BD-PRICE-0568,Bogura,Rajshahi,dap,DAP (Di-Ammonium Phosphate),50.0,kg,1014.5,180,23.89,20.55,16.25,fair
+BD-PRICE-0569,Gazipur,Dhaka,dap,DAP (Di-Ammonium Phosphate),50.0,kg,1234.5,80,26.29,20.75,26.7,overpriced
+BD-PRICE-0570,Bogura,Rajshahi,gypsum,Gypsum (Sulphur),50.0,kg,490.5,180,13.41,12.23,9.65,fair
+BD-PRICE-0571,Rangpur,Rangpur,boron,Solubor Boron,0.5,kg,69.89,20,179.78,399.12,-54.96,suspiciously_low
+BD-PRICE-0572,Gazipur,Dhaka,boron,Solubor Boron,0.5,kg,202.89,20,445.78,410.43,8.61,fair
+BD-PRICE-0573,Dinajpur,Rangpur,urea,Urea (BCIC Granular),50.0,kg,1353.0,180,30.66,26.69,14.87,fair
+BD-PRICE-0574,Gazipur,Dhaka,tsp,TSP (Triple Super Phosphate),50.0,kg,1749.0,150,37.98,26.9,41.19,overpriced
+BD-PRICE-0575,Cumilla,Chattogram,pesticide,Carbofuran 3G (Furadan),0.25,kg,321.52,20,1366.08,792.57,72.36,overpriced
+BD-PRICE-0576,Cumilla,Chattogram,seed,BARI Hybrid Maize-9 Seed,1.0,kg,474.45,60,534.45,461.14,15.9,fair
+BD-PRICE-0577,Tangail,Dhaka,pesticide,Carbofuran 3G (Furadan),0.25,kg,162.03,30,768.12,768.05,0.01,fair
+BD-PRICE-0578,Barishal,Barishal,seed,BARI Gom-33 Wheat Seed,10.0,kg,454.8,40,49.48,53.49,-7.5,fair
+BD-PRICE-0579,Gazipur,Dhaka,dap,DAP (Di-Ammonium Phosphate),50.0,kg,908.5,180,21.77,21.09,3.22,fair
+BD-PRICE-0580,Jashore,Khulna,pesticide,Cartap 50SP (Stem Borer),1.0,kg,840.13,30,870.13,874.88,-0.54,fair
+BD-PRICE-0581,Rangpur,Rangpur,pesticide,Mancozeb 80WP Fungicide,1.0,kg,487.4,60,547.4,641.5,-14.67,fair
+BD-PRICE-0582,Barishal,Barishal,tsp,TSP (Triple Super Phosphate),50.0,kg,922.0,180,22.04,27.62,-20.2,fair
+BD-PRICE-0583,Khulna,Khulna,dap,DAP (Di-Ammonium Phosphate),50.0,kg,991.5,180,23.43,21.72,7.87,fair
+BD-PRICE-0584,Barishal,Barishal,pesticide,Carbofuran 3G (Bulk Pack),1.0,kg,728.19,30,758.19,669.67,13.22,fair
+BD-PRICE-0585,Mymensingh,Mymensingh,seed,BRRI dhan28/29 Boro Seed,10.0,kg,938.3,30,96.83,93.37,3.71,fair
+BD-PRICE-0586,Gazipur,Dhaka,dap,DAP (Di-Ammonium Phosphate),50.0,kg,746.0,100,16.92,20.65,-18.06,fair
+BD-PRICE-0587,Rajshahi,Rajshahi,zinc_sulphate,Zinc Sulphate (Heptahydrate),1.0,kg,70.28,20,90.28,258.47,-65.07,suspiciously_low
+BD-PRICE-0588,Barishal,Barishal,boron,Solubor Boron,0.5,kg,172.53,20,385.06,384.77,0.08,fair
+BD-PRICE-0589,Jashore,Khulna,seed,BARI Gom-33 Wheat Seed,10.0,kg,560.5,40,60.05,55.27,8.65,fair
+BD-PRICE-0590,Khulna,Khulna,mop,MoP (Muriate of Potash),50.0,kg,747.5,150,17.95,19.91,-9.84,fair
+BD-PRICE-0591,Dinajpur,Rangpur,pesticide,Mancozeb 80WP Fungicide,1.0,kg,936.98,40,976.98,644.27,51.64,overpriced
+BD-PRICE-0592,Cumilla,Chattogram,tsp,TSP (Triple Super Phosphate),50.0,kg,348.0,180,10.56,28.25,-62.62,suspiciously_low
+BD-PRICE-0593,Sylhet,Sylhet,pesticide,Mancozeb 80WP Fungicide,1.0,kg,903.51,60,963.51,678.14,42.08,overpriced
+BD-PRICE-0594,Khulna,Khulna,pesticide,Carbofuran 3G (Bulk Pack),1.0,kg,307.86,30,337.86,679.24,-50.26,suspiciously_low
+BD-PRICE-0595,Sylhet,Sylhet,seed,BARI Hybrid Maize-9 Seed,1.0,kg,481.67,20,501.67,467.85,7.23,fair
+BD-PRICE-0596,Barishal,Barishal,pesticide,Mancozeb 80WP Fungicide,1.0,kg,723.39,60,783.39,655.23,19.56,fair
+BD-PRICE-0597,Sylhet,Sylhet,urea,Urea (Loose Retail),5.0,kg,120.9,20,28.18,27.19,3.64,fair
+BD-PRICE-0598,Bogura,Rajshahi,pesticide,Carbofuran 3G (Bulk Pack),1.0,kg,639.18,60,699.18,668.94,4.52,fair
+BD-PRICE-0599,Sylhet,Sylhet,pesticide,Carbofuran 3G (Bulk Pack),1.0,kg,637.52,40,677.52,710.88,-4.69,fair
+BD-PRICE-0600,Mymensingh,Mymensingh,mop,MoP (Muriate of Potash),50.0,kg,657.5,180,16.75,20.15,-16.87,fair
+BD-PRICE-0601,Rajshahi,Rajshahi,pesticide,Mancozeb 80WP Fungicide,1.0,kg,726.11,20,746.11,649.4,14.89,fair
+BD-PRICE-0602,Tangail,Dhaka,tsp,TSP (Triple Super Phosphate),50.0,kg,559.0,150,14.18,26.24,-45.96,suspiciously_low
+BD-PRICE-0603,Khulna,Khulna,tsp,TSP (Triple Super Phosphate),50.0,kg,2307.0,120,48.54,27.76,74.86,overpriced
+BD-PRICE-0604,Tangail,Dhaka,mop,MoP (Muriate of Potash),50.0,kg,352.5,80,8.65,19.54,-55.73,suspiciously_low
+BD-PRICE-0605,Gazipur,Dhaka,mop,MoP (Muriate of Potash),50.0,kg,1439.5,180,32.39,20.6,57.23,overpriced
+BD-PRICE-0606,Barishal,Barishal,urea,Urea (Loose Retail),5.0,kg,125.85,30,31.17,27.57,13.06,fair
+BD-PRICE-0607,Sylhet,Sylhet,seed,BRRI dhan28/29 Boro Seed,10.0,kg,1161.6,20,118.16,88.59,33.38,overpriced
+BD-PRICE-0608,Rangpur,Rangpur,pesticide,Carbofuran 3G (Furadan),0.25,kg,184.03,30,856.12,758.67,12.84,fair
+BD-PRICE-0609,Barishal,Barishal,gypsum,Gypsum (Sulphur),50.0,kg,439.5,100,10.79,11.9,-9.33,fair
+BD-PRICE-0610,Bogura,Rajshahi,pesticide,Carbofuran 3G (Furadan),0.25,kg,225.2,20,980.8,751.7,30.48,overpriced
+BD-PRICE-0611,Rajshahi,Rajshahi,urea,Urea (BCIC Granular),50.0,kg,1015.5,180,23.91,26.05,-8.21,fair
+BD-PRICE-0612,Gazipur,Dhaka,seed,BRRI dhan28/29 Boro Seed,10.0,kg,269.1,40,30.91,91.85,-66.35,suspiciously_low
+BD-PRICE-0613,Rajshahi,Rajshahi,seed,BRRI dhan28/29 Boro Seed,10.0,kg,880.1,40,92.01,92.5,-0.53,fair
+BD-PRICE-0614,Sylhet,Sylhet,urea,Urea (BCIC Granular),50.0,kg,1790.5,100,37.81,27.38,38.09,overpriced
+BD-PRICE-0615,Khulna,Khulna,urea,Urea (Loose Retail),5.0,kg,10.0,60,14.0,28.49,-50.86,suspiciously_low
+BD-PRICE-0616,Bogura,Rajshahi,urea,Urea (BCIC Granular),50.0,kg,1478.0,100,31.56,26.56,18.83,fair
+BD-PRICE-0617,Tangail,Dhaka,tsp,TSP (Triple Super Phosphate),50.0,kg,1216.0,180,27.92,28.12,-0.71,fair
+BD-PRICE-0618,Rajshahi,Rajshahi,dap,DAP (Di-Ammonium Phosphate),50.0,kg,1377.5,100,29.55,21.44,37.83,overpriced
+BD-PRICE-0619,Cumilla,Chattogram,pesticide,Cartap 50SP (Stem Borer),1.0,kg,849.3,40,889.3,915.0,-2.81,fair
+BD-PRICE-0620,Cumilla,Chattogram,boron,Solubor Boron,0.5,kg,174.24,20,388.48,398.32,-2.47,fair
+BD-PRICE-0621,Rangpur,Rangpur,zinc_sulphate,Zinc Sulphate (Heptahydrate),1.0,kg,144.43,60,204.43,247.21,-17.31,fair
+BD-PRICE-0622,Bogura,Rajshahi,tsp,TSP (Kafco 25kg Bag),25.0,kg,589.0,100,27.56,33.34,-17.34,fair
+BD-PRICE-0623,Khulna,Khulna,gypsum,Gypsum (Sulphur),50.0,kg,402.5,150,11.05,12.32,-10.31,fair
+BD-PRICE-0624,Bogura,Rajshahi,urea,Urea (Loose Retail),5.0,kg,154.45,20,34.89,29.3,19.08,fair
+BD-PRICE-0625,Dinajpur,Rangpur,gypsum,Gypsum (Sulphur),50.0,kg,472.5,80,11.05,12.42,-11.03,fair
+BD-PRICE-0626,Bogura,Rajshahi,pesticide,Carbofuran 3G (Bulk Pack),1.0,kg,999.21,40,1039.21,681.72,52.44,overpriced
+BD-PRICE-0627,Dinajpur,Rangpur,dap,DAP (Di-Ammonium Phosphate),50.0,kg,769.0,180,18.98,21.7,-12.53,fair
+BD-PRICE-0628,Bogura,Rajshahi,tsp,TSP (Triple Super Phosphate),50.0,kg,944.5,150,21.89,27.39,-20.08,fair
+BD-PRICE-0629,Sylhet,Sylhet,tsp,TSP (Kafco 25kg Bag),25.0,kg,610.5,180,31.62,32.45,-2.56,fair
+BD-PRICE-0630,Khulna,Khulna,zinc_sulphate,Zinc Sulphate (Heptahydrate),1.0,kg,231.4,20,251.4,255.68,-1.67,fair
+BD-PRICE-0631,Bogura,Rajshahi,seed,BRRI dhan28/29 Boro Seed,10.0,kg,1247.0,30,127.7,87.08,46.65,overpriced
+BD-PRICE-0632,Tangail,Dhaka,dap,DAP (Di-Ammonium Phosphate),50.0,kg,1705.0,120,36.5,21.73,67.97,overpriced
+BD-PRICE-0633,Tangail,Dhaka,tsp,TSP (Triple Super Phosphate),50.0,kg,1004.5,150,23.09,25.93,-10.95,fair
+BD-PRICE-0634,Rajshahi,Rajshahi,boron,Solubor Boron,0.5,kg,158.69,15,347.38,398.12,-12.74,fair
+BD-PRICE-0635,Khulna,Khulna,pesticide,Carbofuran 3G (Bulk Pack),1.0,kg,693.55,20,713.55,658.49,8.36,fair
+BD-PRICE-0636,Cumilla,Chattogram,urea,Urea (Loose Retail),5.0,kg,106.75,60,33.35,28.47,17.14,fair
+BD-PRICE-0637,Sylhet,Sylhet,pesticide,Carbofuran 3G (Furadan),0.25,kg,172.75,15,751.0,763.82,-1.68,fair
+BD-PRICE-0638,Jashore,Khulna,pesticide,Mancozeb 80WP Fungicide,1.0,kg,487.25,30,517.25,642.7,-19.52,fair
+BD-PRICE-0639,Jashore,Khulna,gypsum,Gypsum (Sulphur),50.0,kg,304.5,180,9.69,12.33,-21.41,fair
+BD-PRICE-0640,Tangail,Dhaka,urea,Urea (Loose Retail),5.0,kg,132.65,40,34.53,28.56,20.9,fair
+BD-PRICE-0641,Barishal,Barishal,pesticide,Carbofuran 3G (Bulk Pack),1.0,kg,357.58,40,397.58,711.39,-44.11,suspiciously_low
+BD-PRICE-0642,Rangpur,Rangpur,pesticide,Carbofuran 3G (Furadan),0.25,kg,133.61,30,654.44,767.32,-14.71,fair
+BD-PRICE-0643,Cumilla,Chattogram,seed,BRRI dhan28/29 Boro Seed,10.0,kg,765.9,60,82.59,91.7,-9.93,fair
+BD-PRICE-0644,Rajshahi,Rajshahi,gypsum,Gypsum (Sulphur),50.0,kg,404.5,150,11.09,11.72,-5.38,fair
+BD-PRICE-0645,Gazipur,Dhaka,seed,BRRI dhan28/29 Boro Seed,10.0,kg,1403.6,40,144.36,89.11,62.0,overpriced
+BD-PRICE-0646,Cumilla,Chattogram,tsp,TSP (Kafco 25kg Bag),25.0,kg,875.0,80,38.2,31.62,20.81,fair
+BD-PRICE-0647,Gazipur,Dhaka,seed,BARI Hybrid Maize-9 Seed,1.0,kg,638.1,60,698.1,463.9,50.49,overpriced
+BD-PRICE-0648,Sylhet,Sylhet,seed,BARI Hybrid Maize-9 Seed,1.0,kg,441.44,40,481.44,465.09,3.52,fair
+BD-PRICE-0649,Tangail,Dhaka,pesticide,Carbofuran 3G (Bulk Pack),1.0,kg,342.78,30,372.78,655.36,-43.12,suspiciously_low
+BD-PRICE-0650,Cumilla,Chattogram,zinc_sulphate,Zinc Sulphate (Heptahydrate),1.0,kg,204.58,60,264.58,256.74,3.05,fair
+BD-PRICE-0651,Jashore,Khulna,boron,Solubor Boron,0.5,kg,139.12,15,308.24,393.23,-21.61,fair
+BD-PRICE-0652,Bogura,Rajshahi,dap,DAP (Di-Ammonium Phosphate),50.0,kg,1331.5,150,29.63,20.78,42.59,overpriced
+BD-PRICE-0653,Sylhet,Sylhet,seed,BARI Hybrid Maize-9 Seed,1.0,kg,543.98,60,603.98,440.02,37.26,overpriced
+BD-PRICE-0654,Tangail,Dhaka,pesticide,Carbofuran 3G (Bulk Pack),1.0,kg,757.86,40,797.86,669.51,19.17,fair
+BD-PRICE-0655,Tangail,Dhaka,gypsum,Gypsum (Sulphur),50.0,kg,671.5,80,15.03,11.72,28.24,overpriced
+BD-PRICE-0656,Cumilla,Chattogram,zinc_sulphate,Zinc Sulphate (Heptahydrate),1.0,kg,185.22,20,205.22,243.49,-15.72,fair
+BD-PRICE-0657,Rangpur,Rangpur,gypsum,Gypsum (Sulphur),50.0,kg,616.0,100,14.32,12.21,17.28,fair
+BD-PRICE-0658,Bogura,Rajshahi,mop,MoP (Muriate of Potash),50.0,kg,710.0,120,16.6,20.29,-18.19,fair
+BD-PRICE-0659,Bogura,Rajshahi,pesticide,Carbofuran 3G (Furadan),0.25,kg,187.7,30,870.8,767.7,13.43,fair
+BD-PRICE-0660,Rajshahi,Rajshahi,seed,BARI Gom-33 Wheat Seed,10.0,kg,219.0,30,24.9,55.79,-55.37,suspiciously_low
+BD-PRICE-0661,Cumilla,Chattogram,seed,BRRI dhan28/29 Boro Seed,10.0,kg,1080.3,60,114.03,89.66,27.18,overpriced
+BD-PRICE-0662,Dinajpur,Rangpur,mop,MoP (Muriate of Potash),50.0,kg,760.5,180,18.81,19.75,-4.76,fair
+BD-PRICE-0663,Sylhet,Sylhet,seed,BRRI dhan28/29 Boro Seed,10.0,kg,963.2,20,98.32,90.95,8.1,fair
+BD-PRICE-0664,Rajshahi,Rajshahi,seed,BRRI dhan28/29 Boro Seed,10.0,kg,1017.0,40,105.7,90.6,16.67,fair
+BD-PRICE-0665,Jashore,Khulna,urea,Urea (BCIC Granular),50.0,kg,1088.0,150,24.76,26.71,-7.3,fair
+BD-PRICE-0666,Khulna,Khulna,dap,DAP (Di-Ammonium Phosphate),50.0,kg,897.5,100,19.95,21.06,-5.27,fair
+BD-PRICE-0667,Bogura,Rajshahi,gypsum,Gypsum (Sulphur),50.0,kg,694.0,100,15.88,11.87,33.78,overpriced
+BD-PRICE-0668,Sylhet,Sylhet,seed,BRRI dhan28/29 Boro Seed,10.0,kg,917.6,30,94.76,93.11,1.77,fair
+BD-PRICE-0669,Tangail,Dhaka,pesticide,Cartap 50SP (Stem Borer),1.0,kg,761.71,30,791.71,922.94,-14.22,fair
+BD-PRICE-0670,Barishal,Barishal,boron,Solubor Boron,0.5,kg,65.72,20,171.44,393.05,-56.38,suspiciously_low
+BD-PRICE-0671,Tangail,Dhaka,tsp,TSP (Kafco 25kg Bag),25.0,kg,167.75,150,12.71,31.74,-59.96,suspiciously_low
+BD-PRICE-0672,Jashore,Khulna,tsp,TSP (Triple Super Phosphate),50.0,kg,1209.5,100,26.19,26.04,0.58,fair
+BD-PRICE-0673,Sylhet,Sylhet,pesticide,Carbofuran 3G (Furadan),0.25,kg,307.3,30,1349.2,780.64,72.83,overpriced
+BD-PRICE-0674,Dinajpur,Rangpur,dap,DAP (Di-Ammonium Phosphate),50.0,kg,1254.5,80,26.69,22.0,21.32,fair
+BD-PRICE-0675,Barishal,Barishal,zinc_sulphate,Zinc Sulphate (Heptahydrate),1.0,kg,375.36,40,415.36,261.04,59.12,overpriced
+BD-PRICE-0676,Jashore,Khulna,tsp,TSP (Triple Super Phosphate),50.0,kg,1924.0,80,40.08,28.25,41.88,overpriced
+BD-PRICE-0677,Barishal,Barishal,zinc_sulphate,Zinc Sulphate (Heptahydrate),1.0,kg,223.41,30,253.41,246.74,2.7,fair
+BD-PRICE-0678,Gazipur,Dhaka,zinc_sulphate,Zinc Sulphate (Heptahydrate),1.0,kg,180.22,30,210.22,252.25,-16.66,fair
+BD-PRICE-0679,Cumilla,Chattogram,boron,Solubor Boron,0.5,kg,152.54,15,335.08,399.15,-16.05,fair
+BD-PRICE-0680,Cumilla,Chattogram,pesticide,Cartap 50SP (Stem Borer),1.0,kg,1412.64,20,1432.64,912.8,56.95,overpriced
+BD-PRICE-0681,Barishal,Barishal,tsp,TSP (Triple Super Phosphate),50.0,kg,1507.5,80,31.75,28.05,13.19,fair
+BD-PRICE-0682,Rajshahi,Rajshahi,pesticide,Carbofuran 3G (Furadan),0.25,kg,233.15,15,992.6,736.15,34.84,overpriced
+BD-PRICE-0683,Rajshahi,Rajshahi,mop,MoP (Muriate of Potash),50.0,kg,785.5,100,17.71,20.24,-12.5,fair
+BD-PRICE-0684,Mymensingh,Mymensingh,zinc_sulphate,Zinc Sulphate (Heptahydrate),1.0,kg,365.08,40,405.08,254.34,59.27,overpriced
+BD-PRICE-0685,Khulna,Khulna,urea,Urea (BCIC Granular),50.0,kg,1254.0,100,27.08,27.26,-0.66,fair
+BD-PRICE-0686,Gazipur,Dhaka,zinc_sulphate,Zinc Sulphate (Heptahydrate),1.0,kg,93.73,20,113.73,252.36,-54.93,suspiciously_low
+BD-PRICE-0687,Bogura,Rajshahi,tsp,TSP (Kafco 25kg Bag),25.0,kg,855.0,100,38.2,32.51,17.5,fair
+BD-PRICE-0688,Barishal,Barishal,tsp,TSP (Kafco 25kg Bag),25.0,kg,578.5,180,30.34,32.95,-7.92,fair
+BD-PRICE-0689,Tangail,Dhaka,urea,Urea (BCIC Granular),50.0,kg,2104.0,80,43.68,27.62,58.15,overpriced
+BD-PRICE-0690,Mymensingh,Mymensingh,pesticide,Mancozeb 80WP Fungicide,1.0,kg,1112.45,30,1142.45,674.83,69.29,overpriced
+BD-PRICE-0691,Dinajpur,Rangpur,seed,BRRI dhan28/29 Boro Seed,10.0,kg,734.7,60,79.47,90.69,-12.37,fair
+BD-PRICE-0692,Rangpur,Rangpur,tsp,TSP (Kafco 25kg Bag),25.0,kg,794.0,120,36.56,33.35,9.63,fair
+BD-PRICE-0693,Khulna,Khulna,pesticide,Carbofuran 3G (Bulk Pack),1.0,kg,636.54,60,696.54,659.85,5.56,fair
+BD-PRICE-0694,Bogura,Rajshahi,urea,Urea (BCIC Granular),50.0,kg,1087.5,80,23.35,27.09,-13.81,fair
+BD-PRICE-0695,Tangail,Dhaka,boron,Solubor Boron,0.5,kg,204.53,30,469.06,385.68,21.62,fair
+BD-PRICE-0696,Jashore,Khulna,urea,Urea (BCIC Granular),50.0,kg,1308.5,180,29.77,28.19,5.6,fair
+BD-PRICE-0697,Bogura,Rajshahi,tsp,TSP (Kafco 25kg Bag),25.0,kg,704.75,80,31.39,33.13,-5.25,fair
+BD-PRICE-0698,Rangpur,Rangpur,urea,Urea (BCIC Granular),50.0,kg,409.5,120,10.59,28.01,-62.19,suspiciously_low
+BD-PRICE-0699,Jashore,Khulna,tsp,TSP (Triple Super Phosphate),50.0,kg,2058.5,100,43.17,26.49,62.97,overpriced
+BD-PRICE-0700,Mymensingh,Mymensingh,pesticide,Mancozeb 80WP Fungicide,1.0,kg,706.19,30,736.19,633.37,16.23,fair
+BD-PRICE-0701,Rajshahi,Rajshahi,tsp,TSP (Triple Super Phosphate),50.0,kg,1226.5,120,26.93,26.19,2.83,fair
+BD-PRICE-0702,Jashore,Khulna,dap,DAP (Di-Ammonium Phosphate),50.0,kg,1323.5,150,29.47,21.96,34.2,overpriced
+BD-PRICE-0703,Barishal,Barishal,pesticide,Cartap 50SP (Stem Borer),1.0,kg,1066.76,60,1126.76,866.15,30.09,overpriced
+BD-PRICE-0704,Gazipur,Dhaka,tsp,TSP (Kafco 25kg Bag),25.0,kg,188.75,180,14.75,33.03,-55.34,suspiciously_low
+BD-PRICE-0705,Sylhet,Sylhet,pesticide,Carbofuran 3G (Bulk Pack),1.0,kg,547.88,20,567.88,661.1,-14.1,fair
+BD-PRICE-0706,Rajshahi,Rajshahi,seed,BARI Gom-33 Wheat Seed,10.0,kg,229.6,60,28.96,55.31,-47.64,suspiciously_low
+BD-PRICE-0707,Rajshahi,Rajshahi,pesticide,Mancozeb 80WP Fungicide,1.0,kg,494.32,40,534.32,669.61,-20.2,fair
+BD-PRICE-0708,Cumilla,Chattogram,tsp,TSP (Triple Super Phosphate),50.0,kg,487.5,80,11.35,27.59,-58.86,suspiciously_low
+BD-PRICE-0709,Barishal,Barishal,seed,BRRI dhan28/29 Boro Seed,10.0,kg,1082.8,40,112.28,86.5,29.8,overpriced
+BD-PRICE-0710,Tangail,Dhaka,tsp,TSP (Triple Super Phosphate),50.0,kg,1149.5,120,25.39,27.54,-7.81,fair
+BD-PRICE-0711,Jashore,Khulna,urea,Urea (BCIC Granular),50.0,kg,1205.5,150,27.11,26.55,2.11,fair
+BD-PRICE-0712,Cumilla,Chattogram,pesticide,Cartap 50SP (Stem Borer),1.0,kg,1249.71,60,1309.71,869.05,50.71,overpriced
+BD-PRICE-0713,Khulna,Khulna,pesticide,Mancozeb 80WP Fungicide,1.0,kg,971.36,30,1001.36,652.79,53.4,overpriced
+BD-PRICE-0714,Barishal,Barishal,urea,Urea (BCIC Granular),50.0,kg,1148.0,80,24.56,27.01,-9.07,fair
+BD-PRICE-0715,Jashore,Khulna,seed,BARI Gom-33 Wheat Seed,10.0,kg,613.5,20,63.35,53.95,17.42,fair
+BD-PRICE-0716,Bogura,Rajshahi,pesticide,Cartap 50SP (Stem Borer),1.0,kg,877.38,60,937.38,899.79,4.18,fair
+BD-PRICE-0717,Sylhet,Sylhet,zinc_sulphate,Zinc Sulphate (Heptahydrate),1.0,kg,162.37,30,192.37,243.09,-20.86,fair
+BD-PRICE-0718,Tangail,Dhaka,mop,MoP (Muriate of Potash),50.0,kg,743.0,100,16.86,19.85,-15.06,fair
+BD-PRICE-0719,Tangail,Dhaka,boron,Solubor Boron,0.5,kg,174.44,15,378.88,399.38,-5.13,fair
+BD-PRICE-0720,Khulna,Khulna,tsp,TSP (Triple Super Phosphate),50.0,kg,1095.0,80,23.5,27.37,-14.14,fair
+BD-PRICE-0721,Rangpur,Rangpur,pesticide,Carbofuran 3G (Furadan),0.25,kg,268.57,20,1154.28,733.99,57.26,overpriced
+BD-PRICE-0722,Gazipur,Dhaka,pesticide,Cartap 50SP (Stem Borer),1.0,kg,950.53,40,990.53,922.24,7.4,fair
+BD-PRICE-0723,Cumilla,Chattogram,seed,BARI Hybrid Maize-9 Seed,1.0,kg,183.9,30,213.9,454.95,-52.98,suspiciously_low
+BD-PRICE-0724,Bogura,Rajshahi,tsp,TSP (Triple Super Phosphate),50.0,kg,1865.0,80,38.9,28.09,38.48,overpriced
+BD-PRICE-0725,Sylhet,Sylhet,pesticide,Mancozeb 80WP Fungicide,1.0,kg,681.9,20,701.9,662.62,5.93,fair
+BD-PRICE-0726,Jashore,Khulna,zinc_sulphate,Zinc Sulphate (Heptahydrate),1.0,kg,251.05,20,271.05,262.11,3.41,fair
+BD-PRICE-0727,Dinajpur,Rangpur,tsp,TSP (Kafco 25kg Bag),25.0,kg,643.0,150,31.72,33.08,-4.11,fair
+BD-PRICE-0728,Cumilla,Chattogram,pesticide,Mancozeb 80WP Fungicide,1.0,kg,721.18,30,751.18,648.34,15.86,fair
+BD-PRICE-0729,Khulna,Khulna,boron,Solubor Boron,0.5,kg,167.78,30,395.56,398.37,-0.71,fair
+BD-PRICE-0730,Gazipur,Dhaka,mop,MoP (Muriate of Potash),50.0,kg,663.5,150,16.27,20.01,-18.69,fair
+BD-PRICE-0731,Tangail,Dhaka,pesticide,Mancozeb 80WP Fungicide,1.0,kg,529.74,20,549.74,631.54,-12.95,fair
+BD-PRICE-0732,Sylhet,Sylhet,boron,Solubor Boron,0.5,kg,54.41,30,168.82,419.47,-59.75,suspiciously_low
+BD-PRICE-0733,Cumilla,Chattogram,dap,DAP (Di-Ammonium Phosphate),50.0,kg,1119.0,100,24.38,21.03,15.93,fair
+BD-PRICE-0734,Khulna,Khulna,urea,Urea (Loose Retail),5.0,kg,200.0,30,46.0,29.19,57.59,overpriced
+BD-PRICE-0735,Jashore,Khulna,boron,Solubor Boron,0.5,kg,148.65,30,357.3,404.31,-11.63,fair
+BD-PRICE-0736,Bogura,Rajshahi,pesticide,Cartap 50SP (Stem Borer),1.0,kg,429.59,30,459.59,943.26,-51.28,suspiciously_low
+BD-PRICE-0737,Barishal,Barishal,gypsum,Gypsum (Sulphur),50.0,kg,963.5,80,20.87,12.3,69.67,overpriced
+BD-PRICE-0738,Sylhet,Sylhet,dap,DAP (Di-Ammonium Phosphate),50.0,kg,1145.0,100,24.9,21.86,13.91,fair
+BD-PRICE-0739,Barishal,Barishal,pesticide,Carbofuran 3G (Furadan),0.25,kg,293.29,20,1253.16,758.58,65.2,overpriced
+BD-PRICE-0740,Dinajpur,Rangpur,pesticide,Carbofuran 3G (Furadan),0.25,kg,191.47,15,825.88,766.11,7.8,fair
+BD-PRICE-0741,Rangpur,Rangpur,zinc_sulphate,Zinc Sulphate (Heptahydrate),1.0,kg,246.22,30,276.22,256.26,7.79,fair
+BD-PRICE-0742,Khulna,Khulna,zinc_sulphate,Zinc Sulphate (Heptahydrate),1.0,kg,293.91,60,353.91,241.74,46.4,overpriced
+BD-PRICE-0743,Bogura,Rajshahi,pesticide,Carbofuran 3G (Furadan),0.25,kg,159.25,15,697.0,783.57,-11.05,fair
+BD-PRICE-0744,Dinajpur,Rangpur,zinc_sulphate,Zinc Sulphate (Heptahydrate),1.0,kg,107.55,20,127.55,260.14,-50.97,suspiciously_low
+BD-PRICE-0745,Mymensingh,Mymensingh,tsp,TSP (Kafco 25kg Bag),25.0,kg,816.75,80,35.87,31.94,12.3,fair
+BD-PRICE-0746,Sylhet,Sylhet,boron,Solubor Boron,0.5,kg,183.5,15,397.0,415.59,-4.47,fair
+BD-PRICE-0747,Sylhet,Sylhet,boron,Solubor Boron,0.5,kg,229.21,15,488.42,419.46,16.44,fair
+BD-PRICE-0748,Bogura,Rajshahi,pesticide,Carbofuran 3G (Furadan),0.25,kg,174.14,15,756.56,784.3,-3.54,fair
+BD-PRICE-0749,Rangpur,Rangpur,gypsum,Gypsum (Sulphur),50.0,kg,419.0,120,10.78,12.02,-10.32,fair
+BD-PRICE-0750,Sylhet,Sylhet,tsp,TSP (Kafco 25kg Bag),25.0,kg,1055.0,120,47.0,33.33,41.01,overpriced
+BD-PRICE-0751,Bogura,Rajshahi,seed,BRRI dhan28/29 Boro Seed,10.0,kg,769.3,40,80.93,87.08,-7.06,fair
+BD-PRICE-0752,Khulna,Khulna,seed,BRRI dhan28/29 Boro Seed,10.0,kg,1175.3,20,119.53,89.09,34.17,overpriced
+BD-PRICE-0753,Bogura,Rajshahi,seed,BRRI dhan28/29 Boro Seed,10.0,kg,1329.2,20,134.92,93.34,44.55,overpriced
+BD-PRICE-0754,Gazipur,Dhaka,seed,BARI Hybrid Maize-9 Seed,1.0,kg,470.91,60,530.91,438.54,21.06,fair
+BD-PRICE-0755,Cumilla,Chattogram,boron,Solubor Boron,0.5,kg,161.31,20,362.62,407.1,-10.93,fair
+BD-PRICE-0756,Bogura,Rajshahi,seed,BRRI dhan28/29 Boro Seed,10.0,kg,505.5,30,53.55,91.15,-41.25,suspiciously_low
+BD-PRICE-0757,Cumilla,Chattogram,boron,Solubor Boron,0.5,kg,188.81,30,437.62,410.22,6.68,fair
+BD-PRICE-0758,Rangpur,Rangpur,pesticide,Cartap 50SP (Stem Borer),1.0,kg,740.41,30,770.41,925.94,-16.8,fair
+BD-PRICE-0759,Tangail,Dhaka,urea,Urea (BCIC Granular),50.0,kg,1797.0,80,37.54,27.05,38.78,overpriced
+BD-PRICE-0760,Dinajpur,Rangpur,zinc_sulphate,Zinc Sulphate (Heptahydrate),1.0,kg,266.86,30,296.86,250.8,18.37,fair
+BD-PRICE-0761,Rangpur,Rangpur,urea,Urea (Loose Retail),5.0,kg,184.55,40,44.91,29.29,53.33,overpriced
+BD-PRICE-0762,Sylhet,Sylhet,seed,BARI Gom-33 Wheat Seed,10.0,kg,570.7,20,59.07,53.77,9.86,fair
+BD-PRICE-0763,Dinajpur,Rangpur,mop,MoP (Muriate of Potash),50.0,kg,1044.0,150,23.88,19.93,19.82,fair
+BD-PRICE-0764,Bogura,Rajshahi,pesticide,Carbofuran 3G (Furadan),0.25,kg,297.31,30,1309.24,750.7,74.4,overpriced
+BD-PRICE-0765,Dinajpur,Rangpur,tsp,TSP (Triple Super Phosphate),50.0,kg,1145.0,180,26.5,27.46,-3.5,fair
+BD-PRICE-0766,Gazipur,Dhaka,pesticide,Carbofuran 3G (Furadan),0.25,kg,196.08,30,904.32,779.22,16.05,fair
+BD-PRICE-0767,Rajshahi,Rajshahi,pesticide,Carbofuran 3G (Bulk Pack),1.0,kg,308.12,30,338.12,698.7,-51.61,suspiciously_low
+BD-PRICE-0768,Jashore,Khulna,tsp,TSP (Triple Super Phosphate),50.0,kg,1451.0,80,30.62,28.14,8.81,fair
+BD-PRICE-0769,Rangpur,Rangpur,pesticide,Carbofuran 3G (Furadan),0.25,kg,184.46,20,817.84,730.21,12.0,fair
+BD-PRICE-0770,Rangpur,Rangpur,tsp,TSP (Triple Super Phosphate),50.0,kg,1487.0,120,32.14,27.33,17.6,fair
+BD-PRICE-0771,Bogura,Rajshahi,urea,Urea (BCIC Granular),50.0,kg,1253.0,80,26.66,27.69,-3.72,fair
+BD-PRICE-0772,Tangail,Dhaka,boron,Solubor Boron,0.5,kg,41.22,30,142.44,390.74,-63.55,suspiciously_low
+BD-PRICE-0773,Jashore,Khulna,pesticide,Carbofuran 3G (Bulk Pack),1.0,kg,906.05,30,936.05,711.67,31.53,overpriced
+BD-PRICE-0774,Jashore,Khulna,urea,Urea (Loose Retail),5.0,kg,114.55,40,30.91,27.87,10.91,fair
+BD-PRICE-0775,Rangpur,Rangpur,mop,MoP (Muriate of Potash),50.0,kg,769.0,150,18.38,19.27,-4.62,fair
+BD-PRICE-0776,Jashore,Khulna,pesticide,Mancozeb 80WP Fungicide,1.0,kg,783.36,20,803.36,675.19,18.98,fair
+BD-PRICE-0777,Gazipur,Dhaka,seed,BRRI dhan28/29 Boro Seed,10.0,kg,771.9,20,79.19,88.65,-10.67,fair
+BD-PRICE-0778,Rajshahi,Rajshahi,pesticide,Cartap 50SP (Stem Borer),1.0,kg,956.53,60,1016.53,932.22,9.04,fair
+BD-PRICE-0779,Sylhet,Sylhet,tsp,TSP (Triple Super Phosphate),50.0,kg,1089.5,120,24.19,28.3,-14.52,fair
+BD-PRICE-0780,Cumilla,Chattogram,boron,Solubor Boron,0.5,kg,320.67,15,671.34,419.11,60.18,overpriced
+BD-PRICE-0781,Sylhet,Sylhet,pesticide,Cartap 50SP (Stem Borer),1.0,kg,943.86,20,963.86,925.96,4.09,fair
+BD-PRICE-0782,Rangpur,Rangpur,seed,BARI Gom-33 Wheat Seed,10.0,kg,561.6,30,59.16,55.27,7.04,fair
+BD-PRICE-0783,Cumilla,Chattogram,pesticide,Carbofuran 3G (Furadan),0.25,kg,193.2,15,832.8,759.32,9.68,fair
+BD-PRICE-0784,Rangpur,Rangpur,urea,Urea (Loose Retail),5.0,kg,136.15,20,31.23,28.36,10.12,fair
+BD-PRICE-0785,Tangail,Dhaka,seed,BARI Gom-33 Wheat Seed,10.0,kg,757.2,20,77.72,56.62,37.27,overpriced
+BD-PRICE-0786,Rangpur,Rangpur,zinc_sulphate,Zinc Sulphate (Heptahydrate),1.0,kg,177.2,30,207.2,261.89,-20.88,fair
+BD-PRICE-0787,Jashore,Khulna,seed,BARI Hybrid Maize-9 Seed,1.0,kg,491.01,60,551.01,457.62,20.41,fair
+BD-PRICE-0788,Khulna,Khulna,urea,Urea (BCIC Granular),50.0,kg,1301.5,150,29.03,26.94,7.76,fair
+BD-PRICE-0789,Cumilla,Chattogram,urea,Urea (BCIC Granular),50.0,kg,1062.5,80,22.85,26.71,-14.45,fair
+BD-PRICE-0790,Jashore,Khulna,tsp,TSP (Triple Super Phosphate),50.0,kg,1277.0,150,28.54,26.63,7.17,fair
+BD-PRICE-0791,Barishal,Barishal,seed,BRRI dhan28/29 Boro Seed,10.0,kg,671.0,30,70.1,88.71,-20.98,fair
+BD-PRICE-0792,Rangpur,Rangpur,boron,Solubor Boron,0.5,kg,159.03,30,378.06,404.97,-6.64,fair
+BD-PRICE-0793,Rangpur,Rangpur,zinc_sulphate,Zinc Sulphate (Heptahydrate),1.0,kg,171.58,40,211.58,249.12,-15.07,fair
+BD-PRICE-0794,Cumilla,Chattogram,zinc_sulphate,Zinc Sulphate (Heptahydrate),1.0,kg,403.52,40,443.52,257.39,72.31,overpriced
+BD-PRICE-0795,Cumilla,Chattogram,urea,Urea (Loose Retail),5.0,kg,115.0,40,31.0,28.7,8.01,fair
+BD-PRICE-0796,Cumilla,Chattogram,seed,BARI Gom-33 Wheat Seed,10.0,kg,623.0,40,66.3,57.24,15.83,fair
+BD-PRICE-0797,Rangpur,Rangpur,mop,MoP (Muriate of Potash),50.0,kg,715.0,180,17.9,19.34,-7.45,fair
+BD-PRICE-0798,Mymensingh,Mymensingh,seed,BRRI dhan28/29 Boro Seed,10.0,kg,936.7,20,95.67,90.11,6.17,fair
+BD-PRICE-0799,Rangpur,Rangpur,pesticide,Cartap 50SP (Stem Borer),1.0,kg,1524.32,30,1554.32,926.6,67.74,overpriced
+BD-PRICE-0800,Khulna,Khulna,boron,Solubor Boron,0.5,kg,285.33,15,600.66,408.68,46.98,overpriced
+BD-PRICE-0801,Khulna,Khulna,gypsum,Gypsum (Sulphur),50.0,kg,515.5,180,13.91,11.95,16.4,fair
+BD-PRICE-0802,Bogura,Rajshahi,urea,Urea (Loose Retail),5.0,kg,96.15,40,27.23,27.03,0.74,fair
+BD-PRICE-0803,Cumilla,Chattogram,urea,Urea (Loose Retail),5.0,kg,109.75,40,29.95,26.88,11.42,fair
+BD-PRICE-0804,Bogura,Rajshahi,tsp,TSP (Triple Super Phosphate),50.0,kg,1321.0,150,29.42,26.61,10.56,fair
+BD-PRICE-0805,Rajshahi,Rajshahi,seed,BARI Gom-33 Wheat Seed,10.0,kg,431.5,30,46.15,56.94,-18.95,fair
+BD-PRICE-0806,Mymensingh,Mymensingh,pesticide,Cartap 50SP (Stem Borer),1.0,kg,907.76,60,967.76,921.14,5.06,fair
+BD-PRICE-0807,Dinajpur,Rangpur,tsp,TSP (Triple Super Phosphate),50.0,kg,1000.0,120,22.4,26.24,-14.63,fair
+BD-PRICE-0808,Jashore,Khulna,urea,Urea (Loose Retail),5.0,kg,126.6,30,31.32,27.77,12.78,fair
+BD-PRICE-0809,Mymensingh,Mymensingh,boron,Solubor Boron,0.5,kg,173.22,20,386.44,386.74,-0.08,fair
+BD-PRICE-0810,Cumilla,Chattogram,gypsum,Gypsum (Sulphur),50.0,kg,434.0,120,11.08,11.68,-5.14,fair
+BD-PRICE-0811,Barishal,Barishal,gypsum,Gypsum (Sulphur),50.0,kg,353.0,180,10.66,11.76,-9.35,fair
+BD-PRICE-0812,Cumilla,Chattogram,tsp,TSP (Triple Super Phosphate),50.0,kg,453.5,100,11.07,26.13,-57.63,suspiciously_low
+BD-PRICE-0813,Sylhet,Sylhet,gypsum,Gypsum (Sulphur),50.0,kg,501.0,120,12.42,12.39,0.24,fair
+BD-PRICE-0814,Dinajpur,Rangpur,seed,BRRI dhan28/29 Boro Seed,10.0,kg,1144.1,60,120.41,87.1,38.24,overpriced
+BD-PRICE-0815,Barishal,Barishal,urea,Urea (Loose Retail),5.0,kg,113.0,30,28.6,27.34,4.61,fair
+BD-PRICE-0816,Rajshahi,Rajshahi,tsp,TSP (Triple Super Phosphate),50.0,kg,984.5,100,21.69,27.07,-19.87,fair
+BD-PRICE-0817,Tangail,Dhaka,tsp,TSP (Triple Super Phosphate),50.0,kg,466.5,150,12.33,27.33,-54.88,suspiciously_low
+BD-PRICE-0818,Cumilla,Chattogram,pesticide,Cartap 50SP (Stem Borer),1.0,kg,1031.61,40,1071.61,927.43,15.55,fair
+BD-PRICE-0819,Mymensingh,Mymensingh,pesticide,Mancozeb 80WP Fungicide,1.0,kg,574.4,20,594.4,642.2,-7.44,fair
+BD-PRICE-0820,Dinajpur,Rangpur,gypsum,Gypsum (Sulphur),50.0,kg,535.5,120,13.11,12.49,4.96,fair
+BD-PRICE-0821,Rangpur,Rangpur,gypsum,Gypsum (Sulphur),50.0,kg,730.5,80,16.21,12.35,31.26,overpriced
+BD-PRICE-0822,Mymensingh,Mymensingh,mop,MoP (Muriate of Potash),50.0,kg,858.5,100,19.17,20.32,-5.66,fair
+BD-PRICE-0823,Jashore,Khulna,urea,Urea (Loose Retail),5.0,kg,162.55,30,38.51,28.44,35.41,overpriced
+BD-PRICE-0824,Barishal,Barishal,gypsum,Gypsum (Sulphur),50.0,kg,510.0,80,11.8,12.54,-5.9,fair
+BD-PRICE-0825,Barishal,Barishal,seed,BRRI dhan28/29 Boro Seed,10.0,kg,959.9,60,101.99,90.61,12.56,fair
+BD-PRICE-0826,Bogura,Rajshahi,urea,Urea (BCIC Granular),50.0,kg,978.0,150,22.56,26.83,-15.92,fair
+BD-PRICE-0827,Mymensingh,Mymensingh,urea,Urea (BCIC Granular),50.0,kg,1832.0,80,38.24,26.99,41.68,overpriced
+BD-PRICE-0828,Dinajpur,Rangpur,seed,BRRI dhan28/29 Boro Seed,10.0,kg,729.7,60,78.97,93.0,-15.09,fair
+BD-PRICE-0829,Jashore,Khulna,seed,BRRI dhan28/29 Boro Seed,10.0,kg,1277.0,30,130.7,94.37,38.5,overpriced
+BD-PRICE-0830,Sylhet,Sylhet,pesticide,Mancozeb 80WP Fungicide,1.0,kg,278.85,20,298.85,675.41,-55.75,suspiciously_low
+BD-PRICE-0831,Khulna,Khulna,dap,DAP (Di-Ammonium Phosphate),50.0,kg,806.0,150,19.12,20.69,-7.59,fair
+BD-PRICE-0832,Rangpur,Rangpur,dap,DAP (Di-Ammonium Phosphate),50.0,kg,782.0,120,18.04,20.48,-11.91,fair
+BD-PRICE-0833,Cumilla,Chattogram,gypsum,Gypsum (Sulphur),50.0,kg,467.5,100,11.35,12.02,-5.57,fair
+BD-PRICE-0834,Jashore,Khulna,boron,Solubor Boron,0.5,kg,216.12,30,492.24,419.51,17.34,fair
+BD-PRICE-0835,Khulna,Khulna,seed,BRRI dhan28/29 Boro Seed,10.0,kg,923.2,40,96.32,89.3,7.86,fair
+BD-PRICE-0836,Sylhet,Sylhet,tsp,TSP (Triple Super Phosphate),50.0,kg,1118.5,150,25.37,27.64,-8.21,fair
+BD-PRICE-0837,Dinajpur,Rangpur,seed,BRRI dhan28/29 Boro Seed,10.0,kg,1176.3,20,119.63,89.9,33.07,overpriced
+BD-PRICE-0838,Dinajpur,Rangpur,urea,Urea (BCIC Granular),50.0,kg,1092.0,100,23.84,26.1,-8.66,fair
+BD-PRICE-0839,Cumilla,Chattogram,pesticide,Carbofuran 3G (Furadan),0.25,kg,176.07,15,764.28,766.42,-0.28,fair
+BD-PRICE-0840,Jashore,Khulna,tsp,TSP (Triple Super Phosphate),50.0,kg,2004.5,120,42.49,27.35,55.36,overpriced
+BD-PRICE-0841,Gazipur,Dhaka,urea,Urea (Loose Retail),5.0,kg,122.55,20,28.51,29.13,-2.13,fair
+BD-PRICE-0842,Mymensingh,Mymensingh,zinc_sulphate,Zinc Sulphate (Heptahydrate),1.0,kg,413.53,20,433.53,251.03,72.7,overpriced
+BD-PRICE-0843,Jashore,Khulna,mop,MoP (Muriate of Potash),50.0,kg,1029.0,80,22.18,20.46,8.41,fair
+BD-PRICE-0844,Cumilla,Chattogram,pesticide,Mancozeb 80WP Fungicide,1.0,kg,686.94,30,716.94,676.67,5.95,fair
+BD-PRICE-0845,Sylhet,Sylhet,boron,Solubor Boron,0.5,kg,164.34,20,368.68,414.62,-11.08,fair
+BD-PRICE-0846,Rajshahi,Rajshahi,tsp,TSP (Kafco 25kg Bag),25.0,kg,631.25,180,32.45,32.63,-0.55,fair
+BD-PRICE-0847,Barishal,Barishal,mop,MoP (Muriate of Potash),50.0,kg,772.5,150,18.45,20.54,-10.18,fair
+BD-PRICE-0848,Bogura,Rajshahi,seed,BARI Gom-33 Wheat Seed,10.0,kg,444.2,30,47.42,55.21,-14.11,fair
+BD-PRICE-0849,Jashore,Khulna,mop,MoP (Muriate of Potash),50.0,kg,1088.5,120,24.17,20.56,17.56,fair
+BD-PRICE-0850,Rangpur,Rangpur,tsp,TSP (Triple Super Phosphate),50.0,kg,1431.5,180,32.23,27.57,16.9,fair
+BD-PRICE-0851,Rangpur,Rangpur,tsp,TSP (Triple Super Phosphate),50.0,kg,1333.0,120,29.06,26.79,8.47,fair
+BD-PRICE-0852,Barishal,Barishal,pesticide,Carbofuran 3G (Bulk Pack),1.0,kg,952.42,40,992.42,678.28,46.31,overpriced
+BD-PRICE-0853,Khulna,Khulna,urea,Urea (Loose Retail),5.0,kg,12.85,40,10.57,27.48,-61.54,suspiciously_low
+BD-PRICE-0854,Barishal,Barishal,pesticide,Carbofuran 3G (Bulk Pack),1.0,kg,596.42,20,616.42,653.67,-5.7,fair
+BD-PRICE-0855,Gazipur,Dhaka,pesticide,Carbofuran 3G (Bulk Pack),1.0,kg,574.69,40,614.69,705.65,-12.89,fair
+BD-PRICE-0856,Rajshahi,Rajshahi,pesticide,Carbofuran 3G (Bulk Pack),1.0,kg,606.7,20,626.7,664.27,-5.66,fair
+BD-PRICE-0857,Rangpur,Rangpur,mop,MoP (Muriate of Potash),50.0,kg,956.5,80,20.73,19.91,4.12,fair
+BD-PRICE-0858,Barishal,Barishal,mop,MoP (Muriate of Potash),50.0,kg,332.5,120,9.05,20.48,-55.81,suspiciously_low
+BD-PRICE-0859,Khulna,Khulna,pesticide,Carbofuran 3G (Furadan),0.25,kg,159.18,30,756.72,762.85,-0.8,fair
+BD-PRICE-0860,Sylhet,Sylhet,pesticide,Carbofuran 3G (Bulk Pack),1.0,kg,770.65,20,790.65,664.93,18.91,fair
+BD-PRICE-0861,Bogura,Rajshahi,seed,BARI Hybrid Maize-9 Seed,1.0,kg,433.52,60,493.52,452.03,9.18,fair
+BD-PRICE-0862,Bogura,Rajshahi,dap,DAP (Di-Ammonium Phosphate),50.0,kg,1598.0,150,34.96,21.6,61.85,overpriced
+BD-PRICE-0863,Bogura,Rajshahi,boron,Solubor Boron,0.5,kg,49.9,20,139.8,392.46,-64.38,suspiciously_low
+BD-PRICE-0864,Khulna,Khulna,pesticide,Carbofuran 3G (Furadan),0.25,kg,240.31,20,1041.24,792.3,31.42,overpriced
+BD-PRICE-0865,Gazipur,Dhaka,gypsum,Gypsum (Sulphur),50.0,kg,555.0,150,14.1,12.33,14.36,fair
+BD-PRICE-0866,Cumilla,Chattogram,zinc_sulphate,Zinc Sulphate (Heptahydrate),1.0,kg,398.24,40,438.24,262.41,67.01,overpriced
+BD-PRICE-0867,Rajshahi,Rajshahi,seed,BARI Hybrid Maize-9 Seed,1.0,kg,493.84,30,523.84,464.9,12.68,fair
+BD-PRICE-0868,Tangail,Dhaka,gypsum,Gypsum (Sulphur),50.0,kg,470.5,120,11.81,11.97,-1.34,fair
+BD-PRICE-0869,Cumilla,Chattogram,pesticide,Cartap 50SP (Stem Borer),1.0,kg,1213.56,40,1253.56,894.27,40.18,overpriced
+BD-PRICE-0870,Tangail,Dhaka,tsp,TSP (Triple Super Phosphate),50.0,kg,681.0,80,15.22,27.86,-45.37,suspiciously_low
+BD-PRICE-0871,Sylhet,Sylhet,gypsum,Gypsum (Sulphur),50.0,kg,412.0,100,10.24,11.69,-12.4,fair
+BD-PRICE-0872,Jashore,Khulna,seed,BRRI dhan28/29 Boro Seed,10.0,kg,959.1,60,101.91,87.81,16.06,fair
+BD-PRICE-0873,Sylhet,Sylhet,gypsum,Gypsum (Sulphur),50.0,kg,560.0,120,13.6,12.38,9.85,fair
+BD-PRICE-0874,Gazipur,Dhaka,pesticide,Carbofuran 3G (Bulk Pack),1.0,kg,713.3,20,733.3,659.9,11.12,fair
+BD-PRICE-0875,Jashore,Khulna,zinc_sulphate,Zinc Sulphate (Heptahydrate),1.0,kg,363.29,40,403.29,240.07,67.99,overpriced
+BD-PRICE-0876,Bogura,Rajshahi,pesticide,Carbofuran 3G (Bulk Pack),1.0,kg,581.72,20,601.72,693.27,-13.21,fair
+BD-PRICE-0877,Gazipur,Dhaka,tsp,TSP (Kafco 25kg Bag),25.0,kg,759.25,150,36.37,32.61,11.53,fair
+BD-PRICE-0878,Khulna,Khulna,pesticide,Cartap 50SP (Stem Borer),1.0,kg,366.4,60,426.4,866.43,-50.79,suspiciously_low
+BD-PRICE-0879,Mymensingh,Mymensingh,pesticide,Carbofuran 3G (Furadan),0.25,kg,300.43,20,1281.72,745.23,71.99,overpriced
+BD-PRICE-0880,Bogura,Rajshahi,pesticide,Cartap 50SP (Stem Borer),1.0,kg,1170.63,40,1210.63,905.08,33.76,overpriced
+BD-PRICE-0881,Rangpur,Rangpur,boron,Solubor Boron,0.5,kg,177.74,30,415.48,384.37,8.09,fair
+BD-PRICE-0882,Sylhet,Sylhet,urea,Urea (Loose Retail),5.0,kg,170.75,20,38.15,27.32,39.64,overpriced
+BD-PRICE-0883,Cumilla,Chattogram,zinc_sulphate,Zinc Sulphate (Heptahydrate),1.0,kg,248.71,20,268.71,248.13,8.29,fair
+BD-PRICE-0884,Bogura,Rajshahi,gypsum,Gypsum (Sulphur),50.0,kg,662.5,150,16.25,12.29,32.22,overpriced
+BD-PRICE-0885,Mymensingh,Mymensingh,seed,BARI Gom-33 Wheat Seed,10.0,kg,562.2,20,58.22,55.04,5.78,fair
+BD-PRICE-0886,Tangail,Dhaka,zinc_sulphate,Zinc Sulphate (Heptahydrate),1.0,kg,194.37,60,254.37,248.31,2.44,fair
+BD-PRICE-0887,Bogura,Rajshahi,tsp,TSP (Triple Super Phosphate),50.0,kg,1843.0,120,39.26,27.62,42.14,overpriced
+BD-PRICE-0888,Jashore,Khulna,seed,BRRI dhan28/29 Boro Seed,10.0,kg,746.3,30,77.63,91.29,-14.96,fair
+BD-PRICE-0889,Tangail,Dhaka,dap,DAP (Di-Ammonium Phosphate),50.0,kg,731.0,180,18.22,21.87,-16.69,fair
+BD-PRICE-0890,Cumilla,Chattogram,pesticide,Mancozeb 80WP Fungicide,1.0,kg,475.03,60,535.03,653.05,-18.07,fair
+BD-PRICE-0891,Mymensingh,Mymensingh,tsp,TSP (Triple Super Phosphate),50.0,kg,1509.0,100,32.18,28.0,14.93,fair
+BD-PRICE-0892,Bogura,Rajshahi,dap,DAP (Di-Ammonium Phosphate),50.0,kg,1377.5,180,31.15,21.49,44.95,overpriced
+BD-PRICE-0893,Barishal,Barishal,seed,BARI Gom-33 Wheat Seed,10.0,kg,250.6,20,27.06,54.13,-50.01,suspiciously_low
+BD-PRICE-0894,Khulna,Khulna,mop,MoP (Muriate of Potash),50.0,kg,1405.0,120,30.5,19.75,54.43,overpriced
+BD-PRICE-0895,Barishal,Barishal,gypsum,Gypsum (Sulphur),50.0,kg,889.5,120,20.19,12.44,62.3,overpriced
+BD-PRICE-0896,Cumilla,Chattogram,pesticide,Mancozeb 80WP Fungicide,1.0,kg,352.13,20,372.13,672.77,-44.69,suspiciously_low
+BD-PRICE-0897,Jashore,Khulna,zinc_sulphate,Zinc Sulphate (Heptahydrate),1.0,kg,245.96,20,265.96,252.06,5.51,fair
+BD-PRICE-0898,Sylhet,Sylhet,urea,Urea (Loose Retail),5.0,kg,193.3,40,46.66,29.13,60.18,overpriced
+BD-PRICE-0899,Sylhet,Sylhet,pesticide,Carbofuran 3G (Furadan),0.25,kg,197.28,30,909.12,759.94,19.63,fair
+BD-PRICE-0900,Khulna,Khulna,seed,BARI Hybrid Maize-9 Seed,1.0,kg,343.97,20,363.97,462.64,-21.33,fair
+BD-PRICE-0901,Gazipur,Dhaka,seed,BRRI dhan28/29 Boro Seed,10.0,kg,823.7,20,84.37,87.65,-3.74,fair
+BD-PRICE-0902,Barishal,Barishal,seed,BARI Gom-33 Wheat Seed,10.0,kg,526.8,20,54.68,53.94,1.37,fair
+BD-PRICE-0903,Bogura,Rajshahi,pesticide,Mancozeb 80WP Fungicide,1.0,kg,704.52,30,734.52,624.04,17.7,fair
+BD-PRICE-0904,Jashore,Khulna,gypsum,Gypsum (Sulphur),50.0,kg,427.5,80,10.15,12.54,-19.06,fair
+BD-PRICE-0905,Mymensingh,Mymensingh,pesticide,Carbofuran 3G (Bulk Pack),1.0,kg,588.07,30,618.07,704.97,-12.33,fair
+BD-PRICE-0906,Rajshahi,Rajshahi,urea,Urea (BCIC Granular),50.0,kg,1360.5,180,30.81,27.49,12.08,fair
+BD-PRICE-0907,Mymensingh,Mymensingh,zinc_sulphate,Zinc Sulphate (Heptahydrate),1.0,kg,223.77,20,243.77,248.14,-1.76,fair
+BD-PRICE-0908,Rangpur,Rangpur,urea,Urea (BCIC Granular),50.0,kg,1898.5,120,40.37,26.91,50.02,overpriced
+BD-PRICE-0909,Khulna,Khulna,gypsum,Gypsum (Sulphur),50.0,kg,400.0,150,11.0,11.96,-8.03,fair
+BD-PRICE-0910,Rajshahi,Rajshahi,pesticide,Mancozeb 80WP Fungicide,1.0,kg,567.02,20,587.02,659.16,-10.94,fair
+BD-PRICE-0911,Dinajpur,Rangpur,seed,BARI Gom-33 Wheat Seed,10.0,kg,226.4,60,28.64,57.69,-50.36,suspiciously_low
+BD-PRICE-0912,Sylhet,Sylhet,zinc_sulphate,Zinc Sulphate (Heptahydrate),1.0,kg,325.76,60,385.76,254.87,51.36,overpriced
+BD-PRICE-0913,Tangail,Dhaka,tsp,TSP (Kafco 25kg Bag),25.0,kg,904.75,100,40.19,33.17,21.16,fair
+BD-PRICE-0914,Mymensingh,Mymensingh,dap,DAP (Di-Ammonium Phosphate),50.0,kg,849.5,150,19.99,21.75,-8.09,fair
+BD-PRICE-0915,Barishal,Barishal,urea,Urea (Loose Retail),5.0,kg,88.2,20,21.64,26.96,-19.73,fair
+BD-PRICE-0916,Dinajpur,Rangpur,tsp,TSP (Triple Super Phosphate),50.0,kg,1942.5,150,41.85,26.86,55.81,overpriced
+BD-PRICE-0917,Tangail,Dhaka,urea,Urea (BCIC Granular),50.0,kg,571.0,80,13.02,25.98,-49.88,suspiciously_low
+BD-PRICE-0918,Rajshahi,Rajshahi,pesticide,Mancozeb 80WP Fungicide,1.0,kg,194.91,60,254.91,654.36,-61.04,suspiciously_low
+BD-PRICE-0919,Barishal,Barishal,zinc_sulphate,Zinc Sulphate (Heptahydrate),1.0,kg,159.13,60,219.13,246.95,-11.27,fair
+BD-PRICE-0920,Khulna,Khulna,zinc_sulphate,Zinc Sulphate (Heptahydrate),1.0,kg,246.0,20,266.0,254.32,4.59,fair
+BD-PRICE-0921,Gazipur,Dhaka,gypsum,Gypsum (Sulphur),50.0,kg,477.0,150,12.54,12.14,3.29,fair
+BD-PRICE-0922,Jashore,Khulna,tsp,TSP (Triple Super Phosphate),50.0,kg,1469.5,120,31.79,26.45,20.19,fair
+BD-PRICE-0923,Bogura,Rajshahi,seed,BRRI dhan28/29 Boro Seed,10.0,kg,807.4,30,83.74,93.95,-10.87,fair
+BD-PRICE-0924,Barishal,Barishal,seed,BARI Hybrid Maize-9 Seed,1.0,kg,491.83,20,511.83,434.74,17.73,fair
+BD-PRICE-0925,Rangpur,Rangpur,gypsum,Gypsum (Sulphur),50.0,kg,651.0,120,15.42,12.17,26.71,overpriced
+BD-PRICE-0926,Barishal,Barishal,dap,DAP (Di-Ammonium Phosphate),50.0,kg,733.5,180,18.27,21.25,-14.02,fair
+BD-PRICE-0927,Khulna,Khulna,pesticide,Mancozeb 80WP Fungicide,1.0,kg,814.06,30,844.06,660.55,27.78,overpriced
+BD-PRICE-0928,Rajshahi,Rajshahi,mop,MoP (Muriate of Potash),50.0,kg,1459.0,150,32.18,20.2,59.31,overpriced
+BD-PRICE-0929,Mymensingh,Mymensingh,pesticide,Carbofuran 3G (Furadan),0.25,kg,275.17,30,1220.68,732.08,66.74,overpriced
+BD-PRICE-0930,Gazipur,Dhaka,seed,BARI Gom-33 Wheat Seed,10.0,kg,934.3,20,95.43,57.23,66.75,overpriced
+BD-PRICE-0931,Khulna,Khulna,gypsum,Gypsum (Sulphur),50.0,kg,105.5,180,5.71,12.18,-53.12,suspiciously_low
+BD-PRICE-0932,Dinajpur,Rangpur,pesticide,Mancozeb 80WP Fungicide,1.0,kg,848.7,20,868.7,640.98,35.53,overpriced
+BD-PRICE-0933,Mymensingh,Mymensingh,gypsum,Gypsum (Sulphur),50.0,kg,806.0,100,18.12,11.78,53.82,overpriced
+BD-PRICE-0934,Sylhet,Sylhet,pesticide,Mancozeb 80WP Fungicide,1.0,kg,562.04,30,592.04,624.5,-5.2,fair
+BD-PRICE-0935,Cumilla,Chattogram,urea,Urea (BCIC Granular),50.0,kg,437.5,180,12.35,26.22,-52.9,suspiciously_low
+BD-PRICE-0936,Gazipur,Dhaka,seed,BARI Gom-33 Wheat Seed,10.0,kg,647.0,60,70.7,53.9,31.17,overpriced
+BD-PRICE-0937,Tangail,Dhaka,pesticide,Carbofuran 3G (Bulk Pack),1.0,kg,922.86,60,982.86,673.68,45.89,overpriced
+BD-PRICE-0938,Gazipur,Dhaka,pesticide,Cartap 50SP (Stem Borer),1.0,kg,454.47,30,484.47,912.03,-46.88,suspiciously_low
+BD-PRICE-0939,Rajshahi,Rajshahi,urea,Urea (Loose Retail),5.0,kg,103.1,60,32.62,27.03,20.68,fair
+BD-PRICE-0940,Cumilla,Chattogram,seed,BARI Gom-33 Wheat Seed,10.0,kg,541.0,30,57.1,54.14,5.47,fair
+BD-PRICE-0941,Barishal,Barishal,zinc_sulphate,Zinc Sulphate (Heptahydrate),1.0,kg,143.35,60,203.35,258.81,-21.43,fair
+BD-PRICE-0942,Jashore,Khulna,pesticide,Cartap 50SP (Stem Borer),1.0,kg,920.04,40,960.04,903.06,6.31,fair
+BD-PRICE-0943,Barishal,Barishal,pesticide,Cartap 50SP (Stem Borer),1.0,kg,813.77,60,873.77,939.23,-6.97,fair
+BD-PRICE-0944,Rajshahi,Rajshahi,tsp,TSP (Triple Super Phosphate),50.0,kg,1469.5,150,32.39,28.16,15.02,fair
+BD-PRICE-0945,Sylhet,Sylhet,boron,Solubor Boron,0.5,kg,265.25,15,560.5,397.09,41.15,overpriced
+BD-PRICE-0946,Rangpur,Rangpur,pesticide,Mancozeb 80WP Fungicide,1.0,kg,693.28,40,733.28,668.78,9.64,fair
+BD-PRICE-0947,Rangpur,Rangpur,mop,MoP (Muriate of Potash),50.0,kg,939.5,180,22.39,19.45,15.12,fair
+BD-PRICE-0948,Sylhet,Sylhet,urea,Urea (Loose Retail),5.0,kg,142.6,20,32.52,27.16,19.73,fair
+BD-PRICE-0949,Rangpur,Rangpur,tsp,TSP (Kafco 25kg Bag),25.0,kg,630.5,100,29.22,32.84,-11.02,fair
+BD-PRICE-0950,Gazipur,Dhaka,seed,BARI Hybrid Maize-9 Seed,1.0,kg,431.16,60,491.16,444.95,10.39,fair
+BD-PRICE-0951,Barishal,Barishal,urea,Urea (Loose Retail),5.0,kg,206.35,20,45.27,27.81,62.78,overpriced
+BD-PRICE-0952,Jashore,Khulna,gypsum,Gypsum (Sulphur),50.0,kg,240.0,100,6.8,12.31,-44.76,suspiciously_low
+BD-PRICE-0953,Mymensingh,Mymensingh,boron,Solubor Boron,0.5,kg,200.41,20,440.82,395.65,11.42,fair
+BD-PRICE-0954,Tangail,Dhaka,pesticide,Carbofuran 3G (Bulk Pack),1.0,kg,1046.07,40,1086.07,668.02,62.58,overpriced
+BD-PRICE-0955,Rajshahi,Rajshahi,pesticide,Carbofuran 3G (Furadan),0.25,kg,288.62,30,1274.48,776.67,64.1,overpriced
+BD-PRICE-0956,Rajshahi,Rajshahi,mop,MoP (Muriate of Potash),50.0,kg,291.5,120,8.23,19.74,-58.31,suspiciously_low
+BD-PRICE-0957,Cumilla,Chattogram,seed,BARI Gom-33 Wheat Seed,10.0,kg,575.6,40,61.56,53.07,16.0,fair
+BD-PRICE-0958,Jashore,Khulna,pesticide,Cartap 50SP (Stem Borer),1.0,kg,1349.79,20,1369.79,940.02,45.72,overpriced
+BD-PRICE-0959,Bogura,Rajshahi,gypsum,Gypsum (Sulphur),50.0,kg,226.5,100,6.53,12.56,-48.01,suspiciously_low
+BD-PRICE-0960,Gazipur,Dhaka,pesticide,Mancozeb 80WP Fungicide,1.0,kg,990.7,60,1050.7,646.09,62.62,overpriced
+BD-PRICE-0961,Sylhet,Sylhet,dap,DAP (Di-Ammonium Phosphate),50.0,kg,979.5,180,23.19,21.92,5.79,fair
+BD-PRICE-0962,Sylhet,Sylhet,pesticide,Mancozeb 80WP Fungicide,1.0,kg,694.51,30,724.51,638.68,13.44,fair
+BD-PRICE-0963,Tangail,Dhaka,pesticide,Cartap 50SP (Stem Borer),1.0,kg,899.65,40,939.65,880.94,6.66,fair
+BD-PRICE-0964,Jashore,Khulna,pesticide,Cartap 50SP (Stem Borer),1.0,kg,1421.1,60,1481.1,925.35,60.06,overpriced
+BD-PRICE-0965,Khulna,Khulna,tsp,TSP (Kafco 25kg Bag),25.0,kg,520.0,180,28.0,33.57,-16.59,fair
+BD-PRICE-0966,Bogura,Rajshahi,mop,MoP (Muriate of Potash),50.0,kg,253.0,100,7.06,20.5,-65.56,suspiciously_low
+BD-PRICE-0967,Bogura,Rajshahi,zinc_sulphate,Zinc Sulphate (Heptahydrate),1.0,kg,363.71,60,423.71,251.48,68.49,overpriced
+BD-PRICE-0968,Rangpur,Rangpur,dap,DAP (Di-Ammonium Phosphate),50.0,kg,1117.0,80,23.94,20.61,16.16,fair
+BD-PRICE-0969,Dinajpur,Rangpur,seed,BARI Hybrid Maize-9 Seed,1.0,kg,483.19,30,513.19,445.84,15.11,fair
+BD-PRICE-0970,Jashore,Khulna,seed,BARI Gom-33 Wheat Seed,10.0,kg,304.8,20,32.48,57.24,-43.26,suspiciously_low
+BD-PRICE-0971,Tangail,Dhaka,boron,Solubor Boron,0.5,kg,169.63,15,369.26,385.84,-4.3,fair
+BD-PRICE-0972,Bogura,Rajshahi,gypsum,Gypsum (Sulphur),50.0,kg,401.5,120,10.43,12.07,-13.59,fair
+BD-PRICE-0973,Dinajpur,Rangpur,urea,Urea (BCIC Granular),50.0,kg,1424.5,150,31.49,28.31,11.23,fair
+BD-PRICE-0974,Cumilla,Chattogram,seed,BARI Hybrid Maize-9 Seed,1.0,kg,597.07,60,657.07,436.06,50.68,overpriced
+BD-PRICE-0975,Gazipur,Dhaka,mop,MoP (Muriate of Potash),50.0,kg,1532.0,80,32.24,19.55,64.91,overpriced
+BD-PRICE-0976,Bogura,Rajshahi,pesticide,Carbofuran 3G (Bulk Pack),1.0,kg,656.09,60,716.09,704.85,1.59,fair
+BD-PRICE-0977,Barishal,Barishal,seed,BRRI dhan28/29 Boro Seed,10.0,kg,676.8,30,70.68,88.1,-19.77,fair
+BD-PRICE-0978,Tangail,Dhaka,gypsum,Gypsum (Sulphur),50.0,kg,826.5,100,18.53,12.14,52.64,overpriced
+BD-PRICE-0979,Mymensingh,Mymensingh,seed,BRRI dhan28/29 Boro Seed,10.0,kg,310.6,30,34.06,90.18,-62.23,suspiciously_low
+BD-PRICE-0980,Mymensingh,Mymensingh,tsp,TSP (Triple Super Phosphate),50.0,kg,1202.0,150,27.04,26.41,2.39,fair
+BD-PRICE-0981,Gazipur,Dhaka,urea,Urea (Loose Retail),5.0,kg,213.3,30,48.66,28.06,73.41,overpriced
+BD-PRICE-0982,Rajshahi,Rajshahi,urea,Urea (BCIC Granular),50.0,kg,1878.0,180,41.16,28.22,45.85,overpriced
+BD-PRICE-0983,Jashore,Khulna,urea,Urea (Loose Retail),5.0,kg,109.4,60,33.88,28.96,16.99,fair
+BD-PRICE-0984,Khulna,Khulna,seed,BRRI dhan28/29 Boro Seed,10.0,kg,958.1,30,98.81,87.05,13.51,fair
+BD-PRICE-0985,Barishal,Barishal,boron,Solubor Boron,0.5,kg,311.17,15,652.34,409.47,59.31,overpriced
+BD-PRICE-0986,Tangail,Dhaka,tsp,TSP (Kafco 25kg Bag),25.0,kg,1088.0,100,47.52,32.77,45.01,overpriced
+BD-PRICE-0987,Mymensingh,Mymensingh,pesticide,Carbofuran 3G (Furadan),0.25,kg,226.74,20,986.96,741.84,33.04,overpriced
+BD-PRICE-0988,Rangpur,Rangpur,seed,BARI Hybrid Maize-9 Seed,1.0,kg,307.14,40,347.14,444.39,-21.88,fair
+BD-PRICE-0989,Khulna,Khulna,pesticide,Mancozeb 80WP Fungicide,1.0,kg,949.2,30,979.2,677.46,44.54,overpriced
+BD-PRICE-0990,Gazipur,Dhaka,seed,BARI Hybrid Maize-9 Seed,1.0,kg,321.46,40,361.46,462.93,-21.92,fair
+BD-PRICE-0991,Gazipur,Dhaka,pesticide,Carbofuran 3G (Bulk Pack),1.0,kg,1053.81,20,1073.81,655.03,63.93,overpriced
+BD-PRICE-0992,Bogura,Rajshahi,urea,Urea (Loose Retail),5.0,kg,38.1,20,11.62,29.06,-60.01,suspiciously_low
+BD-PRICE-0993,Cumilla,Chattogram,tsp,TSP (Kafco 25kg Bag),25.0,kg,888.0,180,42.72,31.47,35.75,overpriced
+BD-PRICE-0994,Sylhet,Sylhet,tsp,TSP (Kafco 25kg Bag),25.0,kg,1233.25,120,54.13,31.81,70.17,overpriced
+BD-PRICE-0995,Tangail,Dhaka,tsp,TSP (Triple Super Phosphate),50.0,kg,1936.5,120,41.13,26.93,52.73,overpriced
+BD-PRICE-0996,Cumilla,Chattogram,seed,BARI Gom-33 Wheat Seed,10.0,kg,633.6,20,65.36,57.12,14.43,fair
+BD-PRICE-0997,Rangpur,Rangpur,pesticide,Carbofuran 3G (Bulk Pack),1.0,kg,679.15,30,709.15,656.23,8.06,fair
+BD-PRICE-0998,Jashore,Khulna,gypsum,Gypsum (Sulphur),50.0,kg,592.0,80,13.44,12.14,10.71,fair
+BD-PRICE-0999,Gazipur,Dhaka,pesticide,Mancozeb 80WP Fungicide,1.0,kg,790.25,60,850.25,670.81,26.75,overpriced
+BD-PRICE-1000,Khulna,Khulna,dap,DAP (Di-Ammonium Phosphate),50.0,kg,857.5,80,18.75,21.13,-11.26,fair
+BD-PRICE-1001,Barishal,Barishal,seed,BARI Hybrid Maize-9 Seed,1.0,kg,394.3,60,454.3,469.67,-3.27,fair
+BD-PRICE-1002,Dinajpur,Rangpur,tsp,TSP (Kafco 25kg Bag),25.0,kg,608.5,100,28.34,32.28,-12.21,fair
+BD-PRICE-1003,Cumilla,Chattogram,tsp,TSP (Kafco 25kg Bag),25.0,kg,730.25,120,34.01,32.92,3.31,fair
+BD-PRICE-1004,Dinajpur,Rangpur,seed,BARI Hybrid Maize-9 Seed,1.0,kg,444.57,30,474.57,461.79,2.77,fair
+BD-PRICE-1005,Khulna,Khulna,seed,BRRI dhan28/29 Boro Seed,10.0,kg,967.8,20,98.78,87.84,12.45,fair
+BD-PRICE-1006,Barishal,Barishal,seed,BARI Hybrid Maize-9 Seed,1.0,kg,468.83,40,508.83,439.33,15.82,fair
+BD-PRICE-1007,Gazipur,Dhaka,mop,MoP (Muriate of Potash),50.0,kg,404.5,80,9.69,20.72,-53.23,suspiciously_low
+BD-PRICE-1008,Mymensingh,Mymensingh,dap,DAP (Di-Ammonium Phosphate),50.0,kg,1163.5,120,25.67,21.31,20.46,fair
+BD-PRICE-1009,Cumilla,Chattogram,urea,Urea (Loose Retail),5.0,kg,31.25,20,10.25,28.74,-64.34,suspiciously_low
+BD-PRICE-1010,Khulna,Khulna,zinc_sulphate,Zinc Sulphate (Heptahydrate),1.0,kg,251.2,30,281.2,246.65,14.01,fair
+BD-PRICE-1011,Tangail,Dhaka,seed,BARI Hybrid Maize-9 Seed,1.0,kg,351.35,60,411.35,462.05,-10.97,fair
+BD-PRICE-1012,Rajshahi,Rajshahi,mop,MoP (Muriate of Potash),50.0,kg,833.5,80,18.27,20.21,-9.6,fair
+BD-PRICE-1013,Cumilla,Chattogram,zinc_sulphate,Zinc Sulphate (Heptahydrate),1.0,kg,182.04,40,222.04,254.45,-12.74,fair
+BD-PRICE-1014,Sylhet,Sylhet,mop,MoP (Muriate of Potash),50.0,kg,921.5,100,20.43,20.21,1.09,fair
+BD-PRICE-1015,Tangail,Dhaka,zinc_sulphate,Zinc Sulphate (Heptahydrate),1.0,kg,378.51,40,418.51,251.76,66.23,overpriced
+BD-PRICE-1016,Barishal,Barishal,pesticide,Carbofuran 3G (Bulk Pack),1.0,kg,671.58,40,711.58,667.84,6.55,fair
+BD-PRICE-1017,Rangpur,Rangpur,urea,Urea (BCIC Granular),50.0,kg,1791.0,180,39.42,28.29,39.34,overpriced
+BD-PRICE-1018,Barishal,Barishal,pesticide,Cartap 50SP (Stem Borer),1.0,kg,981.67,20,1001.67,872.57,14.8,fair
+BD-PRICE-1019,Rajshahi,Rajshahi,mop,MoP (Muriate of Potash),50.0,kg,727.5,80,16.15,20.04,-19.41,fair
+BD-PRICE-1020,Dinajpur,Rangpur,pesticide,Cartap 50SP (Stem Borer),1.0,kg,941.93,20,961.93,887.4,8.4,fair
+BD-PRICE-1021,Cumilla,Chattogram,tsp,TSP (Triple Super Phosphate),50.0,kg,642.0,80,14.44,26.22,-44.93,suspiciously_low
+BD-PRICE-1022,Rajshahi,Rajshahi,urea,Urea (BCIC Granular),50.0,kg,1219.5,180,27.99,27.65,1.23,fair
+BD-PRICE-1023,Jashore,Khulna,boron,Solubor Boron,0.5,kg,283.4,15,596.8,398.26,49.85,overpriced
+BD-PRICE-1024,Dinajpur,Rangpur,pesticide,Cartap 50SP (Stem Borer),1.0,kg,868.42,20,888.42,927.24,-4.19,fair
+BD-PRICE-1025,Bogura,Rajshahi,pesticide,Mancozeb 80WP Fungicide,1.0,kg,472.99,40,512.99,636.82,-19.45,fair
+BD-PRICE-1026,Dinajpur,Rangpur,pesticide,Cartap 50SP (Stem Borer),1.0,kg,701.01,20,721.01,872.39,-17.35,fair
+BD-PRICE-1027,Mymensingh,Mymensingh,gypsum,Gypsum (Sulphur),50.0,kg,521.0,120,12.82,12.08,6.13,fair
+BD-PRICE-1028,Jashore,Khulna,mop,MoP (Muriate of Potash),50.0,kg,803.0,120,18.46,20.42,-9.6,fair
+BD-PRICE-1029,Khulna,Khulna,gypsum,Gypsum (Sulphur),50.0,kg,464.0,100,11.28,11.79,-4.33,fair
+BD-PRICE-1030,Khulna,Khulna,pesticide,Carbofuran 3G (Furadan),0.25,kg,216.46,20,945.84,782.55,20.87,fair
+BD-PRICE-1031,Sylhet,Sylhet,mop,MoP (Muriate of Potash),50.0,kg,766.0,180,18.92,20.85,-9.26,fair
+BD-PRICE-1032,Rajshahi,Rajshahi,urea,Urea (Loose Retail),5.0,kg,63.7,60,24.74,28.56,-13.38,fair
+BD-PRICE-1033,Cumilla,Chattogram,tsp,TSP (Triple Super Phosphate),50.0,kg,1341.0,80,28.42,26.69,6.48,fair
+BD-PRICE-1034,Rangpur,Rangpur,zinc_sulphate,Zinc Sulphate (Heptahydrate),1.0,kg,190.39,30,220.39,245.49,-10.22,fair
+BD-PRICE-1035,Tangail,Dhaka,zinc_sulphate,Zinc Sulphate (Heptahydrate),1.0,kg,395.61,30,425.61,244.71,73.92,overpriced
+BD-PRICE-1036,Bogura,Rajshahi,seed,BARI Hybrid Maize-9 Seed,1.0,kg,157.37,40,197.37,461.99,-57.28,suspiciously_low
+BD-PRICE-1037,Bogura,Rajshahi,gypsum,Gypsum (Sulphur),50.0,kg,500.0,100,12.0,12.17,-1.4,fair
+BD-PRICE-1038,Sylhet,Sylhet,seed,BRRI dhan28/29 Boro Seed,10.0,kg,773.0,60,83.3,93.41,-10.82,fair
+BD-PRICE-1039,Cumilla,Chattogram,seed,BRRI dhan28/29 Boro Seed,10.0,kg,878.8,60,93.88,94.32,-0.47,fair
+BD-PRICE-1040,Tangail,Dhaka,pesticide,Mancozeb 80WP Fungicide,1.0,kg,612.77,60,672.77,640.11,5.1,fair
+BD-PRICE-1041,Jashore,Khulna,pesticide,Mancozeb 80WP Fungicide,1.0,kg,657.18,60,717.18,627.97,14.21,fair
+BD-PRICE-1042,Khulna,Khulna,seed,BARI Gom-33 Wheat Seed,10.0,kg,558.3,20,57.83,55.17,4.82,fair
+BD-PRICE-1043,Barishal,Barishal,urea,Urea (Loose Retail),5.0,kg,114.0,60,34.8,27.39,27.05,overpriced
+BD-PRICE-1044,Mymensingh,Mymensingh,gypsum,Gypsum (Sulphur),50.0,kg,854.5,80,18.69,12.1,54.46,overpriced
+BD-PRICE-1045,Dinajpur,Rangpur,urea,Urea (BCIC Granular),50.0,kg,1976.5,120,41.93,27.89,50.34,overpriced
+BD-PRICE-1046,Khulna,Khulna,pesticide,Carbofuran 3G (Bulk Pack),1.0,kg,197.33,30,227.33,691.91,-67.14,suspiciously_low
+BD-PRICE-1047,Barishal,Barishal,tsp,TSP (Kafco 25kg Bag),25.0,kg,1043.25,150,47.73,32.17,48.37,overpriced
+BD-PRICE-1048,Barishal,Barishal,tsp,TSP (Triple Super Phosphate),50.0,kg,578.0,80,13.16,27.67,-52.44,suspiciously_low
+BD-PRICE-1049,Rangpur,Rangpur,pesticide,Carbofuran 3G (Furadan),0.25,kg,163.51,20,734.04,764.23,-3.95,fair
+BD-PRICE-1050,Gazipur,Dhaka,tsp,TSP (Triple Super Phosphate),50.0,kg,1024.0,180,24.08,26.0,-7.38,fair
+BD-PRICE-1051,Cumilla,Chattogram,pesticide,Carbofuran 3G (Bulk Pack),1.0,kg,559.13,40,599.13,709.9,-15.6,fair
+BD-PRICE-1052,Sylhet,Sylhet,pesticide,Cartap 50SP (Stem Borer),1.0,kg,1312.67,30,1342.67,876.94,53.11,overpriced
+BD-PRICE-1053,Bogura,Rajshahi,tsp,TSP (Kafco 25kg Bag),25.0,kg,1118.25,180,51.93,33.17,56.56,overpriced
+BD-PRICE-1054,Barishal,Barishal,seed,BARI Hybrid Maize-9 Seed,1.0,kg,452.21,20,472.21,438.67,7.65,fair
+BD-PRICE-1055,Tangail,Dhaka,pesticide,Carbofuran 3G (Furadan),0.25,kg,191.94,20,847.76,773.25,9.64,fair
+BD-PRICE-1056,Rangpur,Rangpur,seed,BARI Gom-33 Wheat Seed,10.0,kg,653.6,40,69.36,53.76,29.02,overpriced
+BD-PRICE-1057,Cumilla,Chattogram,gypsum,Gypsum (Sulphur),50.0,kg,512.5,120,12.65,12.49,1.28,fair
+BD-PRICE-1058,Cumilla,Chattogram,pesticide,Carbofuran 3G (Furadan),0.25,kg,239.27,30,1077.08,731.09,47.33,overpriced
+BD-PRICE-1059,Dinajpur,Rangpur,boron,Solubor Boron,0.5,kg,39.8,30,139.6,403.71,-65.42,suspiciously_low
+BD-PRICE-1060,Tangail,Dhaka,seed,BRRI dhan28/29 Boro Seed,10.0,kg,1144.2,60,120.42,86.44,39.31,overpriced
+BD-PRICE-1061,Mymensingh,Mymensingh,seed,BARI Hybrid Maize-9 Seed,1.0,kg,482.83,20,502.83,433.83,15.9,fair
+BD-PRICE-1062,Sylhet,Sylhet,urea,Urea (Loose Retail),5.0,kg,10.0,60,14.0,27.95,-49.91,suspiciously_low
+BD-PRICE-1063,Khulna,Khulna,dap,DAP (Di-Ammonium Phosphate),50.0,kg,1230.0,180,28.2,20.94,34.67,overpriced
+BD-PRICE-1064,Sylhet,Sylhet,seed,BARI Gom-33 Wheat Seed,10.0,kg,633.0,40,67.3,56.72,18.65,fair
+BD-PRICE-1065,Khulna,Khulna,boron,Solubor Boron,0.5,kg,211.5,15,453.0,409.6,10.6,fair
+BD-PRICE-1066,Gazipur,Dhaka,seed,BARI Hybrid Maize-9 Seed,1.0,kg,690.71,30,720.71,464.28,55.23,overpriced
+BD-PRICE-1067,Mymensingh,Mymensingh,pesticide,Carbofuran 3G (Bulk Pack),1.0,kg,346.4,60,406.4,691.42,-41.22,suspiciously_low
+BD-PRICE-1068,Jashore,Khulna,seed,BARI Hybrid Maize-9 Seed,1.0,kg,450.93,30,480.93,468.5,2.65,fair
+BD-PRICE-1069,Gazipur,Dhaka,pesticide,Cartap 50SP (Stem Borer),1.0,kg,1299.78,30,1329.78,937.73,41.81,overpriced
+BD-PRICE-1070,Barishal,Barishal,seed,BARI Hybrid Maize-9 Seed,1.0,kg,386.75,60,446.75,460.91,-3.07,fair
+BD-PRICE-1071,Gazipur,Dhaka,pesticide,Mancozeb 80WP Fungicide,1.0,kg,608.14,20,628.14,656.66,-4.34,fair
+BD-PRICE-1072,Dinajpur,Rangpur,pesticide,Cartap 50SP (Stem Borer),1.0,kg,1271.75,30,1301.75,939.2,38.6,overpriced
+BD-PRICE-1073,Mymensingh,Mymensingh,seed,BARI Hybrid Maize-9 Seed,1.0,kg,397.88,30,427.88,470.64,-9.09,fair
+BD-PRICE-1074,Mymensingh,Mymensingh,tsp,TSP (Kafco 25kg Bag),25.0,kg,1115.5,100,48.62,32.68,48.78,overpriced
+BD-PRICE-1075,Tangail,Dhaka,pesticide,Cartap 50SP (Stem Borer),1.0,kg,441.87,60,501.87,899.46,-44.2,suspiciously_low
+BD-PRICE-1076,Cumilla,Chattogram,tsp,TSP (Kafco 25kg Bag),25.0,kg,984.25,150,45.37,31.96,41.96,overpriced
+BD-PRICE-1077,Bogura,Rajshahi,seed,BRRI dhan28/29 Boro Seed,10.0,kg,953.9,20,97.39,94.5,3.06,fair
+BD-PRICE-1078,Rajshahi,Rajshahi,seed,BRRI dhan28/29 Boro Seed,10.0,kg,1296.9,60,135.69,90.54,49.87,overpriced
+BD-PRICE-1079,Mymensingh,Mymensingh,pesticide,Mancozeb 80WP Fungicide,1.0,kg,286.94,60,346.94,631.93,-45.1,suspiciously_low
+BD-PRICE-1080,Bogura,Rajshahi,urea,Urea (Loose Retail),5.0,kg,112.2,60,34.44,28.74,19.83,fair
+BD-PRICE-1081,Khulna,Khulna,zinc_sulphate,Zinc Sulphate (Heptahydrate),1.0,kg,254.16,40,294.16,241.5,21.81,fair
+BD-PRICE-1082,Bogura,Rajshahi,pesticide,Cartap 50SP (Stem Borer),1.0,kg,745.99,60,805.99,891.17,-9.56,fair
+BD-PRICE-1083,Barishal,Barishal,dap,DAP (Di-Ammonium Phosphate),50.0,kg,915.5,150,21.31,20.24,5.29,fair
+BD-PRICE-1084,Rangpur,Rangpur,tsp,TSP (Kafco 25kg Bag),25.0,kg,945.0,100,41.8,32.76,27.59,overpriced
+BD-PRICE-1085,Gazipur,Dhaka,pesticide,Carbofuran 3G (Furadan),0.25,kg,176.62,20,786.48,745.85,5.45,fair
+BD-PRICE-1086,Gazipur,Dhaka,zinc_sulphate,Zinc Sulphate (Heptahydrate),1.0,kg,270.39,20,290.39,259.47,11.92,fair
+BD-PRICE-1087,Mymensingh,Mymensingh,pesticide,Carbofuran 3G (Bulk Pack),1.0,kg,606.73,20,626.73,679.67,-7.79,fair
+BD-PRICE-1088,Rajshahi,Rajshahi,seed,BARI Gom-33 Wheat Seed,10.0,kg,459.2,20,47.92,56.44,-15.1,fair
+BD-PRICE-1089,Khulna,Khulna,pesticide,Carbofuran 3G (Bulk Pack),1.0,kg,669.11,60,729.11,669.79,8.86,fair
+BD-PRICE-1090,Cumilla,Chattogram,tsp,TSP (Triple Super Phosphate),50.0,kg,1315.5,80,27.91,27.26,2.38,fair
+BD-PRICE-1091,Jashore,Khulna,zinc_sulphate,Zinc Sulphate (Heptahydrate),1.0,kg,191.52,20,211.52,240.72,-12.13,fair
+BD-PRICE-1092,Mymensingh,Mymensingh,zinc_sulphate,Zinc Sulphate (Heptahydrate),1.0,kg,204.01,60,264.01,257.45,2.55,fair
+BD-PRICE-1093,Rangpur,Rangpur,seed,BRRI dhan28/29 Boro Seed,10.0,kg,815.1,40,85.51,89.09,-4.02,fair
+BD-PRICE-1094,Tangail,Dhaka,tsp,TSP (Kafco 25kg Bag),25.0,kg,211.0,120,13.24,31.99,-58.61,suspiciously_low
+BD-PRICE-1095,Tangail,Dhaka,pesticide,Cartap 50SP (Stem Borer),1.0,kg,396.19,40,436.19,893.5,-51.18,suspiciously_low
+BD-PRICE-1096,Jashore,Khulna,urea,Urea (Loose Retail),5.0,kg,117.65,40,31.53,27.88,13.09,fair
+BD-PRICE-1097,Bogura,Rajshahi,tsp,TSP (Triple Super Phosphate),50.0,kg,1316.0,180,29.92,27.8,7.63,fair
+BD-PRICE-1098,Barishal,Barishal,pesticide,Carbofuran 3G (Bulk Pack),1.0,kg,282.83,30,312.83,663.41,-52.85,suspiciously_low
+BD-PRICE-1099,Rajshahi,Rajshahi,pesticide,Carbofuran 3G (Furadan),0.25,kg,163.09,15,712.36,751.05,-5.15,fair
+BD-PRICE-1100,Barishal,Barishal,seed,BARI Gom-33 Wheat Seed,10.0,kg,480.9,60,54.09,54.51,-0.77,fair
+BD-PRICE-1101,Gazipur,Dhaka,seed,BARI Hybrid Maize-9 Seed,1.0,kg,504.65,40,544.65,467.07,16.61,fair
+BD-PRICE-1102,Rajshahi,Rajshahi,seed,BARI Gom-33 Wheat Seed,10.0,kg,205.2,30,23.52,53.13,-55.73,suspiciously_low
+BD-PRICE-1103,Dinajpur,Rangpur,boron,Solubor Boron,0.5,kg,189.83,30,439.66,413.06,6.44,fair
+BD-PRICE-1104,Khulna,Khulna,tsp,TSP (Triple Super Phosphate),50.0,kg,1104.5,100,24.09,28.33,-14.97,fair
+BD-PRICE-1105,Mymensingh,Mymensingh,boron,Solubor Boron,0.5,kg,207.33,15,444.66,411.48,8.06,fair
+BD-PRICE-1106,Bogura,Rajshahi,seed,BARI Gom-33 Wheat Seed,10.0,kg,805.3,40,84.53,57.45,47.14,overpriced
+BD-PRICE-1107,Bogura,Rajshahi,zinc_sulphate,Zinc Sulphate (Heptahydrate),1.0,kg,238.18,40,278.18,258.28,7.7,fair
+BD-PRICE-1108,Tangail,Dhaka,pesticide,Mancozeb 80WP Fungicide,1.0,kg,788.4,20,808.4,667.38,21.13,fair
+BD-PRICE-1109,Dinajpur,Rangpur,tsp,TSP (Kafco 25kg Bag),25.0,kg,685.5,150,33.42,32.24,3.66,fair
+BD-PRICE-1110,Khulna,Khulna,tsp,TSP (Triple Super Phosphate),50.0,kg,1348.5,180,30.57,27.28,12.06,fair
+BD-PRICE-1111,Rajshahi,Rajshahi,boron,Solubor Boron,0.5,kg,251.68,30,563.36,400.11,40.8,overpriced
+BD-PRICE-1112,Bogura,Rajshahi,tsp,TSP (Kafco 25kg Bag),25.0,kg,648.0,180,33.12,33.3,-0.54,fair
+BD-PRICE-1113,Tangail,Dhaka,zinc_sulphate,Zinc Sulphate (Heptahydrate),1.0,kg,182.02,20,202.02,256.38,-21.2,fair
+BD-PRICE-1114,Barishal,Barishal,seed,BARI Gom-33 Wheat Seed,10.0,kg,544.7,40,58.47,57.3,2.04,fair
+BD-PRICE-1115,Rajshahi,Rajshahi,urea,Urea (BCIC Granular),50.0,kg,1602.5,80,33.65,26.45,27.22,overpriced
+BD-PRICE-1116,Sylhet,Sylhet,tsp,TSP (Kafco 25kg Bag),25.0,kg,675.5,100,31.02,32.8,-5.43,fair
+BD-PRICE-1117,Barishal,Barishal,seed,BARI Gom-33 Wheat Seed,10.0,kg,794.9,20,81.49,55.37,47.17,overpriced
+BD-PRICE-1118,Gazipur,Dhaka,dap,DAP (Di-Ammonium Phosphate),50.0,kg,224.5,150,7.49,21.63,-65.37,suspiciously_low
+BD-PRICE-1119,Mymensingh,Mymensingh,seed,BRRI dhan28/29 Boro Seed,10.0,kg,887.8,30,91.78,86.58,6.01,fair
+BD-PRICE-1120,Mymensingh,Mymensingh,seed,BRRI dhan28/29 Boro Seed,10.0,kg,1515.0,30,154.5,94.2,64.01,overpriced
+BD-PRICE-1121,Bogura,Rajshahi,tsp,TSP (Kafco 25kg Bag),25.0,kg,990.75,180,46.83,32.75,42.99,overpriced
+BD-PRICE-1122,Mymensingh,Mymensingh,gypsum,Gypsum (Sulphur),50.0,kg,584.5,120,14.09,12.36,14.0,fair
+BD-PRICE-1123,Khulna,Khulna,boron,Solubor Boron,0.5,kg,308.46,15,646.92,416.45,55.34,overpriced
+BD-PRICE-1124,Tangail,Dhaka,pesticide,Carbofuran 3G (Furadan),0.25,kg,160.0,15,700.0,788.56,-11.23,fair
+BD-PRICE-1125,Sylhet,Sylhet,boron,Solubor Boron,0.5,kg,196.22,20,432.44,399.58,8.22,fair
+BD-PRICE-1126,Mymensingh,Mymensingh,tsp,TSP (Kafco 25kg Bag),25.0,kg,742.5,180,36.9,31.85,15.86,fair
+BD-PRICE-1127,Rajshahi,Rajshahi,tsp,TSP (Kafco 25kg Bag),25.0,kg,296.0,80,15.04,30.79,-51.15,suspiciously_low
+BD-PRICE-1128,Rajshahi,Rajshahi,seed,BRRI dhan28/29 Boro Seed,10.0,kg,1004.0,40,104.4,93.91,11.17,fair
+BD-PRICE-1129,Mymensingh,Mymensingh,tsp,TSP (Kafco 25kg Bag),25.0,kg,567.75,180,29.91,31.5,-5.05,fair
+BD-PRICE-1130,Rajshahi,Rajshahi,seed,BARI Gom-33 Wheat Seed,10.0,kg,444.2,30,47.42,56.73,-16.41,fair
+BD-PRICE-1131,Cumilla,Chattogram,urea,Urea (BCIC Granular),50.0,kg,615.0,180,15.9,28.34,-43.9,suspiciously_low
+BD-PRICE-1132,Mymensingh,Mymensingh,pesticide,Cartap 50SP (Stem Borer),1.0,kg,351.78,30,381.78,884.63,-56.84,suspiciously_low
+BD-PRICE-1133,Rangpur,Rangpur,seed,BARI Hybrid Maize-9 Seed,1.0,kg,411.34,20,431.34,451.85,-4.54,fair
+BD-PRICE-1134,Jashore,Khulna,seed,BARI Gom-33 Wheat Seed,10.0,kg,608.9,20,62.89,53.79,16.92,fair
+BD-PRICE-1135,Rangpur,Rangpur,zinc_sulphate,Zinc Sulphate (Heptahydrate),1.0,kg,313.76,30,343.76,246.1,39.68,overpriced
+BD-PRICE-1136,Jashore,Khulna,pesticide,Cartap 50SP (Stem Borer),1.0,kg,1057.71,20,1077.71,906.96,18.83,fair
+BD-PRICE-1137,Tangail,Dhaka,dap,DAP (Di-Ammonium Phosphate),50.0,kg,894.0,100,19.88,20.98,-5.24,fair
+BD-PRICE-1138,Rangpur,Rangpur,dap,DAP (Di-Ammonium Phosphate),50.0,kg,1067.0,150,24.34,21.42,13.63,fair
+BD-PRICE-1139,Sylhet,Sylhet,pesticide,Carbofuran 3G (Bulk Pack),1.0,kg,654.13,20,674.13,662.79,1.71,fair
+BD-PRICE-1140,Cumilla,Chattogram,dap,DAP (Di-Ammonium Phosphate),50.0,kg,267.5,100,7.35,20.8,-64.66,suspiciously_low
+BD-PRICE-1141,Rangpur,Rangpur,seed,BARI Hybrid Maize-9 Seed,1.0,kg,450.0,20,470.0,457.71,2.69,fair
+BD-PRICE-1142,Bogura,Rajshahi,dap,DAP (Di-Ammonium Phosphate),50.0,kg,1116.0,150,25.32,21.85,15.88,fair
+BD-PRICE-1143,Barishal,Barishal,tsp,TSP (Triple Super Phosphate),50.0,kg,1334.0,120,29.08,28.28,2.83,fair
+BD-PRICE-1144,Bogura,Rajshahi,urea,Urea (BCIC Granular),50.0,kg,2016.0,120,42.72,27.74,54.0,overpriced
+BD-PRICE-1145,Rajshahi,Rajshahi,pesticide,Mancozeb 80WP Fungicide,1.0,kg,894.56,40,934.56,669.45,39.6,overpriced
+BD-PRICE-1146,Khulna,Khulna,zinc_sulphate,Zinc Sulphate (Heptahydrate),1.0,kg,296.54,30,326.54,241.65,35.13,overpriced
+BD-PRICE-1147,Jashore,Khulna,tsp,TSP (Kafco 25kg Bag),25.0,kg,1024.0,150,46.96,31.96,46.93,overpriced
+BD-PRICE-1148,Mymensingh,Mymensingh,urea,Urea (Loose Retail),5.0,kg,94.75,60,30.95,27.94,10.77,fair
+BD-PRICE-1149,Barishal,Barishal,pesticide,Cartap 50SP (Stem Borer),1.0,kg,1452.98,20,1472.98,915.41,60.91,overpriced
+BD-PRICE-1150,Barishal,Barishal,tsp,TSP (Triple Super Phosphate),50.0,kg,1253.5,180,28.67,28.04,2.25,fair
+BD-PRICE-1151,Rajshahi,Rajshahi,boron,Solubor Boron,0.5,kg,261.19,15,552.38,410.7,34.5,overpriced
+BD-PRICE-1152,Barishal,Barishal,tsp,TSP (Triple Super Phosphate),50.0,kg,1168.0,180,26.96,27.25,-1.06,fair
+BD-PRICE-1153,Barishal,Barishal,seed,BARI Hybrid Maize-9 Seed,1.0,kg,190.05,40,230.05,440.98,-47.83,suspiciously_low
+BD-PRICE-1154,Bogura,Rajshahi,mop,MoP (Muriate of Potash),50.0,kg,1081.0,100,23.62,19.78,19.41,fair
+BD-PRICE-1155,Dinajpur,Rangpur,mop,MoP (Muriate of Potash),50.0,kg,290.0,150,8.8,19.43,-54.71,suspiciously_low
+BD-PRICE-1156,Cumilla,Chattogram,dap,DAP (Di-Ammonium Phosphate),50.0,kg,1051.5,80,22.63,21.02,7.66,fair
+BD-PRICE-1157,Gazipur,Dhaka,dap,DAP (Di-Ammonium Phosphate),50.0,kg,1147.5,100,24.95,21.4,16.59,fair
+BD-PRICE-1158,Gazipur,Dhaka,tsp,TSP (Triple Super Phosphate),50.0,kg,1211.0,80,25.82,28.19,-8.41,fair
+BD-PRICE-1159,Sylhet,Sylhet,zinc_sulphate,Zinc Sulphate (Heptahydrate),1.0,kg,197.53,60,257.53,248.52,3.63,fair
+BD-PRICE-1160,Jashore,Khulna,pesticide,Cartap 50SP (Stem Borer),1.0,kg,322.4,20,342.4,931.41,-63.24,suspiciously_low
+BD-PRICE-1161,Cumilla,Chattogram,seed,BRRI dhan28/29 Boro Seed,10.0,kg,1394.4,30,142.44,89.08,59.9,overpriced
+BD-PRICE-1162,Barishal,Barishal,seed,BARI Hybrid Maize-9 Seed,1.0,kg,381.84,60,441.84,452.37,-2.33,fair
+BD-PRICE-1163,Mymensingh,Mymensingh,urea,Urea (Loose Retail),5.0,kg,47.05,30,15.41,28.33,-45.61,suspiciously_low
+BD-PRICE-1164,Rajshahi,Rajshahi,seed,BARI Gom-33 Wheat Seed,10.0,kg,672.8,40,71.28,53.45,33.36,overpriced
+BD-PRICE-1165,Mymensingh,Mymensingh,seed,BRRI dhan28/29 Boro Seed,10.0,kg,873.9,60,93.39,87.06,7.27,fair
+BD-PRICE-1166,Mymensingh,Mymensingh,seed,BRRI dhan28/29 Boro Seed,10.0,kg,885.0,20,90.5,92.44,-2.1,fair
+BD-PRICE-1167,Rajshahi,Rajshahi,pesticide,Carbofuran 3G (Bulk Pack),1.0,kg,874.64,30,904.64,696.72,29.84,overpriced
+BD-PRICE-1168,Khulna,Khulna,seed,BARI Gom-33 Wheat Seed,10.0,kg,770.7,30,80.07,56.36,42.07,overpriced
+BD-PRICE-1169,Gazipur,Dhaka,tsp,TSP (Triple Super Phosphate),50.0,kg,1245.0,100,26.9,27.65,-2.71,fair
+BD-PRICE-1170,Barishal,Barishal,seed,BARI Gom-33 Wheat Seed,10.0,kg,461.4,60,52.14,53.06,-1.73,fair
+BD-PRICE-1171,Khulna,Khulna,pesticide,Cartap 50SP (Stem Borer),1.0,kg,718.35,60,778.35,898.22,-13.35,fair
+BD-PRICE-1172,Dinajpur,Rangpur,seed,BARI Hybrid Maize-9 Seed,1.0,kg,427.92,60,487.92,463.01,5.38,fair
+BD-PRICE-1173,Khulna,Khulna,pesticide,Mancozeb 80WP Fungicide,1.0,kg,634.18,30,664.18,629.02,5.59,fair
+BD-PRICE-1174,Tangail,Dhaka,mop,MoP (Muriate of Potash),50.0,kg,1193.0,80,25.46,19.28,32.05,overpriced
+BD-PRICE-1175,Sylhet,Sylhet,tsp,TSP (Kafco 25kg Bag),25.0,kg,604.5,150,30.18,31.46,-4.07,fair
+BD-PRICE-1176,Mymensingh,Mymensingh,urea,Urea (Loose Retail),5.0,kg,96.0,40,27.2,27.34,-0.51,fair
+BD-PRICE-1177,Dinajpur,Rangpur,tsp,TSP (Kafco 25kg Bag),25.0,kg,1176.25,180,54.25,33.22,63.31,overpriced
+BD-PRICE-1178,Cumilla,Chattogram,pesticide,Carbofuran 3G (Furadan),0.25,kg,277.43,15,1169.72,736.31,58.86,overpriced
+BD-PRICE-1179,Tangail,Dhaka,urea,Urea (BCIC Granular),50.0,kg,1831.0,150,39.62,27.65,43.29,overpriced
+BD-PRICE-1180,Dinajpur,Rangpur,dap,DAP (Di-Ammonium Phosphate),50.0,kg,1064.0,120,23.68,20.46,15.74,fair
+BD-PRICE-1181,Mymensingh,Mymensingh,pesticide,Carbofuran 3G (Furadan),0.25,kg,264.51,30,1178.04,753.51,56.34,overpriced
+BD-PRICE-1182,Tangail,Dhaka,gypsum,Gypsum (Sulphur),50.0,kg,435.5,180,12.31,12.55,-1.91,fair
+BD-PRICE-1183,Bogura,Rajshahi,pesticide,Mancozeb 80WP Fungicide,1.0,kg,672.26,40,712.26,667.46,6.71,fair
+BD-PRICE-1184,Rajshahi,Rajshahi,gypsum,Gypsum (Sulphur),50.0,kg,114.0,150,5.28,11.87,-55.52,suspiciously_low
+BD-PRICE-1185,Cumilla,Chattogram,pesticide,Cartap 50SP (Stem Borer),1.0,kg,957.97,30,987.97,899.99,9.78,fair
+BD-PRICE-1186,Rangpur,Rangpur,pesticide,Carbofuran 3G (Furadan),0.25,kg,123.42,30,613.68,765.99,-19.88,fair
+BD-PRICE-1187,Tangail,Dhaka,tsp,TSP (Triple Super Phosphate),50.0,kg,1884.5,80,39.29,26.65,47.43,overpriced
+BD-PRICE-1188,Tangail,Dhaka,boron,Solubor Boron,0.5,kg,181.89,30,423.78,400.93,5.7,fair
+BD-PRICE-1189,Jashore,Khulna,dap,DAP (Di-Ammonium Phosphate),50.0,kg,1136.0,180,26.32,20.22,30.17,overpriced
+BD-PRICE-1190,Cumilla,Chattogram,urea,Urea (Loose Retail),5.0,kg,10.0,60,14.0,29.0,-51.72,suspiciously_low
+BD-PRICE-1191,Barishal,Barishal,pesticide,Cartap 50SP (Stem Borer),1.0,kg,1000.5,20,1020.5,886.11,15.17,fair
+BD-PRICE-1192,Gazipur,Dhaka,pesticide,Mancozeb 80WP Fungicide,1.0,kg,706.69,40,746.69,667.92,11.79,fair
+BD-PRICE-1193,Mymensingh,Mymensingh,pesticide,Carbofuran 3G (Furadan),0.25,kg,283.84,30,1255.36,763.83,64.35,overpriced
+BD-PRICE-1194,Rajshahi,Rajshahi,urea,Urea (Loose Retail),5.0,kg,157.65,40,39.53,27.27,44.96,overpriced
+BD-PRICE-1195,Rangpur,Rangpur,mop,MoP (Muriate of Potash),50.0,kg,942.0,150,21.84,19.79,10.36,fair
+BD-PRICE-1196,Rajshahi,Rajshahi,pesticide,Cartap 50SP (Stem Borer),1.0,kg,1053.81,20,1073.81,889.93,20.66,fair
+BD-PRICE-1197,Barishal,Barishal,urea,Urea (Loose Retail),5.0,kg,83.6,40,24.72,28.14,-12.15,fair
+BD-PRICE-1198,Mymensingh,Mymensingh,pesticide,Mancozeb 80WP Fungicide,1.0,kg,1020.82,20,1040.82,639.68,62.71,overpriced
+BD-PRICE-1199,Barishal,Barishal,dap,DAP (Di-Ammonium Phosphate),50.0,kg,955.0,180,22.7,20.88,8.72,fair
+BD-PRICE-1200,Barishal,Barishal,gypsum,Gypsum (Sulphur),50.0,kg,28.5,180,4.17,11.96,-65.13,suspiciously_low

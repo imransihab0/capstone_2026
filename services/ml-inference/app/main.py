@@ -155,6 +155,10 @@ def create_application():
             "status": "healthy",
             "service": "agrisense-ml-inference",
             "version": "1.2.0",
+            "models_loaded": {
+                "crop_suitability_joblib": crop_pipeline.uses_joblib,
+                "price_status_joblib": price_detector.uses_joblib,
+            },
             "uptime_seconds": round(uptime_seconds, 2),
             "timestamp": time.time(),
         }
@@ -175,6 +179,7 @@ def create_application():
                 temp=request.temperature,
                 humidity=request.humidity,
                 rain=request.rainfall,
+                aez_code=request.aez_code or "AEZ-8",
             )
             return result
         except ValueError as ve:
