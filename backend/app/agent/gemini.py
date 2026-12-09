@@ -312,8 +312,8 @@ def run_turn(
             return
 
         try:
-            response = gemini.models.generate_content(
-                model=model_id, contents=working, config=generate_config
+            response = _generate(
+                gemini, model=model_id, contents=working, config_=generate_config
             )
         except Exception as exc:  # surfaced to the UI, never silently swallowed
             record_outcome(False, model_id, f"{type(exc).__name__}: {exc}")
@@ -384,6 +384,43 @@ def run_turn(
     }
 
 
+#: Transient server-side conditions. A 503 "high demand" is Google shedding
+#: load, not a fault in the request: the identical call usually succeeds a
+#: second later. Without a retry one such blip killed the whole ReAct turn and
+#: dropped the farmer into the evidence dump, which is what made the live demo
+#: look broken while the key and model were in fact fine.
+_RETRYABLE = ("503", "unavailable", "high demand", "429", "resource_exhausted", "overloaded")
+
+#: Backoff before each retry, in seconds. Short on purpose: the turn still has
+#: AGENT_TURN_TIMEOUT_S to respect, and a farmer is waiting.
+_RETRY_BACKOFF = (0.8, 2.0)
+
+
+def _is_retryable(exc: Exception) -> bool:
+    lowered = str(exc).lower()
+    return any(token in lowered for token in _RETRYABLE)
+
+
+def _generate(client_, *, model: str, contents: Any, config_: Any) -> Any:
+    """``generate_content`` with a bounded retry on transient server errors.
+
+    Raises the final exception if every attempt fails, so the caller's error
+    handling and the honest "I stopped rather than guess" path are unchanged.
+    """
+    last: Exception | None = None
+    for attempt in range(len(_RETRY_BACKOFF) + 1):
+        try:
+            return client_.models.generate_content(
+                model=model, contents=contents, config=config_
+            )
+        except Exception as exc:  # noqa: BLE001 — classified, then re-raised
+            last = exc
+            if attempt >= len(_RETRY_BACKOFF) or not _is_retryable(exc):
+                raise
+            time.sleep(_RETRY_BACKOFF[attempt])
+    raise last  # pragma: no cover — loop always returns or raises
+
+
 def _explain_api_error(exc: Exception) -> str:
     """Turn an SDK exception into something a farmer or examiner can act on."""
     text = str(exc)
@@ -417,7 +454,15 @@ def _explain_api_error(exc: Exception) -> str:
             "My AI service is rate-limited at the moment. Please wait a few seconds "
             "and ask again — I would rather wait than invent an answer."
         )
-    if "deadline" in lowered or "timeout" in lowered or "unavailable" in lowered or "503" in text:
+    # A 503 and a timeout need different advice: one clears on its own in
+    # seconds, the other usually means the network or the host is the problem.
+    if "high demand" in lowered or "unavailable" in lowered or "503" in text or "overloaded" in lowered:
+        return (
+            "My AI service is busy right now and turned the request away even "
+            "after I retried. Ask again in a moment, or switch the engine to the "
+            "Deterministic Agent Graph — your plan is computed either way."
+        )
+    if "deadline" in lowered or "timeout" in lowered:
         return (
             "I could not reach my AI service just now (the connection timed out). "
             "Your saved plan and data are safe — please try again."

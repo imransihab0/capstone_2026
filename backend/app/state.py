@@ -100,8 +100,15 @@ def discover_models() -> list[dict[str, str]]:
         return _discovered
     try:
         from google import genai
+        from google.genai import types
 
-        client = genai.Client(api_key=config.GEMINI_API_KEY)
+        # Same API version as the generate path. On v1 this listing omits the
+        # "-latest" aliases the menu is built from and still advertises the 2.5
+        # models a new key cannot call, so the menu disagreed with reality.
+        client = genai.Client(
+            api_key=config.GEMINI_API_KEY,
+            http_options=types.HttpOptions(api_version=config.GEMINI_API_VERSION),
+        )
         available = []
         for model in client.models.list():
             actions = getattr(model, "supported_actions", None) or []

@@ -7,7 +7,7 @@ and signed off with a block of the synthesis model's own instructions.
 
 import pytest
 
-from app.agent import graph, intake, loop
+from app.agent import gemini, graph, intake, loop
 
 
 # --------------------------------------------------------------------------
@@ -147,3 +147,65 @@ def test_unreachable_model_final_is_not_persisted(monkeypatch):
     ))
 
     assert saved == []
+
+
+# --------------------------------------------------------------------------
+# Transient-failure retry
+# --------------------------------------------------------------------------
+class _Boom(Exception):
+    pass
+
+
+def _fake_client(failures, exc):
+    """A client whose generate_content fails `failures` times, then succeeds."""
+    class Models:
+        def __init__(self):
+            self.attempts = 0
+
+        def generate_content(self, **kw):
+            self.attempts += 1
+            if self.attempts <= failures:
+                raise exc
+            return "ok"
+
+    class Client:
+        def __init__(self):
+            self.models = Models()
+
+    return Client()
+
+
+def test_a_503_is_retried_and_succeeds(monkeypatch):
+    monkeypatch.setattr(gemini.time, "sleep", lambda s: None)
+    c = _fake_client(1, _Boom("503 UNAVAILABLE. The model is experiencing high demand."))
+    assert gemini._generate(c, model="m", contents=[], config_=None) == "ok"
+    assert c.models.attempts == 2
+
+
+def test_retries_are_bounded_then_the_error_surfaces(monkeypatch):
+    monkeypatch.setattr(gemini.time, "sleep", lambda s: None)
+    c = _fake_client(99, _Boom("503 UNAVAILABLE high demand"))
+    with pytest.raises(_Boom):
+        gemini._generate(c, model="m", contents=[], config_=None)
+    assert c.models.attempts == 3  # one try plus two backoffs
+
+
+def test_a_permanent_error_is_not_retried(monkeypatch):
+    """Billing and bad-key failures will never succeed, so do not stall on them."""
+    monkeypatch.setattr(gemini.time, "sleep", lambda s: None)
+    c = _fake_client(99, _Boom("403 PERMISSION_DENIED free tier is not available"))
+    with pytest.raises(_Boom):
+        gemini._generate(c, model="m", contents=[], config_=None)
+    assert c.models.attempts == 1
+
+
+def test_503_and_timeout_get_different_advice():
+    busy = gemini._explain_api_error(_Boom("503 UNAVAILABLE high demand"))
+    assert "busy" in busy.lower()
+    assert "timed out" not in busy.lower()
+    assert "timed out" in gemini._explain_api_error(_Boom("deadline exceeded")).lower()
+
+
+def test_billing_message_still_distinct_from_a_bad_key():
+    billing = gemini._explain_api_error(_Boom("403 free tier is not available for this project"))
+    assert "billing" in billing.lower()

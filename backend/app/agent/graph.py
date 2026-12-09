@@ -682,10 +682,11 @@ def _synthesize(gs: GraphState) -> Iterator[dict[str, Any]]:
 
     started = time.time()
     try:
-        response = gemini.client().models.generate_content(
+        response = gemini._generate(
+            gemini.client(),
             model=gemini.state.llm_model(),
             contents=contents,
-            config=types.GenerateContentConfig(
+            config_=types.GenerateContentConfig(
                 system_instruction=system_instruction,
                 temperature=0.2,
                 # No tools. The graph has already done every lookup.
