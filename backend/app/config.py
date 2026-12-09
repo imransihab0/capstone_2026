@@ -35,8 +35,41 @@ def _clean(name: str, default: str = "") -> str:
 # Accept either spelling: GEMINI_API_KEY is what the Google AI Studio console
 # hands out; GOOGLE_API_KEY is what the SDK reads by default.
 GEMINI_API_KEY = _clean("GEMINI_API_KEY") or _clean("GOOGLE_API_KEY")
-GEMINI_MODEL = _clean("GEMINI_MODEL", "gemini-2.5-flash")
-GEMINI_VISION_MODEL = _clean("GEMINI_VISION_MODEL", "gemini-2.5-flash")
+GEMINI_MODEL = _clean("GEMINI_MODEL", "gemini-flash-latest")
+GEMINI_VISION_MODEL = _clean("GEMINI_VISION_MODEL", "gemini-flash-latest")
+
+#: The Gen AI SDK defaults to the ``v1`` endpoint, which does not expose the
+#: current model aliases: a new API key calling ``gemini-flash-latest`` on v1
+#: gets a 404 while the identical request on v1beta succeeds. Pinned here so
+#: the whole adapter speaks one API version.
+GEMINI_API_VERSION = _clean("GEMINI_API_VERSION", "v1beta")
+
+# --------------------------------------------------------------------------
+# Intelligence layer — provider selection
+# --------------------------------------------------------------------------
+# "gemini" calls Google's hosted API; "local" calls an OpenAI-compatible server
+# running on this machine (Ollama, llama.cpp). The local provider exists so the
+# project can be demonstrated and developed with no API key and no network: the
+# four invariants do not depend on which model writes the prose.
+LLM_PROVIDER = (_clean("LLM_PROVIDER", "gemini") or "gemini").lower()
+
+#: Base URL of the local OpenAI-compatible server. Ollama serves this at
+#: /v1 on port 11434. Deliberately a loopback default — the local provider is
+#: for this laptop, so nothing is exposed to a network by configuration alone.
+LOCAL_LLM_BASE_URL = _clean("LOCAL_LLM_BASE_URL", "http://127.0.0.1:11434/v1").rstrip("/")
+LOCAL_LLM_MODEL = _clean("LOCAL_LLM_MODEL", "qwen3:4b")
+
+#: Ollama needs no key. Kept configurable because llama.cpp and vLLM accept one
+#: and some setups put a token-checking proxy in front.
+LOCAL_LLM_API_KEY = _clean("LOCAL_LLM_API_KEY", "not-needed")
+
+#: A 4B model on a laptop is slower per token than a hosted flash model, and
+#: loads on first call, so the read budget is wider than the Gemini path's.
+LOCAL_LLM_TIMEOUT_S = float(_clean("LOCAL_LLM_TIMEOUT_S", "180") or 180)
+
+
+def llm_provider_is_local() -> bool:
+    return LLM_PROVIDER == "local"
 
 # --------------------------------------------------------------------------
 # Data layer — Convex (reactive document store, primary persistence)

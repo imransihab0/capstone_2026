@@ -143,8 +143,12 @@ def client():
         )
     if _client is None:
         from google import genai
+        from google.genai import types
 
-        _client = genai.Client(api_key=config.GEMINI_API_KEY)
+        _client = genai.Client(
+            api_key=config.GEMINI_API_KEY,
+            http_options=types.HttpOptions(api_version=config.GEMINI_API_VERSION),
+        )
     return _client
 
 

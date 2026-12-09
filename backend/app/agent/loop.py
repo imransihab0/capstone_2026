@@ -25,6 +25,7 @@ from typing import Any, Iterator
 
 from .. import db, state
 from . import gemini
+from . import intake
 from . import tools as T
 from .prompts import build_system_prompt
 
@@ -74,6 +75,26 @@ def run_agent(
 ) -> Iterator[dict[str, Any]]:
     """Run one LLM-driven agent turn, yielding trace events as they happen."""
     turn_id = new_turn_id()
+    message = user_message or ""
+
+    # --- conversational gate -------------------------------------------
+    # A greeting is not a planning request. This runs before the model check
+    # on purpose: "hi" deserves "hello", not an apology about an API key and
+    # certainly not eleven grounding nodes and a full season plan.
+    # An attached photo always means business, so it is never gated.
+    if not image_data_url:
+        kind = intake.classify(message)
+        if kind != "farming":
+            reply = intake.smalltalk_reply(kind, intake.is_bengali(message))
+            db.add_message(session_id, "user", message)
+            db.add_message(session_id, "assistant", reply)
+            yield {
+                "type": "final",
+                "content": reply,
+                "stop_reason": kind,
+                "turn_id": turn_id,
+            }
+            return
 
     if not gemini.is_configured():
         yield {
@@ -86,8 +107,6 @@ def run_agent(
             "stop_reason": "not_configured",
         }
         return
-
-    message = user_message or ""
 
     # --- optional vision pre-step -------------------------------------
     if image_data_url:
@@ -193,7 +212,13 @@ def _drive(
         elif event["type"] == "tool_call":
             event.setdefault("node", node)
         elif event["type"] == "final":
-            final_content = event.get("content") or ""
+            # A turn the caller is going to discard must not be persisted.
+            # When the model is unreachable the ReAct loop swallows this event
+            # and re-answers from the Agent Graph, so saving the API-error text
+            # here left the farmer reading an apology *and* a plan — two
+            # bubbles for one question.
+            if event.get("stop_reason") not in _LLM_UNAVAILABLE:
+                final_content = event.get("content") or ""
             event["turn_id"] = turn_id
         yield event
 

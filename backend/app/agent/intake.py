@@ -397,6 +397,146 @@ def merge_profile(profile: dict[str, Any], message: str) -> tuple[dict[str, Any]
     return merged, found
 
 
+# --------------------------------------------------------------------------
+# Conversational gating
+# --------------------------------------------------------------------------
+# A greeting is not a planning request. Without this gate every "hi" runs all
+# eleven grounding nodes and answers with a full season plan, which is both
+# absurd to read and a waste of the tool budget. Classification is
+# deterministic for the same reason intake is: the decision must be
+# reproducible and testable, and it must work with the model offline.
+
+#: Openers, acknowledgements and farewells, longest alias first so that
+#: "assalamu alaikum" wins over "salam".
+_SMALLTALK_ALIASES: list[tuple[str, str]] = sorted(
+    [
+        (a, "greeting")
+        for a in (
+            "assalamu alaikum", "assalamualaikum", "asalamualaikum", "salam",
+            "good morning", "good afternoon", "good evening", "good night",
+            "hello", "helo", "hiya", "hey", "hii", "hi", "yo",
+            "kemon achen", "kemon acho", "kemon asen", "ki khobor", "ki obostha",
+            "thank you", "thanks", "thanx", "thx", "shukriya",
+            "okay", "ok", "acha", "thik ache", "bye", "goodbye",
+            "আসসালামু আলাইকুম", "আসসালামুয়ালাইকুম", "সালাম", "নমস্কার",
+            "হ্যালো", "হেলো", "হাই", "কেমন আছেন", "কেমন আছো", "কি খবর",
+            "ধন্যবাদ", "শুকরিয়া", "আচ্ছা", "ঠিক আছে", "বিদায়",
+        )
+    ],
+    key=lambda pair: -len(pair[0]),
+)
+
+#: "Do you understand Bangla?", "who are you?", "what can you do?" — questions
+#: about the assistant itself, which deserve an answer about the assistant
+#: rather than a season plan.
+_CAPABILITY_ALIASES: list[tuple[str, str]] = sorted(
+    [
+        (a, "capability")
+        for a in (
+            "bangla bujhen", "bangla bojhen", "bangla jano", "bangla janen",
+            "bangla bolte paren", "do you speak bangla", "do you speak bengali",
+            "do you understand bangla", "can you speak bangla",
+            "what can you do", "what do you do", "who are you", "what are you",
+            "how can you help", "can you help", "tumi ke", "apni ke",
+            "ki korte paren", "ki koro", "help me", "help",
+            "বাংলা বোঝেন", "বাংলা বোঝো", "বাংলা জানেন", "বাংলা জানো",
+            "বাংলা বলতে পারেন", "আপনি কে", "তুমি কে", "কি করতে পারেন",
+            "কি করতে পারো", "কীভাবে সাহায্য", "সাহায্য",
+        )
+    ],
+    key=lambda pair: -len(pair[0]),
+)
+
+#: Longer than this (in words) and it is treated as a real request even if it
+#: opens with a greeting, so "hi, 2 bigha in Bogura" is never swallowed.
+_SMALLTALK_MAX_WORDS = 6
+
+
+def classify(text: str) -> str:
+    """``"greeting"``, ``"capability"`` or ``"farming"``.
+
+    Conservative by construction: a message that carries *any* extractable
+    farming signal — a district, an area, a crop, a season, a budget — is
+    always ``"farming"``, however it is phrased. Only a short message with no
+    such signal can be gated out, so the planning path is never lost.
+    """
+    message = (text or "").strip()
+    if not message:
+        return "greeting"
+
+    normalized = _normalize(message)
+    stripped = re.sub(r"[^\w\s]", " ", normalized, flags=re.UNICODE)
+    if len(stripped.split()) > _SMALLTALK_MAX_WORDS:
+        return "farming"
+
+    # Any real farming entity outranks a greeting alias.
+    if any(extract(message).values()):
+        return "farming"
+
+    if _match_first(normalized, _CAPABILITY_ALIASES):
+        return "capability"
+    if _match_first(normalized, _SMALLTALK_ALIASES):
+        return "greeting"
+    return "farming"
+
+
+#: Replies for the gated turns, in both languages. Short on purpose: the point
+#: of the gate is that a greeting gets a greeting.
+_SMALLTALK_REPLIES: dict[str, dict[str, str]] = {
+    "greeting": {
+        "en": (
+            "Hello! I plan a crop season from official Bangladeshi data — "
+            "fertilizer doses from the BARC guide, costs and break-even from "
+            "the costing engine, live weather, and market prices.\n\n"
+            "Tell me three things and I will build your plan:\n"
+            "- your district\n"
+            "- how much land (bigha, katha, decimal, acre or hectare)\n"
+            "- the season (Rabi, Kharif-1 or Kharif-2)\n\n"
+            "For example: *\"2 bigha in Bogura, Rabi season\"*."
+        ),
+        "bn": (
+            "আসসালামু আলাইকুম! আমি সরকারি তথ্য থেকে আপনার ফসলের মৌসুম পরিকল্পনা "
+            "করি — BARC নির্দেশিকা অনুযায়ী সারের মাত্রা, খরচ ও লাভের হিসাব, "
+            "সরাসরি আবহাওয়া এবং বাজারদর।\n\n"
+            "তিনটি তথ্য দিলেই পরিকল্পনা তৈরি করে দেব:\n"
+            "- আপনার জেলা\n"
+            "- জমির পরিমাণ (বিঘা, কাঠা, শতক, একর বা হেক্টর)\n"
+            "- মৌসুম (রবি, খরিফ-১ বা খরিফ-২)\n\n"
+            "উদাহরণ: *\"বগুড়ায় ২ বিঘা, রবি মৌসুম\"*।"
+        ),
+    },
+    "capability": {
+        "en": (
+            "Yes — I work in both Bangla and English, so write in whichever you "
+            "prefer.\n\n"
+            "I can work out your fertilizer quantities from the published BARC "
+            "rates, cost a season and tell you the break-even price, build a "
+            "dated sowing-to-harvest calendar, check live weather against it, "
+            "compare dealer prices, and flag pest risk.\n\n"
+            "Every number comes from a calculation or an official document, "
+            "never from a guess. Start with your district, your land size and "
+            "the season."
+        ),
+        "bn": (
+            "জি — আমি বাংলা ও ইংরেজি দুই ভাষাতেই কাজ করি, আপনার সুবিধামতো "
+            "লিখুন।\n\n"
+            "আমি BARC-র প্রকাশিত হার থেকে আপনার সারের পরিমাণ বের করতে পারি, "
+            "মৌসুমের খরচ ও লাভ-ক্ষতির সীমা হিসাব করতে পারি, বপন থেকে কাটা "
+            "পর্যন্ত তারিখসহ দিনপঞ্জি বানাতে পারি, আবহাওয়া মিলিয়ে দেখতে পারি, "
+            "ডিলারের দাম তুলনা করতে পারি এবং পোকার ঝুঁকি জানাতে পারি।\n\n"
+            "প্রতিটি সংখ্যা হিসাব বা সরকারি নথি থেকে আসে, অনুমান থেকে নয়। "
+            "শুরু করুন আপনার জেলা, জমির পরিমাণ ও মৌসুম দিয়ে।"
+        ),
+    },
+}
+
+
+def smalltalk_reply(kind: str, bengali: bool) -> str:
+    """The deterministic reply for a gated turn."""
+    copy = _SMALLTALK_REPLIES.get(kind) or _SMALLTALK_REPLIES["greeting"]
+    return copy["bn" if bengali else "en"]
+
+
 def missing_critical(profile: dict[str, Any]) -> list[str]:
     """Which plan-critical fields are still unknown.
 

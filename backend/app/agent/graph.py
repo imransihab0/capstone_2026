@@ -94,7 +94,21 @@ class GraphState:
         self.pest_risk: dict[str, Any] | None = None
         self.alerts: dict[str, Any] | None = None
         self.nodes_run: list[str] = []
+        #: Directives for the synthesis model: imperative, and never shown to
+        #: the farmer. "do not state a dose" is a constraint on the renderer.
         self.notes: list[str] = []
+        #: The same gaps written for the farmer. Kept separate because the two
+        #: audiences need different sentences: leaking the model's imperatives
+        #: into the chat reads as a leaked prompt, and dropping them from the
+        #: model's bundle would remove the guardrail. So every gap is recorded
+        #: twice, once for each reader.
+        self.limits: list[str] = []
+
+    def note(self, directive: str, limitation: str | None = None) -> None:
+        """Record a gap for the model and, optionally, for the farmer."""
+        self.notes.append(directive)
+        if limitation:
+            self.limits.append(limitation)
 
     def as_evidence(self) -> dict[str, Any]:
         """The grounded facts, as handed to the synthesis node."""
@@ -206,9 +220,11 @@ def run_agent_graph(
     lon = (gs.geo or {}).get("longitude")
 
     if lat is None or lon is None:
-        gs.notes.append(
+        gs.note(
             f"Could not geocode '{district}', so soil, AWD and live weather are "
-            "unavailable this turn. Say so plainly and do not estimate them."
+            "unavailable this turn. Say so plainly and do not estimate them.",
+            f"I could not find '{district}' on the map, so soil type, water-saving "
+            "suitability and live weather are missing from this plan.",
         )
     else:
         for event in _run_step(
@@ -221,9 +237,9 @@ def run_agent_graph(
 
         # The farmer's own word about their soil outranks the map.
         if gs.profile.get("soil_type"):
-            gs.notes.append(
+            gs.note(
                 f"The farmer stated their soil is '{gs.profile['soil_type']}'. Use "
-                "that. The soil map is background only; never correct them."
+                "that. The soil map is background only; never correct them.",
             )
         elif gs.soil and "error" not in gs.soil:
             mapped = gs.soil.get("soil_type")
@@ -264,10 +280,12 @@ def run_agent_graph(
                 chunks = (event["result"] or {}).get("retrieved_chunks") or []
                 gs.rag_chunks.extend(chunks)
     if not gs.rag_chunks:
-        gs.notes.append(
+        gs.note(
             "The knowledge base returned nothing. Do not state a fertilizer dose "
             "or agronomic rule this turn; tell the farmer the corpus is "
-            "unavailable (run: python -m app.rag.ingest)."
+            "unavailable (run: python -m app.rag.ingest).",
+            "My document library did not load this turn, so I have not quoted a "
+            "fertilizer dose or an agronomic rule.",
         )
 
     # ---------------- SuitabilityNode ----------------
@@ -287,9 +305,11 @@ def run_agent_graph(
         if event["type"] == "tool_result":
             gs.ml_suitability = event["result"]
     if gs.ml_suitability and "error" in gs.ml_suitability:
-        gs.notes.append(
+        gs.note(
             "The ML suitability service is offline, so crop ranking this turn "
-            "comes from the financial engine only. Say so if you rank crops."
+            "comes from the financial engine only. Say so if you rank crops.",
+            "The crop-suitability model is offline, so the ranking below comes "
+            "from the costing engine alone.",
         )
 
     # ---------------- DeterministicMathNode ----------------
@@ -315,7 +335,11 @@ def run_agent_graph(
                     if isinstance(result, dict) and "error" not in result:
                         gs.financials.append(result)
     else:
-        gs.notes.append("No plot size available, so no costing was performed.")
+        gs.note(
+            "No plot size available, so no costing was performed.",
+            "You have not told me your plot size yet, so I could not cost the "
+            "season.",
+        )
 
     # ---------------- SeasonPlanNode ----------------
     chosen = _chosen_crop(gs, candidates)
@@ -362,9 +386,11 @@ def run_agent_graph(
                     if isinstance(result, dict) and "error" not in result:
                         gs.fertilizer = result
                     else:
-                        gs.notes.append(
+                        gs.note(
                             f"No published fertilizer dose is available for {chosen}; "
-                            "do not state one."
+                            "do not state one.",
+                            f"I have no published fertilizer dose for {chosen}, so "
+                            "none is shown.",
                         )
 
         # ---------------- PestRiskNode ----------------
@@ -913,10 +939,10 @@ def _evidence_fallback(gs: GraphState) -> str:
         )
 
     # --- honest limitations ---------------------------------------------
-    if gs.notes:
-        heading("Limitations this turn")
-        for note in gs.notes:
-            lines.append(f"- {note}")
+    if gs.limits:
+        heading("What I could not do this turn")
+        for limit in gs.limits:
+            lines.append(f"- {limit}")
 
     return "\n".join(lines).strip()
 

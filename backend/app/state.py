@@ -23,20 +23,24 @@ GRAPH_ENGINE = "deterministic-graph"
 
 #: Curated menu. Labels are what the UI shows; ids are Gemini model ids.
 GEMINI_MODELS: list[dict[str, str]] = [
+    # Alias ids ("-latest") rather than pinned versions: the 2.5 generation is
+    # already refused for newly created API keys ("no longer available to new
+    # users"), which silently emptied this menu. An alias keeps working when
+    # Google retires a generation mid-semester.
     {
-        "id": "gemini-2.5-flash",
-        "label": "Gemini 2.5 Flash — balanced (default)",
+        "id": "gemini-flash-latest",
+        "label": "Gemini Flash (latest) — balanced (default)",
         "note": "Fast tool-calling; the project default.",
     },
     {
-        "id": "gemini-2.5-flash-lite",
-        "label": "Gemini 2.5 Flash-Lite — fastest",
+        "id": "gemini-flash-lite-latest",
+        "label": "Gemini Flash-Lite (latest) — fastest",
         "note": "Lowest latency, for 2G/3G field conditions.",
     },
     {
-        "id": "gemini-2.5-pro",
-        "label": "Gemini 2.5 Pro — highest quality",
-        "note": "Deepest reasoning; slower per turn.",
+        "id": "gemini-3.5-flash",
+        "label": "Gemini 3.5 Flash — newer generation",
+        "note": "Pinned version; use if an alias regresses.",
     },
     {
         "id": GRAPH_ENGINE,
