@@ -178,12 +178,48 @@
       <div id="market-mount"></div>
     </section>
 
-    <!-- ---------------- Audit trail ---------------- -->
-    <section class="view scroll" data-view="audit">
-      <div class="view-head">
-        <div>
-          <h1 data-i18n="auditTitle">Audit trail</h1>
-          <p data-i18n="auditSub">Every tool call this session has made, newest last, read back from the database. This is the evidence behind each number you were shown.</p>
+    <!-- Section 2: Agentic Crop Planning Generator -->
+    <section id="planner-section" class="brutalist-card spotlight-card">
+      <div class="tape-badge">✦ AGENTIC AI ORCHESTRATOR</div>
+      <h3>Seasonal Crop Planning & Budget Fitter</h3>
+      <p class="unit-price-sub" style="margin-bottom: 16px;">
+        Get a personalized seasonal farming plan based on your selected crop,
+        land area, district, available budget, official fertilizer guidelines,
+        and local weather conditions.
+      </p>
+
+      <form id="planner-form">
+        <div class="form-grid">
+          <div class="input-group">
+            <label for="plan-crop">Target Crop</label>
+            <select id="plan-crop" class="input-control">
+              <option value="Boro Rice" selected>Boro Rice (BRRI dhan28/29)</option>
+              <option value="Aman Rice">Transplanted Aman Rice</option>
+              <option value="Wheat">Wheat (BARI Gom-33)</option>
+              <option value="Maize">Hybrid Maize</option>
+              <option value="Potato">Table Potato (Diamant)</option>
+            </select>
+          </div>
+          <div class="input-group">
+            <label for="plan-area">Plot Area</label>
+            <input type="number" id="plan-area" class="input-control" value="1" min="0.1" step="0.1" required />
+          </div>
+          <div class="input-group">
+            <label for="plan-unit">Area Unit</label>
+            <select id="plan-unit" class="input-control">
+              <option value="bigha" selected>Bigha</option>
+              <option value="decimal">Decimal</option>
+              <option value="acre">Acre</option>
+            </select>
+          </div>
+          <div class="input-group">
+            <label for="plan-district">Plot District</label>
+            <input type="text" id="plan-district" class="input-control" value="Tangail" required />
+          </div>
+          <div class="input-group">
+            <label for="plan-budget">Budget Ceiling (Tk)</label>
+            <input type="number" id="plan-budget" class="input-control" value="8000" min="1000" step="100" required />
+          </div>
         </div>
         <button class="control" id="audit-refresh" data-i18n="refresh">Refresh</button>
       </div>
