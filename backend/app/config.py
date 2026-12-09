@@ -44,6 +44,17 @@ GEMINI_VISION_MODEL = _clean("GEMINI_VISION_MODEL", "gemini-flash-latest")
 #: the whole adapter speaks one API version.
 GEMINI_API_VERSION = _clean("GEMINI_API_VERSION", "v1beta")
 
+#: Hard ceiling on a single generateContent call, in milliseconds.
+#:
+#: The Gen AI SDK applies no timeout of its own, and the agent turn budget
+#: (AGENT_TURN_TIMEOUT_S) is only checked *between* tool-calling iterations. So
+#: one stalled HTTP call hung the whole turn indefinitely: the function kept the
+#: connection open, streamed nothing further, and the browser eventually gave up
+#: with "could not reach the server". Observed in production when the API
+#: stopped answering instead of returning 429. A bounded call turns that hang
+#: into an honest error and lets the deterministic graph take over.
+GEMINI_TIMEOUT_MS = int(_clean("GEMINI_TIMEOUT_MS", "30000") or 30000)
+
 # --------------------------------------------------------------------------
 # Intelligence layer — provider selection
 # --------------------------------------------------------------------------

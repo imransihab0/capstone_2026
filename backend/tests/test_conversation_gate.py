@@ -209,3 +209,20 @@ def test_503_and_timeout_get_different_advice():
 def test_billing_message_still_distinct_from_a_bad_key():
     billing = gemini._explain_api_error(_Boom("403 free tier is not available for this project"))
     assert "billing" in billing.lower()
+
+
+def test_a_stalled_call_is_not_retried(monkeypatch):
+    """A read timeout already spent the turn's budget; repeating it is worse."""
+    monkeypatch.setattr(gemini.time, "sleep", lambda s: None)
+    c = _fake_client(99, _Boom("The read operation timed out"))
+    with pytest.raises(_Boom):
+        gemini._generate(c, model="m", contents=[], config_=None)
+    assert c.models.attempts == 1
+
+
+def test_the_client_bounds_every_call():
+    """Without a timeout one stalled call hangs the whole turn indefinitely."""
+    from app import config
+    assert config.GEMINI_TIMEOUT_MS > 0
+    # The ceiling has to leave room for a retry inside the turn budget.
+    assert config.GEMINI_TIMEOUT_MS / 1000 < config.AGENT_TURN_TIMEOUT_S

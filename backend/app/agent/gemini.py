@@ -147,7 +147,10 @@ def client():
 
         _client = genai.Client(
             api_key=config.GEMINI_API_KEY,
-            http_options=types.HttpOptions(api_version=config.GEMINI_API_VERSION),
+            http_options=types.HttpOptions(
+                api_version=config.GEMINI_API_VERSION,
+                timeout=config.GEMINI_TIMEOUT_MS,
+            ),
         )
     return _client
 
@@ -396,8 +399,16 @@ _RETRYABLE = ("503", "unavailable", "high demand", "429", "resource_exhausted", 
 _RETRY_BACKOFF = (0.8, 2.0)
 
 
+#: A read timeout is deliberately NOT retryable: the attempt already consumed
+#: GEMINI_TIMEOUT_MS of the turn's budget, and repeating it would spend the
+#: farmer's whole wait on a service that is not answering.
+_NEVER_RETRY = ("timed out", "timeout", "readtimeout", "deadline")
+
+
 def _is_retryable(exc: Exception) -> bool:
     lowered = str(exc).lower()
+    if any(token in lowered for token in _NEVER_RETRY):
+        return False
     return any(token in lowered for token in _RETRYABLE)
 
 
