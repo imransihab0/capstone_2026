@@ -1,15 +1,22 @@
 {
   "name": "agrisense",
-  "version": "0.1.0",
-  "description": "Agentic AI platform for smallholder farmers in Bangladesh for crop planning and fair-price agricultural trade",
+  "version": "2026.1.0",
+  "private": true,
+  "description": "Agrisense — an agentic AI platform for crop planning and fair-price agricultural trade for smallholder farmers in Bangladesh. SE-331 Software Engineering Design Capstone, Daffodil International University, Group 17.",
   "type": "module",
-  "main": "src/index.ts",
   "scripts": {
-    "dev": "bun run src/index.ts",
-    "test": "bun test",
-    "eval": "bun run scripts/evaluate_scenarios.ts",
-    "typecheck": "tsc --noEmit",
-    "convex:dev": "convex dev"
+    "convex:dev": "convex dev",
+    "convex:deploy": "convex deploy",
+    "convex:push": "convex dev --once",
+    "convex:dashboard": "convex dashboard",
+    "convex:keygen": "convex env list >/dev/null && echo 'Create a deploy key in the Convex dashboard: Settings -> Deploy keys'",
+    "backend": "cd backend && .venv/bin/uvicorn app.main:app --reload --port 8000",
+    "ml": "cd services/ml-inference && .venv/bin/uvicorn app.main:app --reload --port 8001",
+    "ingest": "cd backend && .venv/bin/python -m app.rag.ingest",
+    "seed": "cd backend && .venv/bin/python -m scripts.seed_convex",
+    "test": "cd backend && .venv/bin/python -m pytest -q",
+    "eval": "cd backend && .venv/bin/python -m scripts.evaluate_scenarios",
+    "verify": "cd backend && .venv/bin/python -m scripts.verify_stack"
   },
   "keywords": [
     "agrisense",
@@ -18,15 +25,18 @@
     "bangladesh",
     "convex",
     "gemini",
-    "neo-brutalism"
+    "fastapi",
+    "capstone"
   ],
   "author": "Imranul Islam Sihab <imran.sihab.0@gmail.com>",
   "license": "MIT",
   "dependencies": {
     "convex": "^1.19.2"
   },
+  "allowScripts": {
+    "esbuild@0.27.0": true
+  },
   "devDependencies": {
-    "@types/bun": "latest",
-    "typescript": "^5.7.0"
+    "typescript": "^7.0.2"
   }
 }

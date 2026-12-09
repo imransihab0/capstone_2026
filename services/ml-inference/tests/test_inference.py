@@ -60,6 +60,44 @@ class TestMLInferencePipeline(unittest.TestCase):
         self.assertEqual(result["price_status"], "suspiciously_low")
         self.assertIn("Verify product seal", result["recommendation"])
 
+    def test_model_comparison_metrics(self):
+        from app.main import get_comparison_data
+
+        data = get_comparison_data()
+        self.assertIn("comparison_table", data)
+        self.assertEqual(len(data["comparison_table"]), 4)
+
+        # Verify selected model is Random Forest
+        selected_models = [m for m in data["comparison_table"] if m.get("selected")]
+        self.assertEqual(len(selected_models), 1)
+        self.assertEqual(selected_models[0]["algorithm"], "Random Forest Classifier")
+        self.assertGreaterEqual(selected_models[0]["accuracy"], 0.94)
+
+        # Verify price regression models
+        self.assertIn("price_regression_task", data)
+        self.assertEqual(len(data["price_regression_task"]["algorithms"]), 4)
+
+    def test_joblib_models_loaded_and_fast(self):
+        import time
+
+        self.assertTrue(self.crop_pipeline.uses_joblib)
+        self.assertTrue(self.price_detector.uses_joblib)
+
+        # Potato in cool Rangpur/Tista AEZ-3 with high K
+        t0 = time.perf_counter()
+        potato = self.crop_pipeline.predict(
+            n=78.0, p=48.0, k=78.0, ph=5.7, temp=18.0, humidity=75.0, rain=45.0, aez_code="AEZ-3"
+        )
+        latency_ms = (time.perf_counter() - t0) * 1000.0
+        self.assertIn("Potato", potato["top_crop"]["crop_name"])
+        self.assertLess(latency_ms, 200.0)
+
+        # Aman Rice in monsoon AEZ-20
+        aman = self.crop_pipeline.predict(
+            n=48.0, p=22.0, k=35.0, ph=5.7, temp=29.5, humidity=87.0, rain=330.0, aez_code="AEZ-20"
+        )
+        self.assertIn("Aman Rice", aman["top_crop"]["crop_name"])
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -1,122 +1,181 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Agrisense 🌾 | Agentic AI Platform for Crop Planning & Fair-Price Trade</title>
-  <meta name="description" content="Neo-brutalist agentic AI platform for smallholder farmers in Bangladesh for crop planning and fair-price agricultural trade." />
-  <link rel="stylesheet" href="styles.css" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌾</text></svg>" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#0b0f14" />
+<title>Agrisense — Agentic Crop Planning &amp; Fair-Price Trade</title>
+<meta name="description" content="An agentic AI platform that turns a farmer's plot description into a costed, weather-grounded season plan with traceable sources. SE-331 Capstone, Daffodil International University, Group 17." />
+<link rel="stylesheet" href="styles.css" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0f14'/%3E%3Cpath d='M16 25V12m0 0c0-3 2-5 5-5 0 3-2 5-5 5Zm0 0c0-3-2-5-5-5 0 3 2 5 5 5Zm0 6c0-3 2-5 5-5 0 3-2 5-5 5Zm0 0c0-3-2-5-5-5 0 3 2 5 5 5Z' stroke='%234ade80' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E" />
 </head>
 <body>
 
-  <!-- Navigation Bar -->
-  <nav class="navbar">
-    <div class="brand-wrap">
-      <span class="brand-logo">🌾 AGRISENSE</span>
-      <span id="network-pill" class="network-pill online">● ONLINE / 3G SYNCED</span>
+<div class="app">
+
+  <!-- ===================================================================
+       Status bar. Each dependency reports for itself: a session running on
+       the offline fallback must never look like a healthy one.
+       =================================================================== -->
+  <header class="statusbar">
+    <div class="brand">
+      <b>AGRI</b>SENSE
+      <span>SE-331 · Group&nbsp;17</span>
     </div>
-    <div class="nav-actions">
-      <button id="theme-toggle-btn" class="btn magnet-btn">🌙 DARK MODE</button>
+
+    <div class="pills" id="pills" role="status" aria-live="polite" aria-label="System status">
+      <span class="pill" data-state="idle" id="pill-db" title="Checking the database…">
+        <i class="dot"></i><span>db</span>
+      </span>
+      <span class="pill" data-state="idle" id="pill-agent" title="Checking the reasoning engine…">
+        <i class="dot"></i><span>agent</span>
+      </span>
+      <span class="pill" data-state="idle" id="pill-kb" title="Checking the knowledge base…">
+        <i class="dot"></i><span>kb</span>
+      </span>
+      <span class="pill" data-state="idle" id="pill-ml" title="Checking the ML service…">
+        <i class="dot"></i><span>ml</span>
+      </span>
     </div>
+
+    <div class="spacer"></div>
+
+    <label class="sr-only" for="engine">Reasoning engine</label>
+    <select class="control" id="engine" title="Switch reasoning engine — no restart needed">
+      <option value="">loading engines…</option>
+    </select>
+
+    <button class="control lang-toggle" id="lang" title="Switch language">
+      <b>EN</b>&nbsp;/&nbsp;বাং
+    </button>
+
+    <button class="icon-btn trace-close" id="trace-toggle" title="Show the agent trace" aria-label="Show the agent trace">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+        <path d="M4 7h10M4 12h16M4 17h7" /><circle cx="18" cy="7" r="2" /><circle cx="14" cy="17" r="2" />
+      </svg>
+    </button>
+  </header>
+
+  <!-- =================================================================== -->
+  <nav class="rail" id="rail" aria-label="Sections">
+    <button data-view="console" data-label="Console" aria-current="true" aria-label="Console">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 12a8 8 0 0 1-8 8H7l-4 3V12a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8Z" />
+      </svg>
+    </button>
+    <button data-view="plan" data-label="Season plan" aria-label="Season plan">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="5" width="18" height="16" rx="2.5" /><path d="M3 10h18M8 3v4M16 3v4M8 15h3" />
+      </svg>
+    </button>
+    <button data-view="market" data-label="Fair-price market" aria-label="Fair-price market">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 8h16l-1.3 11a2 2 0 0 1-2 1.8H7.3a2 2 0 0 1-2-1.8L4 8Z" /><path d="M9 8V6a3 3 0 0 1 6 0v2" /><path d="M9.5 13.5h5" />
+      </svg>
+    </button>
+    <button data-view="audit" data-label="Audit trail" aria-label="Audit trail">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 5h16M4 12h10M4 19h13" /><circle cx="18.5" cy="12" r="2.2" />
+      </svg>
+    </button>
+    <span class="rail-gap"></span>
+    <button data-view="about" data-label="How it works" aria-label="How it works">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="9" /><path d="M12 16v-5M12 8.2v.1" />
+      </svg>
+    </button>
   </nav>
 
-  <!-- Infinite Marquee Ticker -->
-  <div class="ticker-wrap">
-    <div class="ticker-content">
-      ✦ TANGAIL AEZ-8: BORO SOWING WINDOW OPEN ✦ UREA DEALER RATE: TK 27.00/KG ✦ NO HEAVY RAIN IN NEXT 5 DAYS — SAFE FOR TOP DRESSING ✦ 100% TRACEABLE AGRONOMIC CITATIONS ✦ ZERO LLM ARITHMETIC INVARIANT ✦ OFFLINE READY AT VILLAGE SHOPS ✦
-    </div>
-  </div>
+  <!-- =================================================================== -->
+  <main class="work">
 
-  <main class="container">
-    <!-- Hero Section with Open Peeps Character -->
-    <section class="hero-section brutalist-card spotlight-card">
-      <div class="tape-badge">★ CAPSTONE PROTOTYPE / SE-331</div>
-      <div>
-        <h1 class="hero-title decrypted-text">CROP PLANNING WITHOUT THE GUESSWORK.</h1>
-        <p class="hero-desc">
-          Plan your seasonal crops, estimate fertilizer requirements for your land, and compare agricultural 
-          market prices with confidence — guided by official BARC recommendations and local weather information.
-        </p>
-        <div style="display: flex; gap: 14px; flex-wrap: wrap;">
-          <a href="#planner-section" class="btn btn-invert magnet-btn">Generate Season Plan ✦</a>
-          <a href="#converter-section" class="btn magnet-btn">Convert Plot Area 📐</a>
+    <!-- ---------------- Console ---------------- -->
+    <section class="view console" data-view="console" data-active="true">
+      <div class="thread-wrap">
+        <div class="thread" id="thread" role="log" aria-live="polite" aria-label="Conversation">
+          <div class="opening" id="opening">
+            <h2 data-i18n="hero">A costed season plan — <em>grounded, not guessed.</em></h2>
+            <p data-i18n="heroSub">Tell me your district, your plot size in your own unit, and what you want to grow. Every number comes from an official document, a live forecast or a unit-tested calculation — and you can inspect each one.</p>
+            <div class="suggestions" id="suggestions"></div>
+          </div>
+        </div>
+
+        <div class="composer">
+          <div class="composer-inner">
+            <div class="attachment" id="attachment">
+              <img id="attachment-thumb" alt="" />
+              <span data-i18n="photoAttached">Photo attached — I'll look at it with your question.</span>
+              <button id="attachment-clear" aria-label="Remove photo">&times;</button>
+            </div>
+
+            <div class="input-row">
+              <label class="sr-only" for="prompt">Your question</label>
+              <textarea id="prompt" rows="1" data-i18n-ph="placeholder"
+                placeholder="e.g. I have 2 bigha in Bogura, what should I grow this Rabi?"></textarea>
+
+              <input type="file" id="file" accept="image/*" class="sr-only" />
+              <button class="icon-btn" id="attach" data-i18n-title="attachTitle" title="Attach a crop photo" aria-label="Attach a crop photo">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 17.5V7a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H6a3 3 0 0 1-3-2.5Z" /><circle cx="8.5" cy="9" r="1.6" /><path d="m4 17 5-4.5 4 3.5 3-2.5 4 3.5" />
+                </svg>
+              </button>
+
+              <button class="icon-btn send" id="send" data-i18n-title="sendTitle" title="Send" aria-label="Send">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 12h15M13 6l6 6-6 6" />
+                </svg>
+              </button>
+            </div>
+
+            <div class="composer-foot">
+              <div class="shortcuts" id="shortcuts"></div>
+              <span class="mono" id="engine-note"></span>
+            </div>
+          </div>
         </div>
       </div>
 
-      <!-- Open Peeps Character Area -->
-      <div class="character-box">
-        <div id="peep-speech" class="speech-bubble">
-          "Welcome! Tell me your plot size in Bigha or Decimal and I'll build your costed plan."
+      <!-- The audit trail, live. Not a debug panel — the project's central
+           claim is that its numbers are traceable, so this is a product
+           surface. -->
+      <aside class="trace" id="trace">
+        <div class="trace-head">
+          <h2 data-i18n="traceTitle">Agent trace</h2>
+          <span class="count" id="trace-count"></span>
+          <button class="icon-btn trace-close" id="trace-hide" aria-label="Hide the trace">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+              <path d="m7 7 10 10M17 7 7 17" />
+            </svg>
+          </button>
         </div>
-        <div id="open-peeps-avatar" class="open-peeps-avatar">
-          👨‍🌾
+        <div class="trace-body" id="trace-body">
+          <p class="trace-empty" data-i18n="traceEmpty">Every tool the agent calls appears here as it happens — the arguments it passed, what came back, and how long it took. Ask something to begin.</p>
         </div>
-        <span class="mono-tag" style="margin-top: 10px;">KRISHOK ASSISTANT</span>
-      </div>
+      </aside>
     </section>
 
-    <!-- Animated Metric Badges -->
-    <section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 24px;">
-      <div class="brutalist-card" style="padding: 16px; text-align: center;">
-        <span class="mono-tag">ML ACCURACY</span>
-        <div class="unit-price-hero"><span class="animated-counter" data-target="94">0</span>.2%</div>
-        <div class="unit-price-sub">Random Forest v1.2</div>
+    <!-- ---------------- Season plan ---------------- -->
+    <section class="view scroll" data-view="plan">
+      <div class="view-head">
+        <div>
+          <h1 data-i18n="planTitle">Season plan</h1>
+          <p data-i18n="planSub">The dated calendar and the costing behind it. Dates are computed by the planner and validated; they are never written by the language model.</p>
+        </div>
       </div>
-      <div class="brutalist-card" style="padding: 16px; text-align: center;">
-        <span class="mono-tag">INITIAL PAYLOAD</span>
-        <div class="unit-price-hero">&lt; <span class="animated-counter" data-target="250">0</span> KB</div>
-        <div class="unit-price-sub">Low-Data 3G Budget</div>
-      </div>
-      <div class="brutalist-card" style="padding: 16px; text-align: center;">
-        <span class="mono-tag">LLM ARITHMETIC</span>
-        <div class="unit-price-hero"><span class="animated-counter" data-target="0">0</span> %</div>
-        <div class="unit-price-sub">100% Deterministic Code</div>
-      </div>
-      <div class="brutalist-card" style="padding: 16px; text-align: center;">
-        <span class="mono-tag">OFFICIAL CITATIONS</span>
-        <div class="unit-price-hero"><span class="animated-counter" data-target="100">0</span> %</div>
-        <div class="unit-price-sub">BARC 2024 & BRRI Manuals</div>
-      </div>
+      <div id="alerts-mount"></div>
+      <div id="plan-mount"></div>
     </section>
 
-    <!-- Section 1: Deterministic Land Area Converter -->
-    <section id="converter-section" class="brutalist-card spotlight-card">
-      <div class="tape-badge">✦ ZERO-ARITHMETIC ENGINE</div>
-      <h3>Land Area Normalizer (Regional Units to Hectares)</h3>
-      <p class="unit-price-sub" style="margin-bottom: 16px;">
-        Official recommendation guides give quantities per hectare. Enter your land size in local units below to calculate exact dimensions.
-      </p>
-
-      <form id="converter-form" class="form-grid">
-        <div class="input-group">
-          <label for="conv-amount">Land Area</label>
-          <input type="number" id="conv-amount" class="input-control" value="1" step="0.1" min="0.1" />
+    <!-- ---------------- Fair-price market ---------------- -->
+    <section class="view scroll" data-view="market">
+      <div class="view-head">
+        <div>
+          <h1 data-i18n="marketTitle">Fair-price market</h1>
+          <p data-i18n="marketSub">The same input in different pack sizes, reduced to one honest price per common unit with delivery included. A price far below the median is flagged, not recommended — that is the signature of adulterated stock.</p>
         </div>
-        <div class="input-group">
-          <label for="conv-unit">Entered Unit</label>
-          <select id="conv-unit" class="input-control">
-            <option value="bigha" selected>Bigha (Standard 33 Decimal)</option>
-            <option value="katha">Katha (1/20 Bigha)</option>
-            <option value="decimal">Decimal (Shotok)</option>
-            <option value="acre">Acre (100 Decimal)</option>
-            <option value="hectare">Hectare (ha)</option>
-          </select>
-        </div>
-        <div class="input-group">
-          <label for="conv-district">District Calibration</label>
-          <select id="conv-district" class="input-control">
-            <option value="standard" selected>Tangail / Central (33 Dec/Bigha)</option>
-            <option value="dinajpur">Dinajpur / North (50 Dec/Bigha)</option>
-            <option value="rajshahi">Rajshahi (50 Dec/Bigha)</option>
-            <option value="bogura">Bogura (33 Dec/Bigha)</option>
-          </select>
-        </div>
-      </form>
-
-      <div id="converter-result">
-        <!-- Rendered dynamically -->
       </div>
+      <div id="market-mount"></div>
     </section>
 
     <!-- Section 2: Agentic Crop Planning Generator -->
@@ -162,37 +221,46 @@
             <input type="number" id="plan-budget" class="input-control" value="8000" min="1000" step="100" required />
           </div>
         </div>
-
-        <button type="submit" class="btn btn-invert magnet-btn" style="margin-top: 10px;">
-          Build Verifiable Plan ✦
-        </button>
-      </form>
-
-      <div id="planner-results" class="brutalist-card" style="display: none; margin-top: 24px;">
-        <!-- Filled dynamically -->
+        <button class="control" id="audit-refresh" data-i18n="refresh">Refresh</button>
       </div>
+      <div id="audit-mount"></div>
     </section>
 
-    <!-- Section 3: Fair-Price Marketplace Catalog -->
-    <section class="brutalist-card spotlight-card">
-      <div class="tape-badge">✦ COMMON-UNIT VALUE RANKING</div>
-      <h3>Fair-Price Marketplace Catalog</h3>
-      <p class="unit-price-sub">
-        Inputs are normalized into total cost per standard kilogram or liter (including delivery charges) so you can compare 250g packets vs 1kg bags directly.
-      </p>
-
-      <div id="marketplace-grid" class="listing-grid">
-        <!-- Rendered by app.js -->
+    <!-- ---------------- About ---------------- -->
+    <section class="view scroll" data-view="about">
+      <div class="view-head">
+        <div>
+          <h1 data-i18n="aboutTitle">How it works</h1>
+          <p data-i18n="aboutSub">What the system guarantees, and how each guarantee is enforced in code rather than asked for in a prompt.</p>
+        </div>
       </div>
+      <div id="about-mount"></div>
     </section>
+
   </main>
+</div>
 
-  <footer class="footer">
-    <p><strong>AGRISENSE</strong> — SE-331 Software Engineering Design Capstone Project | Group 17</p>
-    <p style="margin-top: 6px;">Daffodil International University (DIU) | Supervisor: Md. Rashedul Alam</p>
-    <p style="margin-top: 6px;">Team Lead: <a href="https://github.com/imransihab0" target="_blank" style="color: inherit;">Imranul Islam Sihab (@imransihab0)</a> | Contributors: <a href="https://github.com/imtiazdeepto" target="_blank" style="color: inherit;">@imtiazdeepto</a>, <a href="https://github.com/zharmo" target="_blank" style="color: inherit;">@zharmo</a></p>
-  </footer>
+<!-- The mandatory confirmation gate. Nothing is charged or deleted without
+     one explicit, current confirmation from the farmer. -->
+<dialog class="sheet" id="confirm">
+  <form method="dialog">
+    <div class="sheet-head">
+      <h2 id="confirm-title">Confirm payment</h2>
+      <p id="confirm-sub"></p>
+    </div>
+    <div class="sheet-body">
+      <div class="sheet-amount" id="confirm-amount"></div>
+      <dl class="kv" id="confirm-detail" style="margin-top:14px"></dl>
+    </div>
+    <div class="sheet-foot">
+      <button class="btn" value="cancel" id="confirm-no" data-i18n="cancel">Cancel</button>
+      <button class="btn btn-primary" value="ok" id="confirm-yes" data-i18n="confirmPay">Confirm</button>
+    </div>
+  </form>
+</dialog>
 
-  <script src="app.js"></script>
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+
+<script type="module" src="js/app.js"></script>
 </body>
 </html>

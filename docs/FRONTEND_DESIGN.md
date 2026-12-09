@@ -1,257 +1,141 @@
-# Agrisense: Neo-Brutalist Frontend Design System & Specification
-**Author**: Imranul Islam Sihab (`@imransihab0`) — Team Lead  
-**Topic**: Agrisense — Agentic AI Platform for Crop Planning & Fair-Price Agricultural Trade  
-**Tech Mandate**: Zero third-party build lock-in (Semantic HTML5, Modern CSS3 Custom Properties, Vanilla JavaScript).
+# Agrisense — frontend design specification
+
+SE-331 Capstone · DIU · Group 17 · Owner: Sharmarke Abdi Abdullahi (`@zharmo`)
 
 ---
 
-## 1. Design Philosophy & Tone
+## 1. Philosophy
 
-Agrisense rejects sterile, generic corporate software in favor of a bold, tactile, high-contrast **Neo-Brutalist** design language.
-- **Audience**: Smallholder farmers, regional agriculture officers (SAAO), and input retailers in Bangladesh.
-- **Functional Goal**: Maximum legibility in outdoor daylight, instant comprehension, zero visual clutter, and ultra-fast 3G performance (<250 KB initial bundle).
-- **Voice & Copy Tone**: Direct, honest, conversational, human, and transparent. No buzzwords or black-box claims. Always cite data sources and display mathematical units.
+**The interface is an instrument, not a brochure.**
+
+Three ideas drive every decision in `public/`:
+
+1. **Numbers are the product.** Every figure a farmer acts on is set in tabular monospace, so columns align and digits never change width mid-update. Prose is set in the system sans. The distinction is not decorative — it tells the reader which parts of the screen are data.
+
+2. **Provenance is a surface, not a log.** The agent's tool calls, their latencies and their source documents get their own visual language and their own panel. The project's claim is that its numbers are traceable; hiding the trace in a console would make that claim unfalsifiable.
+
+3. **It has to survive a village.** No web fonts, no icon fonts, no CSS framework, no build step. Three files plus seven ES modules, served from the same origin as the API, cached by a service worker, legible on a 400 px phone in daylight.
 
 ---
 
-## 2. Palette & Design Tokens
+## 2. Tokens
 
-### 2.1 Color Tokens & Theming
-The interface operates in a pure, binary Black & White spectrum with inverted dark mode.
+Defined once on `:root` in `public/styles.css`. A committed dark theme — chosen deliberately rather than inherited from the viewer, so every colour is painted explicitly and contrast is checked once.
 
 ```css
-:root {
-  /* Light Mode (Default) */
-  --bg-primary: #FFFFFF;
-  --bg-card: #FFFFFF;
-  --bg-muted: #F4F4F4;
-  --text-primary: #0A0A0A;
-  --text-muted: #4A4A4A;
-  --border-color: #0A0A0A;
-  --border-width: 2.5px;
-  
-  /* Hard Drop Shadows (No Blur) */
-  --shadow-sm: 3px 3px 0px #0A0A0A;
-  --shadow-md: 5px 5px 0px #0A0A0A;
-  --shadow-lg: 8px 8px 0px #0A0A0A;
-  --shadow-active: 1px 1px 0px #0A0A0A;
+--bg:         #0b0f14;   /* ground            */
+--bg-raised:  #111720;   /* cards, surfaces   */
+--bg-sunken:  #080b10;   /* rails, headers    */
+--line:       #1e2834;   /* hairline          */
+--line-strong:#2c3845;
 
-  /* Halftone Canvas Background */
-  --dot-color: #0A0A0A;
-  --dot-bg: #FFFFFF;
-  --dot-size: 1px;
-  --dot-spacing: 24px;
+--ink:        #e8eef5;   /* body              */
+--ink-dim:    #93a4b8;   /* secondary         */
+--ink-faint:  #64748b;   /* labels, meta      */
 
-  /* Accent Badges (Tactile B&W) */
-  --tape-color: #FFFFFF;
-  --tape-border: #0A0A0A;
-}
-
-[data-theme="dark"] {
-  /* Inverted Dark Mode */
-  --bg-primary: #0A0A0A;
-  --bg-card: #141414;
-  --bg-muted: #1E1E1E;
-  --text-primary: #FFFFFF;
-  --text-muted: #A0A0A0;
-  --border-color: #FFFFFF;
-  
-  --shadow-sm: 3px 3px 0px #FFFFFF;
-  --shadow-md: 5px 5px 0px #FFFFFF;
-  --shadow-lg: 8px 8px 0px #FFFFFF;
-  --shadow-active: 1px 1px 0px #FFFFFF;
-
-  --dot-color: #FFFFFF;
-  --dot-bg: #0A0A0A;
-}
+--accent:     #4ade80;   /* signal green      */
+--warn:       #fbbf24;
+--danger:     #f87171;
+--info:       #60a5fa;
 ```
 
-### 2.2 Halftone Dotted Background Canvas
-Implemented purely through CSS radial gradients with zero image downloads:
-```css
-body {
-  background-color: var(--dot-bg);
-  background-image: radial-gradient(
-    var(--dot-color) var(--dot-size),
-    transparent var(--dot-size)
-  );
-  background-size: var(--dot-spacing) var(--dot-spacing);
-  color: var(--text-primary);
-  min-height: 100vh;
-}
-```
+Signal colours are **status, not decoration**: green means verified or healthy, amber means degraded or overpriced, red means failed or implausible. A colour never appears for emphasis alone.
+
+### Type
+
+| Role | Stack | Note |
+|---|---|---|
+| Prose | `-apple-system, "Segoe UI", Roboto, "Noto Sans Bengali", system-ui` | No web font: a font request is a round-trip a 2G link cannot spare |
+| Figures | `ui-monospace, SFMono-Regular, Menlo, Consolas` | With `font-variant-numeric: tabular-nums` |
+| Bengali | `"Noto Sans Bengali", "Hind Siliguri"` first when `html[lang="bn"]` | Plus slightly looser leading, which Bengali needs at the same size |
 
 ---
 
-## 3. Typography System
+## 3. Layout
 
-We utilize geometric grotesk and monospace typefaces for distinct informational roles:
-- **Headings & Hero**: `'Space Grotesk'` (fallback: `'Plus Jakarta Sans'`), font-weight 800, letter-spacing `-0.03em`, tight line-height (`1.05 - 1.15`).
-- **Body & Dialogue**: `'Plus Jakarta Sans'`, font-weight 400 / 600, line-height `1.5`, clean readability.
-- **Tags, Measurements & Sources**: `'Space Mono'`, uppercase, tracking `0.05em`, font-weight 700.
-
-```css
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&family=Space+Grotesk:wght@700;800&family=Space+Mono:wght@700&display=swap');
-
-h1, h2, h3, h4 {
-  font-family: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
-  font-weight: 800;
-  letter-spacing: -0.025em;
-  text-transform: uppercase;
-}
-
-body, p, input, select, button {
-  font-family: 'Plus Jakarta Sans', sans-serif;
-}
-
-.mono-tag, .unit-badge, .source-citation, .crypto-price {
-  font-family: 'Space Mono', monospace;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-}
 ```
+┌──────────────────────────────────────────────────────────────┐
+│ AGRISENSE   ● convex ● gemini ● kb 195 ● ml   [engine] EN/বাং │  status bar
+├────┬────────────────────────────────┬────────────────────────┤
+│ ▣  │  conversation                  │  agent trace           │
+│ ▦  │                                │  ● IntakeNode          │
+│ ▤  │  …                             │    ✓ parse message 0ms │
+│ ≡  │                                │  ● GeoAndSoilNode      │
+│    ├────────────────────────────────┤    ✓ locate farm 2599ms│
+│ ⓘ  │  composer                      │  …                     │
+└────┴────────────────────────────────┴────────────────────────┘
+```
+
+Five views behind one icon rail: **Console**, **Season plan**, **Fair-price market**, **Audit trail**, **How it works**.
+
+### The status bar is the honesty contract
+
+Each dependency reports for itself. There is deliberately **no aggregate "ok"** — a session silently running on the offline fallback must not look like a healthy one.
+
+| Pill | Green | Amber | Red |
+|---|---|---|---|
+| `convex` | Live deployment answering | Configured but falling back to SQLite | — |
+| `gemini` / `llm error` | Last call succeeded | Last call failed — answers fall back to the graph | No API key configured |
+| `kb` | *n* chunks ingested | — | Corpus empty |
+| `ml` | Service reachable | Offline — agent reports rather than guesses |
+
+The agent pill reads the **last real API outcome**, not merely whether a key is present: a key can authenticate while its project is not entitled to generate, and claiming health on configuration alone is exactly the dishonesty the bar exists to prevent.
 
 ---
 
-## 4. Visual Accents & Illustration System
+## 4. The trace panel
 
-### 4.1 Pablo Stanley's Open Peeps Character System
-- **Purpose**: Welcoming, conversational guide representing Bangladeshi farmers, agricultural extension officers, and village retailers.
-- **Styling**: Hand-drawn vector comic style with chunky 2.5px black strokes.
-- **Interactive Speech Bubbles**:
-  - Rectangular white box with a 2.5px border, 5px hard offset shadow, and a triangular directional pointer.
-  - Interactive mood switcher: Character changes expressions based on planning state (`curious` -> `analyzing` -> `confirmed`).
+Tool calls are grouped by the pipeline node that made them, which turns a flat log into something readable: under the deterministic engine the groups are the graph's nodes in order.
 
-### 4.2 Vijay Verma's 3dicons (Clay / Monochrome Style)
-- Clay-textured 3D monochrome icons for feature highlights:
-  - 🌾 Crop Suitability (Sprout icon)
-  - ⚖️ Fair-Price Engine (Balance scale icon)
-  - 🌦️ Weather Windows (Cloud & lightning icon)
-  - 🛒 Shopping Basket (Woven basket icon)
-
-### 4.3 Tactile Neo-Brutalist Badges & Accents
-- **Tape Stickers**: Diagonal tape overlay (`transform: rotate(-3deg);`) pinning cards to the canvas.
-- **Hand-Drawn Stars**: Vector symbols (`✦`, `★`, `·`) marking recommended choices and verified dealers.
-- **Infinite Marquee Ticker**: Continuous horizontal ticker bar broadcasting live grain market rates and weather alerts.
-
-```css
-/* Tactile Tape Sticker */
-.tape-sticker {
-  position: absolute;
-  top: -12px;
-  left: 24px;
-  background: var(--bg-primary);
-  border: var(--border-width) solid var(--border-color);
-  padding: 4px 14px;
-  font-family: 'Space Mono', monospace;
-  font-size: 0.75rem;
-  font-weight: 700;
-  transform: rotate(-2deg);
-  box-shadow: 2px 2px 0px var(--border-color);
-}
-
-/* Infinite Horizontal Marquee */
-.ticker-wrap {
-  width: 100%;
-  overflow: hidden;
-  border-top: var(--border-width) solid var(--border-color);
-  border-bottom: var(--border-width) solid var(--border-color);
-  background: var(--bg-primary);
-  padding: 8px 0;
-}
-.ticker-move {
-  display: inline-block;
-  white-space: nowrap;
-  animation: ticker 25s linear infinite;
-}
-@keyframes ticker {
-  0% { transform: translate3d(0, 0, 0); }
-  100% { transform: translate3d(-50%, 0, 0); }
-}
 ```
+● GeoAndSoilNode
+  │ ✓ locate farm                 2599 ms
+  │ ✓ read soil map                  0 ms
+  │ ✓ read AWD map                   0 ms
+● LiveWeatherNode
+  │ ✓ live forecast                667 ms
+```
+
+Each row expands to its arguments and its result. **Failures expand themselves** — a silent error in a collapsed row is how a broken demo gets mistaken for a working one.
+
+Below 1080 px the panel becomes a slide-over sheet; the toggle lives in the status bar.
 
 ---
 
-## 5. Micro-Interactions (Zero Build Lock-in Implementations)
+## 5. Component rules
 
-All micro-interactions are written in pure Vanilla JavaScript and CSS custom properties:
+**Tables.** Every table sits in an `overflow-x: auto` wrapper so a wide comparison scrolls itself rather than the page. A cell whose content is purely numeric is detected and right-aligned in tabular figures automatically.
 
-### 5.1 SpotlightCard (Torch Glow Cursor Tracking)
-Calculates cursor coordinates relative to the card bounding rect and updates `--mouse-x` and `--mouse-y` dynamically:
-```javascript
-document.querySelectorAll('.spotlight-card').forEach(card => {
-  card.addEventListener('mousemove', e => {
-    const rect = card.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    card.style.setProperty('--mouse-x', `${x}px`);
-    card.style.setProperty('--mouse-y', `${y}px`);
-  });
-});
-```
+**Citations.** A strip of source pills beneath an answer, built from what the knowledge-base calls actually returned — never from the model claiming a source. Web-sourced chunks render amber and labelled unverified.
 
-### 5.2 Magnet Buttons
-Button slightly magnetizes towards the user's cursor within a 35px threshold and snaps back elastically:
-```javascript
-document.querySelectorAll('.magnet-btn').forEach(btn => {
-  btn.addEventListener('mousemove', e => {
-    const rect = btn.getBoundingClientRect();
-    const x = e.clientX - (rect.left + rect.width / 2);
-    const y = e.clientY - (rect.top + rect.height / 2);
-    btn.style.transform = `translate(${x * 0.25}px, ${y * 0.25}px)`;
-  });
-  btn.addEventListener('mouseleave', () => {
-    btn.style.transform = 'translate(0px, 0px)';
-  });
-});
-```
+**Agent controls.** The backend emits tokens (`[[BUTTON:…]]`, `[[CONFIRM_PAY:…]]`, `[[CALL:…]]`); the client strips them from the prose and renders real controls. The farmer never sees protocol.
 
-### 5.3 TiltedCard (3D Perspective Pitch & Yaw)
-```javascript
-document.querySelectorAll('.tilted-card').forEach(card => {
-  card.addEventListener('mousemove', e => {
-    const rect = card.getBoundingClientRect();
-    const x = (e.clientX - rect.left) / rect.width - 0.5;
-    const y = (e.clientY - rect.top) / rect.height - 0.5;
-    card.style.transform = `perspective(900px) rotateY(${x * 12}deg) rotateX(${-y * 12}deg)`;
-  });
-  card.addEventListener('mouseleave', () => {
-    card.style.transform = 'perspective(900px) rotateY(0deg) rotateX(0deg)';
-  });
-});
-```
+**The confirmation dialog.** A payment token opens a Yes/No dialog that **does not pay**. On confirmation it sends an explicit confirmation *message*, so the charge is still made by the agent through its audited tool — one code path, one audit trail, for every payment.
 
-### 5.4 DecryptedText (Monospace Glyph Scramble Reveal)
-Scrambles letters using cryptographic symbols (`✦`, `█`, `_`, `/`, `&`, `!`) before resolving to plain English/Bangla text on hover.
-
-### 5.5 ClickSpark
-Generates an ephemeral SVG/Canvas burst of mini star particles (`✦`, `★`, `·`) on button clicks.
-
-### 5.6 AnimatedCounter
-Uses `IntersectionObserver` to count upward smoothly from `0` to the target number (e.g., `8,000 Tk` budget, `94.2%` accuracy) with an ease-out quadratic function.
-
-### 5.7 Theme Inversion
-Instant toggle between Light Mode and Dark Mode saved directly to `localStorage['agrisense_theme']`.
+**Touch targets** are at least 44 px. On narrow screens the icon rail moves to the bottom as a tab bar, where a thumb can reach it, with `env(safe-area-inset-bottom)` respected.
 
 ---
 
-## 6. Core Component Architecture
+## 6. Rendering model output safely
 
-1. **Navigation Header**:
-   - Brutalist logo mark with live offline indicator (`● ONLINE / 3G SYNCED`).
-   - Theme toggle button with tactile click response.
-2. **Plot Information & Area Converter**:
-   - Accepts land size in Bangladeshi regional units: Bigha (standard 33 decimal), Katha (1.65 decimal), Acre, or Decimal.
-   - Instantly renders deterministic conversion to Hectares ($ha$).
-3. **Agent Conversation & Step Progressor**:
-   - Open Peeps avatar with reactive speech bubble.
-   - Tool execution status chips: `[WEATHER CHECKED]`, `[BARC GUIDE SEARCHED]`, `[PRICES NORMALIZED]`.
-4. **Marketplace Listing Card with Common Unit Breakdown**:
-   - Prominently displays:
-     - Pack size (e.g. 500 ml)
-     - Pack price + Delivery fee
-     - **Normalized Price**: $\text{Tk } 820.00 / \text{L}$
-     - Status Badge: `FAIR PRICE` or `UNUSUAL VARIATION (+28%)`.
-5. **Costed Seasonal Basket & Alternative Suggester**:
-   - Budget meter with progress bar.
-   - "Cheaper Alternative Available" accordion showing exact trade-off.
+Agent replies are model output, therefore untrusted input. `markdown.js` follows one absolute rule: **escape first, then add markup.** Every transformation runs over already-escaped text and can only introduce tags the module itself wrote.
+
+Deliberately unsupported: raw HTML passthrough, images, and links — a link would be an open redirect authored by a language model.
+
+---
+
+## 7. Offline behaviour
+
+The service worker caches the shell and serves it cache-first, revalidating in the background. **`/api/` is never cached**: a stale price or a stale forecast is worse than no answer, and currency is the entire point of the system.
+
+With no cached shell and no network, the worker returns a plain explanatory response rather than a browser error page.
+
+---
+
+## 8. Accessibility
+
+- Semantic landmarks (`header`, `nav`, `main`, `aside`) and a `role="log"` live region for the conversation.
+- Every icon-only control carries an `aria-label`; the rail also shows a hover tooltip, because icons alone are a guessing game.
+- `:focus-visible` is styled explicitly in the accent colour.
+- `prefers-reduced-motion` disables animation and smooth scrolling.
+- Body text meets WCAG AA against the ground; `--ink-faint` is reserved for non-essential labels.

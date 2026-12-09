@@ -1,167 +1,212 @@
 import { defineSchema, defineTable } from "convex/server";
 import { v } from "convex/values";
 
+/**
+ * Agrisense data layer — Convex reactive document store.
+ *
+ * SE-331 Software Engineering Design Capstone, Daffodil International
+ * University, Group 17.
+ *
+ * These validators are the project's single schema gate. The Python agent
+ * backend never touches the database directly; it calls the named functions in
+ * this directory over the Convex HTTP API with a server-side deploy key, so
+ * every write in the system passes through the types declared below.
+ *
+ * Tables fall into three groups:
+ *
+ *   Agent state     farmProfiles, messages, seasonPlans, agentTraces,
+ *                   weatherAlerts, dashboardStates
+ *   Marketplace     sellers, inputListings, orderRequests
+ *   Reference       crops
+ *
+ * Note on retrieval: the agronomy corpus is embedded and searched in ChromaDB
+ * on the backend (local sentence-transformer, no API key, works offline), not
+ * in Convex. There is deliberately no vector index here — a second, unused
+ * embedding store would be dead weight and would misrepresent the design.
+ */
 export default defineSchema({
-  // 1. Users & RBAC
-  users: defineTable({
+  // ---------------------------------------------------------------- agent
+  /**
+   * The agent's persistent memory, one row per session.
+   *
+   * Every field is optional because intake is incremental: a farmer reveals
+   * their district in one message and their budget three messages later, and
+   * the row must be valid at every step in between.
+   */
+  farmProfiles: defineTable({
+    sessionId: v.string(),
+    location: v.optional(v.string()),
+    district: v.optional(v.string()),
+    upazila: v.optional(v.string()),
+    latitude: v.optional(v.number()),
+    longitude: v.optional(v.number()),
+    /** Plot size normalised to acres by the deterministic land-area engine. */
+    farm_size_acres: v.optional(v.number()),
+    /** What the farmer actually said, e.g. "2 bigha" — kept for display. */
+    area_stated_as: v.optional(v.string()),
+    soil_type: v.optional(v.string()),
+    soil_ph: v.optional(v.number()),
+    water_availability: v.optional(v.string()),
+    budget_bdt: v.optional(v.number()),
+    target_season: v.optional(v.string()),
+    target_crop: v.optional(v.string()),
+    chosen_crop: v.optional(v.string()),
+    phone: v.optional(v.string()),
+    notes: v.optional(v.string()),
+    updatedAt: v.number(),
+  }).index("by_session", ["sessionId"]),
+
+  messages: defineTable({
+    sessionId: v.string(),
+    /** "user" | "assistant" | "system" */
+    role: v.string(),
+    content: v.string(),
+    timestamp: v.number(),
+  }).index("by_session_time", ["sessionId", "timestamp"]),
+
+  seasonPlans: defineTable({
+    sessionId: v.string(),
+    /** The validated calendar exactly as the Python planner produced it. */
+    plan: v.any(),
+    crop: v.optional(v.string()),
+    updatedAt: v.number(),
+  }).index("by_session", ["sessionId"]),
+
+  /**
+   * The audit trail: one row per tool invocation.
+   *
+   * This is what makes invariant #3 (traceable ground truth) checkable rather
+   * than aspirational — any number the farmer was shown can be traced to the
+   * call that produced it, with its latency and its arguments.
+   */
+  agentTraces: defineTable({
+    sessionId: v.string(),
+    /** Groups every tool call made within one agent turn. */
+    turnId: v.string(),
+    /** Graph node, or "AgentLoop" under the ReAct engine. */
+    node: v.string(),
+    tool: v.string(),
+    /** JSON-encoded, so a schema change in a tool cannot break the log. */
+    params: v.string(),
+    result: v.string(),
+    latencyMs: v.number(),
+    /** "success" | "error" */
+    outcome: v.string(),
+    timestamp: v.number(),
+  })
+    .index("by_session", ["sessionId", "timestamp"])
+    .index("by_turn", ["turnId"]),
+
+  weatherAlerts: defineTable({
+    sessionId: v.string(),
+    crop: v.string(),
+    /** "high" | "medium" | "info" */
+    severity: v.string(),
+    message: v.string(),
+    suggestion: v.string(),
+    dateTrigger: v.string(),
+    active: v.boolean(),
+    createdAt: v.number(),
+  }).index("by_session_active", ["sessionId", "active"]),
+
+  dashboardStates: defineTable({
+    sessionId: v.string(),
+    state: v.any(),
+    nextTaskId: v.number(),
+    updatedAt: v.number(),
+  }).index("by_session", ["sessionId"]),
+
+  // ---------------------------------------------------------- marketplace
+  sellers: defineTable({
     name: v.string(),
-    email: v.string(),
-    role: v.union(v.literal("farmer"), v.literal("seller"), v.literal("admin")),
     phone: v.string(),
     district: v.string(),
-    upazila: v.string(),
+    upazila: v.optional(v.string()),
+    /** Verified dealers are ranked above unverified ones at equal price. */
     isVerified: v.boolean(),
+    rating: v.optional(v.number()),
+    createdAt: v.number(),
   })
-    .index("by_email", ["email"])
-    .index("by_role", ["role"]),
+    .index("by_district", ["district"])
+    .index("by_verified", ["isVerified"]),
 
-  // 2. Farmer Plots & Land Dimensions
-  plots: defineTable({
-    userId: v.id("users"),
-    name: v.string(),
-    district: v.string(),
-    upazila: v.string(),
-    aezCode: v.string(), // Agro-Ecological Zone (e.g., 'AEZ-8', 'AEZ-9')
-    areaEntered: v.number(),
-    unitEntered: v.union(
-      v.literal("bigha"),
-      v.literal("katha"),
-      v.literal("decimal"),
-      v.literal("acre"),
-      v.literal("hectare")
-    ),
-    areaHectares: v.number(), // Normalized strictly in backend code
-    soilN: v.optional(v.number()), // Nitrogen mg/kg
-    soilP: v.optional(v.number()), // Phosphorus mg/kg
-    soilK: v.optional(v.number()), // Potassium mg/kg
-    soilPH: v.optional(v.number()), // pH value (e.g. 6.5)
-  }).index("by_user", ["userId"]),
-
-  // 3. Supported Crops & Botanical Guidelines
-  crops: defineTable({
-    name: v.string(),
-    scientificName: v.optional(v.string()),
-    cropType: v.string(), // cereal, vegetable, pulse, cash_crop
-    sowingSeason: v.union(v.literal("kharif-1"), v.literal("kharif-2"), v.literal("rabi")),
-    sowingWindowStart: v.string(), // ISO date or month-day
-    sowingWindowEnd: v.string(),
-    durationDays: v.number(),
-    baseYieldPerHa: v.number(), // in metric tons
-    recommendedInputs: v.array(
-      v.object({
-        inputType: v.string(),
-        baseAmountPerHa: v.number(),
-        unit: v.string(),
-        timing: v.string(),
-      })
-    ),
-  }),
-
-  // 4. Official Guidance Corpus with Semantic Vector Index
-  guidanceDocs: defineTable({
-    docTitle: v.string(), // e.g. "BARC Fertilizer Recommendation Guide 2024"
-    sourceOrg: v.string(), // "BARC", "BRRI", "DAE"
-    editionYear: v.number(),
-    section: v.string(),
-    crop: v.string(),
-    aezCode: v.string(),
-    content: v.string(),
-    embedding: v.array(v.float64()),
-  })
-    .index("by_aez_crop", ["aezCode", "crop"])
-    .vectorIndex("by_embedding", {
-      vectorField: "embedding",
-      dimensions: 1536,
-      filterFields: ["aezCode", "crop"],
-    }),
-
-  // 5. Retail Marketplace Input Listings
-  listings: defineTable({
-    sellerId: v.id("users"),
+  /**
+   * Input offers, stored already normalised.
+   *
+   * `pricePerUnit` and `priceStatus` are computed by the deterministic
+   * fair-price engine before insertion, never by the language model. Storing
+   * the normalised figure is what lets the marketplace be sorted by true cost
+   * — the comparison a farmer cannot make across a 50 kg bag, a 1 kg scoop and
+   * a 100 ml bottle.
+   */
+  inputListings: defineTable({
+    sellerId: v.id("sellers"),
     productName: v.string(),
-    productType: v.string(), // urea, tsp, mop, dap, pesticide, seed
+    /** Normalised type: urea, tsp, mop, dap, pesticide, seed, feed… */
+    productType: v.string(),
     brand: v.string(),
     packSize: v.number(),
-    packUnit: v.string(), // kg, g, L, ml, packet
-    price: v.number(), // BDT Tk advertised
-    deliveryCharge: v.number(), // BDT Tk
-    baseAmountNormalized: v.number(), // In standard base unit (kg or L)
-    pricePerUnit: v.number(), // (price + deliveryCharge) / baseAmountNormalized
+    /** kg | g | L | ml | packet | bag | piece */
+    packUnit: v.string(),
+    price: v.number(),
+    deliveryCharge: v.number(),
+    /** Pack size reduced to kg, L or piece. */
+    baseAmount: v.number(),
+    baseUnit: v.string(),
+    /** (price + delivery) / baseAmount */
+    pricePerUnit: v.number(),
     stockQuantity: v.number(),
-    priceStatus: v.union(
-      v.literal("fair"),
-      v.literal("overpriced"),
-      v.literal("suspiciously_low"),
-      v.literal("unverified")
-    ),
+    /** fair | overpriced | suspiciously_low | unverified */
+    priceStatus: v.string(),
     updatedAt: v.number(),
   })
-    .index("by_product_type", ["productType"])
-    .index("by_price_per_unit", ["productType", "pricePerUnit"]),
-
-  // 6. Costed Seasonal Plans
-  seasonalPlans: defineTable({
-    farmerId: v.id("users"),
-    plotId: v.id("plots"),
-    cropId: v.id("crops"),
-    targetSeason: v.string(),
-    budget: v.number(),
-    totalEstimatedCost: v.number(),
-    status: v.union(v.literal("draft"), v.literal("confirmed"), v.literal("completed")),
-    calendar: v.array(
-      v.object({
-        stage: v.string(),
-        date: v.string(),
-        action: v.string(),
-        adviceSource: v.string(),
-      })
-    ),
-    requiredInputs: v.array(
-      v.object({
-        productType: v.string(),
-        requiredQuantity: v.number(),
-        unit: v.string(),
-        estimatedCost: v.number(),
-      })
-    ),
-    createdAt: v.number(),
-    updatedAt: v.number(),
-  }).index("by_farmer", ["farmerId"]),
-
-  // 7. Full Telemetry Logging for Agent Executions
-  agentLogs: defineTable({
-    userId: v.id("users"),
-    sessionId: v.string(),
-    userGoal: v.string(),
-    toolCalls: v.array(
-      v.object({
-        toolName: v.string(),
-        arguments: v.string(),
-        durationMs: v.number(),
-        success: v.boolean(),
-      })
-    ),
-    retrievedDocs: v.array(v.id("guidanceDocs")),
-    totalLatencyMs: v.number(),
-    timestamp: v.number(),
-  }).index("by_user", ["userId"]),
-
-  // 8. Non-Financial Order Requests
-  orderRequests: defineTable({
-    farmerId: v.id("users"),
-    sellerId: v.id("users"),
-    listingId: v.id("listings"),
-    quantity: v.number(),
-    totalAmount: v.number(),
-    status: v.union(
-      v.literal("pending"),
-      v.literal("accepted"),
-      v.literal("fulfilled"),
-      v.literal("cancelled")
-    ),
-    deliveryAddress: v.string(),
-    createdAt: v.number(),
-  })
-    .index("by_farmer", ["farmerId"])
+    .index("by_type", ["productType"])
+    .index("by_type_unit_price", ["productType", "pricePerUnit"])
     .index("by_seller", ["sellerId"]),
+
+  /**
+   * A procurement request, raised only after an explicit farmer confirmation
+   * (invariant #4). `confirmedAt` records when that consent was given.
+   */
+  orderRequests: defineTable({
+    sessionId: v.string(),
+    sellerId: v.optional(v.id("sellers")),
+    phone: v.string(),
+    items: v.array(
+      v.object({
+        listingId: v.optional(v.id("inputListings")),
+        productName: v.string(),
+        productType: v.string(),
+        packSize: v.number(),
+        packUnit: v.string(),
+        quantityPacks: v.number(),
+        unitPrice: v.number(),
+        deliveryCharge: v.number(),
+        lineTotal: v.number(),
+      })
+    ),
+    totalBdt: v.number(),
+    /** pending | confirmed | paid | failed | cancelled */
+    status: v.string(),
+    paymentRef: v.optional(v.string()),
+    deliveryAddress: v.optional(v.string()),
+    confirmedAt: v.optional(v.number()),
+    createdAt: v.number(),
+  })
+    .index("by_session", ["sessionId"])
+    .index("by_status", ["status"]),
+
+  // ------------------------------------------------------------ reference
+  crops: defineTable({
+    key: v.string(),
+    display: v.string(),
+    /** rabi | kharif-1 | kharif-2 */
+    season: v.string(),
+    sowingWindow: v.string(),
+    durationDays: v.number(),
+    waterNeed: v.string(),
+    riskLevel: v.string(),
+    suitableSoils: v.array(v.string()),
+    yieldKgPerAcre: v.number(),
+  }).index("by_key", ["key"]),
 });

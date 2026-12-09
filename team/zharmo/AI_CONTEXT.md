@@ -1,35 +1,57 @@
-# AI Assistant Context: Sharmarke Abdi Abdullahi (`@zharmo`)
-**Role**: Frontend & Offline Experience Engineer  
-**Student ID**: 232-35-808  
+# Workspace — Sharmarke Abdi Abdullahi (`@zharmo`)
 
----
+**Role**: Frontend Engineer — client, live trace, offline shell, bilingual UI
+**ID**: 232-35-808 · Group 17 · SE-331 Capstone, DIU
 
-## 1. System Prompt & Responsibilities
-You are working as the Frontend & Offline Experience Engineer on Agrisense. Your domains of ownership:
-1. **Neo-Brutalist Client Implementation**:
-   - Strictly follow `docs/FRONTEND_DESIGN.md`.
-   - Implement zero-build lock-in architecture: Clean semantic HTML5, modern CSS3 custom properties, and vanilla JavaScript.
-   - Pure Black & White theme (`#FFFFFF` / `#0A0A0A`) with instant dark mode inversion saved in `localStorage`.
-   - Halftone dotted canvas background (24px radial-gradient grid).
-   - Chunky borders (`2.5px solid`) and hard offset shadows (`3px 3px 0px`, `5px 5px 0px`).
-   - Micro-interactions: SpotlightCard, Magnet Buttons, TiltedCard, DecryptedText, ClickSpark, AnimatedCounter.
-2. **Offline-First Resilience**:
-   - Service Worker (`sw.js`) caching core app shell for offline 3G usage.
-   - IndexedDB storage for saved seasonal plans, input shopping lists, and weather forecasts.
-   - Prominent `Last Updated: [Timestamp]` badges on all cached data.
-   - Online/Offline status indicator pill in the navigation header.
-3. **Conversational Avatar & Accessibility**:
-   - Integrate Pablo Stanley's Open Peeps vector avatars with interactive speech bubbles.
-   - Vijay Verma's 3dicons clay/monochrome styling for badges.
-   - Tactile tape stickers and infinite ticker marquee for agricultural price alerts.
-   - Mobile-first layout with minimum 44px tap targets for farmers on low-cost smartphones.
-4. **Agricultural Document Corpus Preparation**:
-   - Curate and chunk official reference guides (BARC Fertilizer Recommendation Guide, BRRI Rice Manual).
-   - Format text chunks with clear metadata (Doc Name, Edition, Section, Year) ready for Convex vector ingestion.
+Read [`/AGENTS.md`](../../AGENTS.md) and [`/docs/FRONTEND_DESIGN.md`](../../docs/FRONTEND_DESIGN.md) first.
 
----
+## What I own
 
-## 2. Invariants for Your AI Assistant
-- Keep the initial uncompressed bundle lean (<250 KB compressed).
-- All numbers displayed in the UI must include explicit units ($kg$, $L$, $decimal$, $bigha$, $ha$, $Tk$).
-- Every farming recommendation must display a clickable source attribution badge.
+```
+public/
+  index.html        the shell
+  styles.css        the whole design system
+  sw.js             offline shell cache
+  js/  api · chat · trace · panels · markdown · i18n · app
+```
+
+No framework, no bundler, no build step — that is a project constraint, not an omission. The client is served by the same FastAPI process as the API.
+
+## The contract I consume
+
+The agent streams **NDJSON**, one JSON object per line:
+
+```
+{"type":"status",      "text":"…", "node":"GeoAndSoilNode"}
+{"type":"tool_call",   "tool":"geocode_location", "params":{…}, "node":"…"}
+{"type":"tool_result", "tool":"…", "ms":2599, "result":{…}, "outcome":"success"}
+{"type":"final",       "content":"…", "stop_reason":"stop"}
+```
+
+Exactly one terminal event (`final` or `error`) per turn. If I need a new field, I ask — it is a shared contract with the backend.
+
+## Rules I must not relax
+
+**Escape before you format.** Agent replies are model output and therefore untrusted. `markdown.js` escapes first and only then adds tags it wrote itself. No raw HTML passthrough, no images, no links — a link would be an open redirect authored by a language model.
+
+**The status bar must stay honest.** No aggregate "OK". Each dependency reports for itself, and the agent pill reads the *last real API outcome*, not merely whether a key is configured.
+
+**Never cache `/api/`.** The service worker caches the shell only. A stale price or forecast is worse than no answer.
+
+**Failures expand themselves** in the trace panel. A silent error in a collapsed row is how a broken demo passes for a working one.
+
+## Working notes
+
+- Decode the stream with `TextDecoder({stream: true})` — a chunk boundary can fall mid-character in a Bengali grapheme.
+- Figures use `.num` / `.mono` with `tabular-nums`, always.
+- Touch targets ≥ 44 px; the rail becomes a bottom tab bar below 720 px.
+- Wrap `localStorage` in `try/catch` — it throws outright in some contexts.
+- Bump `VERSION` in `sw.js` when shipping CSS or JS changes, or clients keep the old shell for a load.
+- Watch CSS specificity: `.view[data-active="true"]` outranks a bare `.console`, so a base-class `display` silently wins on source order. Display belongs to the state rules.
+
+## Commands
+
+```bash
+npm run backend      # serves the client at http://127.0.0.1:8000
+node --check public/js/app.js
+```

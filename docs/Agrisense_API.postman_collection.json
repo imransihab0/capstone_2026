@@ -1,117 +1,425 @@
 {
   "info": {
-    "name": "Agrisense Capstone API Collection",
-    "description": "Postman collection covering Bun API runtime and FastAPI ML inference endpoints for Agrisense (SE-331 Capstone Project)",
+    "name": "Agrisense API — SE-331 Capstone, DIU Group 17",
+    "description": "Generated from the live OpenAPI schema by docs/build_postman.py, so it cannot drift from the API it documents.\n\nSet {{baseUrl}} to http://127.0.0.1:8000.\n\nNote: POST /api/chat streams application/x-ndjson — one JSON object per line. Postman shows the whole stream once the turn completes; the per-event timing is visible in the browser client's trace panel.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8000"
+    }
+  ],
   "item": [
     {
-      "name": "Health Check (Bun API)",
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": {
-          "raw": "http://localhost:3000/api/v1/health",
-          "protocol": "http",
-          "host": ["localhost"],
-          "port": "3000",
-          "path": ["api", "v1", "health"]
-        }
-      }
-    },
-    {
-      "name": "Land Area Normalizer (1 Bigha to Hectares)",
-      "request": {
-        "method": "POST",
-        "header": [
-          { "key": "Content-Type", "value": "application/json" }
-        ],
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"amount\": 1,\n  \"unit\": \"bigha\",\n  \"district\": \"tangail\"\n}"
+      "name": "Agent",
+      "item": [
+        {
+          "name": "GET /api/alerts/{session_id}",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/alerts/defense-demo",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "alerts",
+                "defense-demo"
+              ]
+            },
+            "description": "Weather alerts against the saved plan — polled by the client, no LLM turn."
+          }
         },
-        "url": {
-          "raw": "http://localhost:3000/api/v1/convert-area",
-          "protocol": "http",
-          "host": ["localhost"],
-          "port": "3000",
-          "path": ["api", "v1", "convert-area"]
-        }
-      }
-    },
-    {
-      "name": "Common-Unit Price Normalizer (Proposal Scenario P1)",
-      "request": {
-        "method": "POST",
-        "header": [
-          { "key": "Content-Type", "value": "application/json" }
-        ],
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"id\": \"p-test\",\n  \"sellerId\": \"s-1\",\n  \"productName\": \"Furadan 3G\",\n  \"productType\": \"pesticide\",\n  \"brand\": \"Furadan\",\n  \"packSize\": 250,\n  \"packUnit\": \"g\",\n  \"price\": 180,\n  \"deliveryCharge\": 20\n}"
+        {
+          "name": "POST /api/chat",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/chat",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "chat"
+              ]
+            },
+            "description": "Run one agent turn, streaming its trace as NDJSON.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"session_id\": \"defense-demo\",\n  \"message\": \"I have 2 bigha in Bogura, boro rice this rabi season, budget 30000 taka.\",\n  \"image_data_url\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
         },
-        "url": {
-          "raw": "http://localhost:3000/api/v1/calculate-pricing",
-          "protocol": "http",
-          "host": ["localhost"],
-          "port": "3000",
-          "path": ["api", "v1", "calculate-pricing"]
-        }
-      }
-    },
-    {
-      "name": "Agentic Planning Loop (Happy Path)",
-      "request": {
-        "method": "POST",
-        "header": [
-          { "key": "Content-Type", "value": "application/json" }
-        ],
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"userId\": \"farmer-postman\",\n  \"cropGoal\": \"Boro Rice\",\n  \"plotArea\": 1,\n  \"plotUnit\": \"bigha\",\n  \"district\": \"Tangail\",\n  \"budgetCap\": 8000\n}"
+        {
+          "name": "GET /api/history/{session_id}",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/history/defense-demo",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "history",
+                "defense-demo"
+              ]
+            },
+            "description": "Replay the conversation after a page reload."
+          }
         },
-        "url": {
-          "raw": "http://localhost:3000/api/v1/plan",
-          "protocol": "http",
-          "host": ["localhost"],
-          "port": "3000",
-          "path": ["api", "v1", "plan"]
-        }
-      }
-    },
-    {
-      "name": "ML Microservice: Crop Suitability Prediction",
-      "request": {
-        "method": "POST",
-        "header": [
-          { "key": "Content-Type", "value": "application/json" }
-        ],
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"soil_n\": 60,\n  \"soil_p\": 30,\n  \"soil_k\": 45,\n  \"soil_ph\": 6.5,\n  \"temperature\": 25,\n  \"humidity\": 78,\n  \"rainfall\": 130\n}"
+        {
+          "name": "GET /api/plan/{session_id}",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/plan/defense-demo",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "plan",
+                "defense-demo"
+              ]
+            },
+            "description": "The persisted season plan, if one has been generated."
+          }
         },
-        "url": {
-          "raw": "http://localhost:8000/api/v1/predict/crop-suitability",
-          "protocol": "http",
-          "host": ["localhost"],
-          "port": "8000",
-          "path": ["api", "v1", "predict", "crop-suitability"]
+        {
+          "name": "GET /api/profile/{session_id}",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/profile/defense-demo",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "profile",
+                "defense-demo"
+              ]
+            },
+            "description": "The farm profile the agent remembers for this session."
+          }
+        },
+        {
+          "name": "POST /api/reset/{session_id}",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/reset/defense-demo",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "reset",
+                "defense-demo"
+              ]
+            },
+            "description": "Right to be forgotten: wipe everything stored for one session."
+          }
+        },
+        {
+          "name": "GET /api/trace/{session_id}",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/trace/defense-demo",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "trace",
+                "defense-demo"
+              ]
+            },
+            "description": "The audit trail: every tool call made for this session, with latency."
+          }
         }
-      }
+      ]
     },
     {
-      "name": "ML Microservice: 4-Model Comparative Benchmark",
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": {
-          "raw": "http://localhost:8000/api/v1/models/compare",
-          "protocol": "http",
-          "host": ["localhost"],
-          "port": "8000",
-          "path": ["api", "v1", "models", "compare"]
+      "name": "Dashboard",
+      "item": [
+        {
+          "name": "GET /api/dashboard/{session_id}",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/dashboard/defense-demo",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "dashboard",
+                "defense-demo"
+              ]
+            },
+            "description": "Get Dashboard"
+          }
+        },
+        {
+          "name": "POST /api/dashboard/{session_id}/bootstrap",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/dashboard/defense-demo/bootstrap",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "dashboard",
+                "defense-demo",
+                "bootstrap"
+              ]
+            },
+            "description": "Bootstrap Dashboard"
+          }
+        },
+        {
+          "name": "POST /api/dashboard/{session_id}/tasks",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/dashboard/defense-demo/tasks",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "dashboard",
+                "defense-demo",
+                "tasks"
+              ]
+            },
+            "description": "Create Dashboard Task"
+          }
+        },
+        {
+          "name": "PATCH /api/dashboard/{session_id}/tasks/{task_id}",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/dashboard/defense-demo/tasks/{task_id}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "dashboard",
+                "defense-demo",
+                "tasks",
+                "{task_id}"
+              ]
+            },
+            "description": "Update Dashboard Task"
+          }
         }
-      }
+      ]
+    },
+    {
+      "name": "Engine",
+      "item": [
+        {
+          "name": "GET /api/model",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/model",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "model"
+              ]
+            },
+            "description": "The engine menu: Gemini models plus the deterministic Agent Graph."
+          }
+        },
+        {
+          "name": "POST /api/model",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/model",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "model"
+              ]
+            },
+            "description": "Switch reasoning engine live, with no restart.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"model\": \"deterministic-graph\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "GET /api/tools",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/tools",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "tools"
+              ]
+            },
+            "description": "The agent's complete whitelist — invariant #2, made inspectable."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Market",
+      "item": [
+        {
+          "name": "GET /api/crops",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/crops",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "crops"
+              ]
+            },
+            "description": "The supported crop catalog that drives planning and costing."
+          }
+        },
+        {
+          "name": "GET /api/inputs",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/inputs",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "inputs"
+              ]
+            },
+            "description": "Seeded input catalog, for the client's order builder."
+          }
+        },
+        {
+          "name": "GET /api/market",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/market",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "market"
+              ]
+            },
+            "description": "Seeded crop output prices."
+          }
+        },
+        {
+          "name": "GET /api/market/offers",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/market/offers",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "market",
+                "offers"
+              ]
+            },
+            "description": "Stored seller offers for one input, cheapest true unit price first.\n\nReads the Convex marketplace directly rather than asking the agent, so the\nclient's price table is a second, independent view of the same normalised\nfigures the agent quotes. If Convex is unavailable the response says so;\nit never falls back to unnormalised list prices, which would silently\nreverse the ranking the whole feature exists to provide."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Monitoring",
+      "item": [
+        {
+          "name": "GET /api/health",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/health",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "health"
+              ]
+            },
+            "description": "Honest, per-dependency status.\n\nEvery layer reports separately and nothing is hidden behind an overall\n\"ok\": a demo that silently runs on fallbacks while claiming full health is\nexactly what this endpoint exists to prevent."
+          }
+        }
+      ]
     }
   ]
 }

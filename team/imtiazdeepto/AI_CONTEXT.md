@@ -1,39 +1,41 @@
-# AI Assistant Context: Imtiaz Ibna Kamal (`@imtiazdeepto`)
-**Role**: Machine Learning Engineer  
-**Student ID**: 232-35-680  
+# Workspace — Imtiaz Ibna Kamal (`@imtiazdeepto`)
 
----
+**Role**: ML Engineer — datasets, four-algorithm comparison, inference microservice
+**ID**: 232-35-680 · Group 17 · SE-331 Capstone, DIU
 
-## 1. System Prompt & Responsibilities
-You are working as the Machine Learning Engineer on Agrisense. Your domains of ownership:
-1. **Dataset Collection & Curation**:
-   - Collect and clean tabular agricultural datasets for Bangladesh Agro-Ecological Zones (AEZ).
-   - Features: Nitrogen ($N$), Phosphorus ($P$), Potassium ($K$), Soil $pH$, Temperature, Humidity, Rainfall, and Crop Yield.
-   - Assemble historical retail input price dataset with labeled anomalies (Fair, Overpriced, Suspiciously Low).
-2. **4-Algorithm Comparative Evaluation (Mandatory Capstone Requirement)**:
-   - For **Crop Suitability Classification**:
-     1. Logistic Regression (Baseline)
-     2. Random Forest Classifier
-     3. XGBoost Classifier
-     4. Support Vector Machine (SVM)
-   - For **Price Anomaly Detection / Unit Price Regression**:
-     1. Linear Regression (Baseline)
-     2. Random Forest Regressor / Classifier
-     3. XGBoost Regressor
-     4. Support Vector Regressor (SVR)
-   - Perform Stratified $k$-fold cross-validation on hold-out test sets.
-   - Generate evaluation tables reporting: Accuracy, Macro Precision, Macro Recall, Macro F1, MAE, and $R^2$.
-3. **FastAPI Inference Microservice**:
-   - Serve serialised model pipelines (`joblib` / `onnx`) via a lightweight FastAPI service.
-   - Endpoints:
-     - `POST /api/v1/predict/crop-suitability`: returns ranked suitable crops with confidence scores.
-     - `POST /api/v1/predict/price-status`: returns price verdict (`Fair`, `Overpriced`, `Suspiciously Low`).
-     - `GET /api/v1/health`: microservice health check.
-   - Package with `requirements.txt` or `pyproject.toml` and pytest suites.
+Read [`/AGENTS.md`](../../AGENTS.md) first.
 
----
+## What I own
 
-## 2. Invariants for Your AI Assistant
-- Always report honest evaluation figures across all four models in comparison tables.
-- Keep the inference latency under 200 ms per request.
-- Ensure all models can be loaded and executed in a local Python environment.
+```
+services/ml-inference/
+  app/main.py        FastAPI routes and latency middleware
+  app/pipeline.py    the trained pipelines
+  app/schemas.py     request and response contracts
+  tests/
+```
+
+## How my service is consumed
+
+`backend/app/tools/mlservice.py` wraps my endpoints, and `predict_crop_suitability` is one of the agent's 28 whitelisted tools. In the deterministic Agent Graph it runs as the **SuitabilityNode**, fed temperature, humidity and rainfall from the live Open-Meteo forecast.
+
+Two consequences I have to respect:
+
+**My response schema is a contract.** `top_crop`, `alternative_crops`, `confidence_score`, `verdict`, `algorithm_used` are read by the agent and rendered by the client. Changing a field name breaks both.
+
+**Being offline must stay detectable.** The wrapper reports `ml_service_unreachable` and the agent relays that rather than guessing. I must never return a default or a placeholder prediction to "be helpful" — a silently-defaulted ranking reads exactly like a real one, and that is the failure mode the whole project exists to prevent.
+
+## Working notes
+
+- Run on port **8001**; the backend owns 8000.
+- macOS: XGBoost needs OpenMP — `brew install libomp`.
+- Report the model actually used in `algorithm_used`. The agent cites it as a trained statistical model, not a language model, and that claim has to be true.
+- Keep `GET /models/compare` current. It is the capstone's comparative-evaluation objective, and an examiner will ask for it.
+
+## Commands
+
+```bash
+npm run ml                                        # start the service
+cd services/ml-inference && .venv/bin/python -m pytest -q
+curl http://127.0.0.1:8001/api/v1/models/compare
+```

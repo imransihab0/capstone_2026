@@ -1,74 +1,80 @@
-# Agrisense: Technology Stack Specification
-**Course**: SE-331 Software Engineering Design Capstone Project  
-**Institution**: Daffodil International University (DIU), Department of Software Engineering  
-**Group**: 17 | **Supervisor**: Md. Rashedul Alam  
+# Agrisense — technology stack
+
+SE-331 Capstone · DIU · Group 17
+
+Each choice below is recorded with the reason it was made, because at a defense "why this and not that" is the question that actually gets asked.
 
 ---
 
-## 1. Overview & Core Philosophy
-Agrisense is an Agentic AI platform designed for smallholder farmers in Bangladesh to conduct data-driven seasonal crop planning and fair-price agricultural input procurement.
+## Runtime
 
-The system is built on four core principles:
-1. **Zero LLM Arithmetic**: All mathematical calculations, unit conversions, and price aggregations run in deterministic backend/Convex code with unit test coverage—never inside the language model.
-2. **Deterministic Agent Guardrails**: The AI agent functions strictly as an orchestrator using a whitelist of approved server-side tools.
-3. **Traceable Ground Truth**: Every agronomic recommendation is backed by retrievable official documents (BARC Fertilizer Recommendation Guide, BRRI manuals) with explicit citations.
-4. **Rural Network Accessibility**: High-contrast, lightweight UI usable on low-end smartphones under 3G conditions, featuring offline persistence and timestamped price validation.
+| Layer | Choice | Why this one |
+|---|---|---|
+| Backend | **Python 3.12 + FastAPI** | The agronomy, ML and data tooling is all Python; FastAPI gives native streaming for the NDJSON trace and generates OpenAPI for free. One language for the agent, the engines and the ML service. |
+| Client | **Vanilla ES modules** | No build step means no toolchain to break before a defense, no `node_modules` in the deploy, and a client that is readable as source. The whole thing is ~11 KB of HTML, 33 KB of CSS and seven small modules. |
+| Database | **Convex** | Reactive document store with server-side validators, scale-to-zero pricing, and a clean HTTP API for a non-JS backend. Its argument validators act as the single schema gate for every write. |
+| Vector store | **ChromaDB** (embedded) | Runs in-process with a local sentence-transformer: no API key, no per-query cost, works offline. For a student project serving farmers, a per-query embedding bill is a design flaw. |
+| LLM | **Google Gemini** (`google-genai`) | A free tier that a student team can actually use, strong tool-calling, and native multimodal input for the crop-photo path. Runtime-switchable from the UI. |
+| ML service | **scikit-learn, XGBoost, pandas** | The capstone requires a four-algorithm comparison; these are the standard, inspectable choices for tabular work. |
+| Offline mirror | **SQLite (WAL)** | Zero-configuration, file-based, already in the standard library. Exactly right for a local mirror. |
 
----
+## Why not the obvious alternatives
 
-## 2. Technology Stack Breakdown
+**Why not a JS/TypeScript backend?** The deterministic engines, the ML comparison and the corpus tooling are all Python-native. Splitting them across two runtimes would mean two test suites and arithmetic implemented twice — the one thing invariant #1 forbids.
 
-| Component | Selected Technology | Purpose & Justification |
-| :--- | :--- | :--- |
-| **Database & Vector Store** | **Convex** | Real-time reactive document database, serverless mutations/queries, ACID transactions, and integrated vector search for semantic retrieval of agricultural guidance manuals. |
-| **Frontend UI** | **Semantic HTML5, Modern CSS3 Variables, Vanilla JS** | Zero third-party build lock-in. Neo-brutalist high-contrast design system, ultra-lightweight (<250 KB initial payload), responsive for mobile 3G. |
-| **Micro-Interactions** | **React Bits & Motion Primitives (Vanilla Ports)** | SpotlightCard, Magnet Buttons, TiltedCard, DecryptedText, ClickSpark, AnimatedCounter, instant B&W/Dark theme inversion. |
-| **Backend & API Runtime** | **Bun + ElysiaJS / Convex Actions** | High-performance TypeScript runtime for routing, agent tool execution, JWT authentication, and rate limiting. |
-| **Agentic AI Orchestrator** | **Google Gemini 2.5 Flash (Gen AI SDK)** | Fast inference and native function calling for intent classification, tool invocation loop, and conversational Banglish/English explanation. |
-| **ML Inference Service** | **Python (FastAPI)** | Microservice hosting 4 trained and evaluated ML models for crop suitability and price anomaly detection. |
-| **Machine Learning Libraries** | **scikit-learn, XGBoost, pandas, NumPy** | Model training (Logistic Regression, Random Forest, XGBoost, SVM) with k-fold cross-validation and evaluation metrics (Accuracy, F1, MAE, R²). |
-| **Weather & Geospatial Data** | **Open-Meteo API & OpenStreetMap Nominatim** | Real-time 7-day agro-meteorological forecasts and Upazila-to-AEZ (Agro-Ecological Zone) mapping. |
-| **Offline Storage** | **Service Workers + IndexedDB / LocalStorage** | Cache saved seasonal plans, input shopping lists, and weather alerts for offline review at village shops. |
-| **Testing & CI/CD** | **Vitest, pytest, GitHub Actions** | Unit and integration testing across TypeScript backend and Python ML inference service. |
+**Why not Postgres + pgvector?** Convex gives reactivity and validators without us writing a migration system, and Chroma gives embedded vector search without a server. Two simple pieces beat one piece plus operational work, for a project with a semester.
+
+**Why not React?** The client has four views and no shared mutable state worth a framework. A build step would cost more than it returns, and the no-build constraint is itself a project goal: the app must survive being deployed by a student onto a cheap host.
+
+**Why not OpenAI?** Gemini's free tier is the deciding factor for a team that cannot expense an API bill. The adapter is isolated in one module (`agent/gemini.py`), so the provider is a replaceable detail, not an architectural commitment.
 
 ---
 
-## 3. Database Layer: Convex Architecture
+## Dependencies, and what each is actually for
 
-Convex replaces legacy relational databases to provide real-time reactivity, end-to-end type safety, and vector indexing within a single managed backend.
+### `backend/requirements.txt`
+| Package | Role |
+|---|---|
+| `fastapi`, `uvicorn[standard]` | HTTP surface and ASGI server |
+| `google-genai` | The Gemini SDK — imported in exactly one module |
+| `chromadb` | Embedded vector store for the corpus |
+| `httpx` | Convex, Open-Meteo and ML-service calls (pooled, timeout-bounded) |
+| `python-dotenv` | `.env.local` loading, in `config.py` only |
+| `pypdf` | Ingesting corpus documents that arrive as PDFs |
+| `ddgs` | Last-resort web search, results labelled unverified |
+| `pytest` | 208 tests |
 
-### Key Data Collections:
-- `users`: Farmer, Seller, and Admin accounts with RBAC authentication.
-- `plots`: Farmer plots containing area, entered unit (`bigha`, `katha`, `decimal`, `acre`), normalized area in hectares, Upazila, and soil N-P-K-pH test records.
-- `crops`: Supported crop varieties, growth stages, sowing windows, and base yield expectations.
-- `guidance_docs`: Chunked passages from BARC, BRRI, and DAE manuals with vector embeddings (`vector(1536)` or `vector(768)`).
-- `listings`: Input retailer listings (fertilizer, seed, pesticide), pack size, raw price, delivery charge, and normalized price-per-common-unit (`Tk/kg` or `Tk/L`).
-- `seasonal_plans`: Generated crop schedules, calendars, input requirements, budget caps, and offline sync metadata.
-- `agent_logs`: Full observability logging (session ID, tool calls, arguments, retrieved doc IDs, latency, token usage).
-- `order_requests`: Non-financial procurement intentions connecting farmers with vetted local sellers.
+### `services/ml-inference/requirements.txt`
+`scikit-learn`, `xgboost`, `pandas`, `numpy`, `joblib` — the four-algorithm comparison. On macOS XGBoost needs the OpenMP runtime (`brew install libomp`).
 
----
-
-## 4. Machine Learning Service Architecture
-
-Served via a modular FastAPI service at `/api/v1/predict`:
-1. **Crop Suitability Classification (`/predict/crop-suitability`)**:
-   - Inputs: Soil parameters ($N, P, K, pH$), Temperature, Humidity, Rainfall.
-   - Algorithms Evaluated: Logistic Regression (baseline), Random Forest, XGBoost, Support Vector Machine (SVM).
-   - Metrics: Accuracy, Macro Precision, Macro Recall, Macro F1-score.
-2. **Price Anomaly Detection (`/predict/price-status`)**:
-   - Inputs: Product category, normalized unit price, local historical prices, delivery charge.
-   - Outputs: `Fair`, `Overpriced`, or `Suspiciously Low`.
+### Node
+`convex` only — the CLI that pushes the schema and mints the deploy key. The client itself has no JavaScript dependencies.
 
 ---
 
-## 5. Agentic AI & Tool Safety Guardrails
+## The client's design system
 
-The Gemini 2.5 Flash agent operates in a closed loop with strict invariants:
-- **No Direct DB Writes**: Plans and orders require explicit user confirmation before persisting.
-- **Approved Tool Whitelist**:
-  - `search_farming_guidance(query, aez_code, crop)`: Retrieves vector-indexed passages.
-  - `get_weather_forecast(latitude, longitude)`: Calls Open-Meteo.
-  - `calculate_plot_quantities(plot_id, crop_id, target_yield)`: Executes deterministic arithmetic.
-  - `fetch_normalized_listings(product_type, max_unit_price)`: Queries Convex listings sorted by total price per unit.
-  - `evaluate_basket_budget(items, budget)`: Computes subtotal, warns on deficit, and suggests cheaper substitutes.
+A committed dark theme, defined once in `public/styles.css`:
+
+- Ground `#0B0F14`, surfaces `#111720`, hairlines `#232E3B`
+- Signal green `#4ADE80`; amber, red and blue for warn / danger / info
+- System sans for prose, **tabular monospace for every figure** — so columns align and digits never shift width as a value updates
+- No web fonts: a font request is a round-trip a 2G link cannot spare, and Bengali has good system coverage
+
+Dark is chosen deliberately rather than inherited from the viewer, so every colour is painted explicitly and contrast is checked once against one ground.
+
+---
+
+## Data sources
+
+| Document | Publisher | Used for |
+|---|---|---|
+| Fertilizer Recommendation Guide | BARC | Per-acre nutrient doses |
+| Rice cultivation guide | BRRI | Varieties, water, pest management |
+| Soil Fertility Atlas | SRDI | Soil texture raster |
+| Agromet advisory | DAE | Weather-linked agronomy |
+| Agricultural statistics | BBS | Yields and holdings |
+| Division-wise retail price reports (×8) | DAM | Dated market prices |
+| Plant protection, pest management, livestock guides | DAE / DLS | Treatments and schedules |
+
+All are public Government of Bangladesh publications. The agent cites them by document name, and the client renders those names as a citation strip beneath the answer.

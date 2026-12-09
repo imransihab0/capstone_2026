@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: agrisense-ml-inference
+    runtime: docker
+    rootDir: services/ml-inference
+    dockerfilePath: ./Dockerfile
+    dockerContext: ./
+    plan: free
+    healthCheckPath: /api/v1/health
+    autoDeploy: true
