@@ -66,8 +66,12 @@ The capstone objective is a comparative evaluation, not a single model: Random F
    - **Root Directory**: `services/ml-inference`
    - **Environment / Runtime**: `Docker` (uses `services/ml-inference/Dockerfile`)
    - **Health Check Path**: `/api/v1/health`
-2. Once deployed (e.g. `https://agrisense-ml-inference.onrender.com`), open your **Vercel** project → **Settings → Environment Variables** and add:
+2. Once deployed, open your **Vercel** project → **Settings → Environment Variables** and add the
+   service's own URL. The deployed instance for this capstone is
+   `https://ml-prediction-capstone-2026.onrender.com`:
    ```env
-   ML_INFERENCE_URL=https://agrisense-ml-inference.onrender.com/api/v1
+   ML_INFERENCE_URL=https://ml-prediction-capstone-2026.onrender.com/api/v1
    ```
+   The `/api/v1` suffix is optional — `_ml_base_url()` in `backend/app/tools/mlservice.py`
+   appends it when missing — but writing it in full keeps the variable self-explanatory.
 3. Redeploy Vercel so the backend routes all live predictions to the Render `.joblib` microservice.
