@@ -124,7 +124,10 @@ Open **http://127.0.0.1:8000**. The status bar reports each dependency honestly 
 <details>
 <summary><strong>Optional: the ML inference microservice</strong></summary>
 
-The four-algorithm comparison runs as its own service on port 8001. The agent reports it as offline rather than guessing when it is not running.
+The four-algorithm comparison and serialized `.joblib` Random Forest models run as an independent FastAPI microservice on port 8001 (or in production on Render at <https://ml-prediction-capstone-2026.onrender.com>). The agent reports it as offline rather than guessing when it is not running.
+
+- **Datasets**: `services/ml-inference/data/crop_suitability_bd.csv` (`2,400 rows × 15 cols`, 8 crops, 10 AEZs, 34 districts) and `retail_input_prices_bd.csv` (`1,200 rows × 13 cols`, 12 districts, 16 inputs), reproducible via `python3 services/ml-inference/data/generate_datasets.py`.
+- **Training & Notebook**: `services/ml-inference/train.py` builds compressed pipelines in `services/ml-inference/models/` (`crop_suitability_rf.joblib`, `price_status_rf.joblib`); `services/ml-inference/notebooks/train_and_evaluate.ipynb` contains the executed 4-algorithm evaluation and confusion matrices.
 
 ```bash
 cd services/ml-inference
@@ -132,9 +135,18 @@ python3.12 -m venv .venv
 .venv/bin/pip install -r requirements.txt
 # macOS only: XGBoost needs OpenMP
 brew install libomp
+python3 train.py                 # optional: retrain .joblib pipelines
+python3 tests/test_inference.py  # run the 7 ML unit tests
 cd ../.. && npm run ml
 ```
 </details>
+
+### Live deployments
+
+| Service | Host | Entrypoint / Config |
+|---|---|---|
+| **Web App & Backend Agent API** | <https://agrisense-capstone.vercel.app/> | `api/index.py`, `vercel.json` |
+| **ML Inference Microservice** | <https://ml-prediction-capstone-2026.onrender.com> | `services/ml-inference/Dockerfile`, `render.yaml` |
 
 ### Getting a Gemini key
 
@@ -147,9 +159,10 @@ Create one free at <https://aistudio.google.com/apikey> and put it in `.env.loca
 Three commands, each printing evidence rather than a green tick.
 
 ```bash
-npm test          # 208 unit tests
-npm run verify    # every layer, reported per dependency
-npm run eval      # the 7 capstone scenarios, end to end
+npm test                                           # backend pytest suite (15 test modules)
+python3 services/ml-inference/tests/test_inference.py  # 7 ML microservice unit tests
+npm run verify                                     # every layer, reported per dependency
+npm run eval                                       # the 7 capstone scenarios, end to end
 ```
 
 `npm run verify` checks configuration, the live Convex connection, a full database round-trip, corpus retrieval quality, the arithmetic invariant, live weather and geospatial grounding, the tool whitelist, the deterministic graph, a real Gemini tool-calling round-trip, and the ML service — reporting **PASS / WARN / FAIL** with the evidence behind each line.
@@ -188,12 +201,21 @@ backend/
     tools/             the deterministic engines and external grounding
     rag/               corpus ingest and retrieval
   data/kb/             19 official documents (BARC, BRRI, SRDI, DAE, BBS, DAM)
-  tests/               208 tests
+  tests/               15 backend test modules
   scripts/             seed_convex · verify_stack · evaluate_scenarios
+api/
+  index.py             Vercel serverless ASGI entrypoint (vercel.json)
 convex/                schema and server-side functions
 public/                the client — three files plus seven ES modules
-services/ml-inference/ the four-algorithm comparison service
-docs/                  architecture, tech stack, design, defense guide, deck
+services/ml-inference/
+  app/                 FastAPI routes, Pydantic schemas, joblib + fallback pipelines
+  data/                generate_datasets.py + crop_suitability_bd.csv (2,400) & retail_input_prices_bd.csv (1,200)
+  models/              pre-trained .joblib Random Forest artifacts
+  notebooks/           train_and_evaluate.ipynb (executed 4-algorithm evaluation)
+  train.py             training script generating compressed .joblib models
+  tests/               test_inference.py (7 ML unit tests)
+  Dockerfile           Docker image build (re-runs train.py on container build)
+docs/                  architecture, tech stack, design, defense guide, deck, viva PDFs
 team/                  per-member workspace and task breakdown
 ```
 
